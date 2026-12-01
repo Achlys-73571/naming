@@ -2,7 +2,7 @@
 
 主要用來幫**虛構角色**取名字的小工具網站。
 
-👉 開啟網站： https://你的帳號.github.io/naming/
+👉 開啟網站： https://achlys-73571.github.io/-/
 
 ## 功能
 
