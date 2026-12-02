@@ -255,7 +255,7 @@ details.adv>summary{padding:9px 0}
       <div><label for="era">年代</label><select id="era"></select></div>
       <fieldset><legend>意義（可複選）</legend><div class="chips" id="tagChips"></div>
         <input id="wish" maxlength="60" placeholder="其他意義，例如：海 月亮" aria-label="自己寫其他意義" style="margin-top:8px"></fieldset>
-      <div><label for="surMode">姓氏</label><select id="surMode"><option value="">不加姓</option><option value="own">自己填</option><option value="random">隨機配姓</option><option value="random2">隨機複姓</option></select></div>
+      <div><label for="surMode">姓名組合</label><select id="surMode"><option value="">只有名字</option><option value="own">自己填姓 ＋ 名字</option><option value="random">隨機姓 ＋ 名字</option><option value="random2">隨機複姓 ＋ 名字</option><option value="only">只要隨機姓氏</option></select></div>
       <div id="surWrap" hidden><input id="surname" maxlength="20" placeholder="例如：林" aria-label="姓氏"></div>
       <details class="zh" id="bjx"><summary>從百家姓選</summary>
         <input id="surSearch" placeholder="找姓氏或注音" aria-label="搜尋姓氏" style="margin:8px 0"><div class="chips surlist" id="surChips"></div></details>
@@ -3728,7 +3728,7 @@ function fullName(n){
   if (n.country === "kr" || isZh(n.country)) return s + n.name;
   if (n.country === "ru" && n.g === "f") s = s.replace(/ский$/,"ская").replace(/ный$/,"ная");
   if (n.country === "vn") return [s,mid,n.name].filter(Boolean).join(" ");
-  return SUR_FIRST.includes(n.country) ? s + " " + n.name : given + " " + s;
+  return (SUR_FIRST.includes(n.country) ? s + " " + n.name : given + " " + s).trim();
 }
 /* 外國姓氏中譯（俄文為「男式/女式」） */
 const SUR_TR = {
@@ -3925,6 +3925,255 @@ function nameVoice(n){
   return voiceRow(fullName(n), list, approxText(n));
 }
 
+/* 姓氏介紹與歷史上的人物（簡短整理，僅供參考；格式：地區|姓|介紹|人物） */
+const SUR_INFO = new Map(`zh|陳|相傳源自春秋時代的陳國，是台灣人口最多的姓。|陳勝（秦末起義領袖）、陳壽（《三國志》作者）、陳子昂（唐代詩人）
+zh|林|相傳是商代賢臣比干的後代，因避難躲進樹林而姓林。|林則徐（清代官員）、林逋（北宋隱逸詩人）、林覺民（黃花崗烈士）
+zh|黃|相傳源自古代的黃國，是台灣的大姓。|黃庭堅（北宋詩人、書法家）、黃公望（元代畫家）、黃宗羲（明末清初思想家）、黃忠（三國蜀漢將領）
+zh|張|相傳與黃帝後代「揮」發明弓箭有關，是人口很多的姓。|張衡（東漢科學家）、張騫（西漢出使西域）、張良（漢初謀士）、張飛（三國蜀漢將領）
+zh|李|人口極多的姓。相傳老子（李耳）和唐朝皇室都姓李。|李白（唐代詩人）、李世民（唐太宗）、李清照（宋代詞人）、李斯（秦代丞相）、李時珍（明代醫藥學家）
+zh|王|來源很多，其中一支是周朝王室的後代，人口也很多。|王羲之（東晉書法家）、王維（唐代詩人）、王安石（北宋宰相）、王陽明（明代思想家）
+zh|吳|相傳源自周朝太伯、仲雍建立的吳國。|吳起（戰國軍事家）、吳道子（唐代畫家）、吳承恩（《西遊記》作者）
+zh|劉|漢朝皇室姓劉，是人口很多的姓。|劉邦（漢高祖）、劉備（蜀漢開國君主）、劉禹錫（唐代詩人）、劉基（劉伯溫，明初謀臣）
+zh|蔡|相傳源自周代的蔡國。|蔡倫（東漢，改進造紙術）、蔡邕（東漢文學家、書法家）、蔡襄（北宋書法家）、蔡文姬（東漢才女）
+zh|楊|相傳源自周代的楊國，後來分布很廣。|楊堅（隋文帝）、楊萬里（南宋詩人）、楊貴妃（唐玄宗的妃子）
+zh|許|相傳源自周代的許國。|許慎（《說文解字》作者）、許褚（三國曹魏猛將）、許衡（元代學者）
+zh|鄭|相傳源自春秋時代的鄭國。|鄭成功（明末將領）、鄭和（明代航海家）、鄭板橋（清代書畫家）
+zh|謝|相傳源自古代的謝國，東晉謝氏是有名的士族。|謝安（東晉宰相）、謝靈運（南朝山水詩人）、謝道韞（東晉才女）
+zh|洪|說法不一，有一說與上古共工氏有關。|洪昇（《長生殿》作者）、洪承疇（明末清初大臣）、洪秀全（太平天國領袖）
+zh|郭|相傳與周代的虢國有關。|郭子儀（唐代名將）、郭守敬（元代天文學家）、郭璞（東晉文學家）
+zh|邱|與「丘」同源，清代為避孔子名諱，才加上「阝」。|丘遲（南朝文學家）、丘處機（金元道士）（古書多寫作「丘」）
+zh|曾|相傳源自夏代的鄫國後代。|曾子（孔子弟子）、曾鞏（唐宋八大家之一）、曾國藩（清代大臣）
+zh|廖|相傳源自古代的廖國。|廖化（三國蜀漢將領）
+zh|賴|相傳源自古代的賴國。|
+zh|徐|相傳源自古代的徐國，嬴姓。|徐霞客（明代旅行家）、徐渭（明代書畫家）、徐光啟（明代科學家）、徐福（秦代方士）
+zh|周|相傳源自周朝王室後代。|周公旦（西周政治家）、周瑜（三國東吳將領）、周敦頤（北宋理學家）
+zh|葉|相傳源自楚國的沈諸梁，封在葉邑。「葉」作地名時讀ㄕㄜˋ。|葉適（南宋思想家）、葉夢得（宋代詞人）
+zh|蘇|相傳源自古代的蘇國。|蘇軾（北宋文學家）、蘇轍（北宋文學家）、蘇秦（戰國縱橫家）、蘇武（西漢使臣）
+zh|莊|相傳源自楚莊王的後代。|莊子（莊周，戰國思想家）
+zh|趙|宋朝皇室姓趙，《百家姓》第一個就是趙。|趙匡胤（宋太祖）、趙雲（三國蜀漢將領）、趙孟頫（元代書畫家）
+zh|梁|相傳源自周代的梁國。|梁鴻（東漢隱士，「舉案齊眉」的故事）
+zh|何|相傳與周代韓姓的分支有關。|何晏（三國曹魏玄學家）
+zh|孫|相傳有姬姓與媯姓等不同來源。|孫武（《孫子兵法》作者）、孫臏（戰國軍事家）、孫權（三國東吳開國君主）
+zh|馬|相傳源自戰國時趙奢的封號「馬服君」。|馬援（東漢名將）、馬超（三國蜀漢將領）、馬致遠（元代雜劇作家）
+zh|朱|相傳源自周代的邾國。|朱熹（南宋理學家）、朱元璋（明太祖）
+zh|胡|相傳與古代的胡國有關。|胡宗憲（明代抗倭總督）
+zh|高|相傳源自姜太公的後代。|高適（唐代邊塞詩人）、高啟（明初詩人）
+zh|羅|相傳源自古代的羅國。|羅貫中（《三國演義》作者）、羅隱（晚唐詩人）
+zh|宋|相傳源自周代的宋國。|宋濂（明初文學家）、宋應星（《天工開物》作者）
+zh|韓|相傳源自周代的韓國，戰國七雄之一的韓國也以此為名。|韓非（法家）、韓信（漢初名將）、韓愈（唐宋八大家之一）
+zh|唐|相傳源自堯帝後代封於唐。|唐寅（唐伯虎，明代畫家）
+zh|董|相傳源自上古養龍的豢龍氏「董父」。|董仲舒（西漢儒家）、董其昌（明代書畫家）
+zh|蕭|相傳源自周代的蕭國。|蕭何（漢初丞相）、蕭衍（梁武帝）、蕭統（昭明太子）
+zh|曹|相傳源自周代的曹國。|曹操（三國曹魏奠基者）、曹植（建安詩人）、曹雪芹（《紅樓夢》作者）、曹丕（魏文帝）
+zh|袁|相傳與春秋時陳國的「轅」氏有關。|袁紹（東漢末軍閥）、袁枚（清代詩人）、袁崇煥（明末將領）
+zh|鄧|相傳源自古代的鄧國。|鄧艾（三國曹魏將領）、鄧禹（東漢開國功臣）
+zh|潘|來源不只一種，是常見的姓。|潘安（西晉文學家，以美貌聞名）
+zh|彭|相傳源自上古的彭祖。|彭越（漢初名將）
+zh|蔣|相傳源自周公之子伯齡受封的蔣國。|蔣琬（三國蜀漢大臣）
+zh|杜|相傳源自古代的杜國。|杜甫（唐代詩人）、杜牧（唐代詩人）、杜預（西晉名將）
+zh|戴|相傳源自春秋宋國的戴公。|戴震（清代學者）
+zh|魏|相傳源自周代的魏國，戰國七雄之一。|魏徵（唐代名臣）、魏源（清代學者）
+zh|薛|相傳源自古代的薛國。|薛仁貴（唐代名將）、薛濤（唐代女詩人）
+zh|阮|相傳源自古代的阮國。|阮籍（竹林七賢）、阮咸（竹林七賢）
+zh|姜|相傳是炎帝的姓，古代姜太公也姓姜。|姜子牙（姜太公）、姜維（三國蜀漢將領）、姜夔（南宋詞人）
+zh|范|相傳源自春秋時晉國的范邑。|范仲淹（北宋名臣）、范蠡（春秋越國大夫）、范曄（《後漢書》作者）
+zh|方|相傳與上古神農氏後代有關。|方孝孺（明初學者）、方臘（北宋民變領袖）
+zh|石|相傳源自春秋衛國的大夫石碏。|石崇（西晉富豪）、石敬瑭（後晉開國皇帝）
+zh|姚|相傳是舜帝的姓之一。|姚崇（唐代宰相）
+zh|鍾|相傳源自春秋時宋國的鍾離邑。|鍾繇（三國曹魏書法家）、鍾會（三國曹魏將領）
+zh|金|來源不只一種，有一支與少昊金天氏有關。|金日磾（漢代大臣）、金聖歎（明末清初文學批評家）
+zh|陸|相傳源自齊國田氏的後代。|陸游（南宋詩人）、陸機（西晉文學家）、陸羽（唐代，《茶經》作者）
+zh|田|相傳源自春秋時陳國公子完，後來在齊國改姓田。|田單（戰國齊國將領）、田橫（秦末齊國貴族）
+zh|顧|相傳源自古代的顧國。|顧愷之（東晉畫家）、顧炎武（明末清初學者）
+zh|侯|相傳源自春秋晉國的侯氏。|侯方域（明末清初文人）
+zh|孟|相傳是魯國孟孫氏的後代。|孟子（孟軻，戰國儒家）、孟浩然（唐代詩人）
+zh|段|相傳源自春秋鄭國公子段。|段成式（唐代，《酉陽雜俎》作者）、段玉裁（清代，《說文解字注》作者）
+zh|賀|相傳源自春秋齊國的慶氏，因避諱改姓賀。|賀知章（唐代詩人）
+zh|常|相傳與上古黃帝的大臣常先有關。|常遇春（明初名將）
+zh|武|相傳源自周平王的小兒子，生下來手上有「武」字紋。|武則天（唐代女皇帝）
+zh|文|相傳源自周文王的後代。|文天祥（南宋名臣）、文徵明（明代書畫家）
+zh|尹|相傳源自古代官名「尹」。|尹吉甫（周宣王時大臣）
+zh|喬|相傳源自黃帝的陵墓所在地橋山。|喬吉（元代散曲作家）
+zh|龔|相傳源自共工氏後代。|龔自珍（清代思想家、詩人）
+zh|歐陽|複姓，相傳源自越王勾踐後代封於歐餘山之南。|歐陽修（北宋文學家）、歐陽詢（唐代書法家）
+zh|諸葛|複姓，相傳源自葛姓遷居諸縣，因而稱「諸葛」。|諸葛亮（三國蜀漢丞相）、諸葛瑾（三國東吳大臣）
+zh|司馬|複姓，源自古代掌管軍事的官名「司馬」。|司馬遷（《史記》作者）、司馬光（北宋史學家）、司馬懿（三國曹魏重臣）、司馬相如（西漢辭賦家）
+zh|上官|複姓，源自楚國官名「上官」。|上官婉兒（唐代才女、女官）
+zh|司徒|複姓，源自古代掌管民政的官名「司徒」。|
+zh|皇甫|複姓，相傳源自宋國的皇父氏。|皇甫謐（西晉醫學家）、皇甫嵩（東漢將領）
+zh|慕容|複姓，源自鮮卑族的慕容部。|慕容垂（後燕建立者）
+zh|令狐|複姓，相傳源自晉國大夫封於令狐。|令狐楚（唐代文臣）、令狐德棻（唐初史學家）
+zh|公孫|複姓，源自古代諸侯的孫輩。|公孫龍（戰國名家）、公孫瓚（東漢末軍閥）、公孫弘（西漢丞相）
+zh|夏侯|複姓，相傳源自夏朝後代杞國的國君。|夏侯惇（三國曹魏將領）、夏侯淵（三國曹魏將領）
+zh|東方|複姓，相傳源自伏羲氏的後代。|東方朔（西漢文學家）
+zh|西門|複姓，相傳源自居住在城西門的人。|西門豹（戰國魏國官員，治理鄴城）
+zh|南宮|複姓，相傳源自居住在南宮的人。|南宮适（孔子弟子）
+zh|端木|複姓，相傳與子貢（端木賜）有關。|端木賜（子貢，孔子弟子）
+zh|宇文|複姓，源自鮮卑族的宇文部。|宇文泰（西魏權臣、北周奠基者）、宇文愷（隋代建築家）
+zh|長孫|複姓，源自鮮卑拓跋氏的長房後代。|長孫無忌（唐初大臣）、長孫皇后（唐太宗皇后）
+zh|尉遲|複姓，源自西域于闐一帶或鮮卑的尉遲部。|尉遲敬德（唐初名將）
+zh|百里|複姓，相傳源自春秋時的百里奚。|百里奚（春秋秦國大夫）
+zh|公羊|複姓，相傳源自公羊高。|公羊高（傳《春秋》的學者）
+zh|淳于|複姓，相傳源自古代的淳于國。|淳于髡（戰國齊國辯士）、淳于意（西漢名醫）
+zh|申屠|複姓，相傳源自申屠狄。|申屠嘉（漢初丞相）
+zh|呼延|複姓，源自匈奴族的呼延部。|呼延贊（北宋將領）
+zh|鍾離|複姓，源自古代的鍾離國。|鍾離春（傳說中的齊國王后「無鹽」）
+zh|拓跋|複姓，源自鮮卑族的拓跋部。|拓跋珪（北魏道武帝）
+jp|佐藤|日本人口最多的姓之一。一般認為「佐」與官名有關，「藤」來自藤原氏。|佐藤継信（源義經的家臣）
+jp|鈴木|日本人口很多的姓，相傳起源於紀伊國（今和歌山縣）一帶。|鈴木春信（江戶時代浮世繪畫家）、鈴木貫太郎（昭和時期首相）
+jp|高橋|意思是「高高的橋」，原本是地名。|高橋是清（昭和初期財政家）
+jp|田中|意思是「田地中間」，是常見的姓。|田中正造（明治時代社會運動家）
+jp|伊藤|與藤原氏有關，「伊」指伊勢國。|伊藤博文（日本第一任首相）、伊藤若冲（江戶時代畫家）
+jp|渡辺|原本是地名，「渡」是渡口。有「渡邊」等不同寫法。|渡辺崋山（江戶時代畫家、學者）、渡邊綱（平安時代武士）
+jp|山本|意思是「山腳下」，是常見的姓。|山本五十六（海軍軍人）、山本勘助（武田家軍師，傳說色彩濃）
+jp|小林|意思是「小樹林」。|小林一茶（江戶時代俳人）
+jp|加藤|與藤原氏有關，「加」指加賀國。|加藤清正（戰國時代武將）
+jp|斎藤|與藤原氏有關，「斎」指伊勢神宮的齋宮。|斎藤道三（戰國時代大名）
+jp|井上|意思是「水井旁邊」。|井上馨（明治時代政治家）
+jp|木村|意思是「樹木多的村子」。|木村重成（大坂之陣的武將）
+jp|石川|意思是「石頭多的河」。|石川五右衛門（傳說中的大盜）、石川啄木（明治時代詩人）
+jp|橋本|意思是「橋邊」。|橋本左內（幕末志士）
+jp|前田|意思是「前面的田」。|前田利家（戰國時代大名）
+jp|近藤|與藤原氏有關，「近」指近江國。|近藤勇（新選組局長）
+jp|坂本|意思是「山坡下」。|坂本龍馬（幕末志士）
+jp|藤原|平安時代最有權勢的貴族家族。|藤原道長（平安時代權臣）、藤原定家（歌人）、藤原不比等（飛鳥時代政治家）
+jp|小野|古代的豪族姓氏。|小野妹子（遣隋使）、小野小町（平安時代女歌人）
+jp|宮本|意思是「神社附近」。|宮本武藏（江戶時代劍客）
+jp|安藤|與藤原氏有關，「安」指安房等地。|安藤廣重（歌川廣重的本姓，江戶時代浮世繪畫家）
+jp|今井|意思是「新井」。|今井宗久（戰國時代茶人、商人）
+jp|真田|信濃國（今長野縣）的武家，在戰國時代很有名。|真田幸村（真田信繁）、真田昌幸（戰國時代武將）
+jp|伊達|陸奧國（東北）的武家。|伊達政宗（戰國至江戶初期大名）
+jp|上杉|關東的名門武家。|上杉謙信（戰國時代大名）
+jp|織田|尾張國（今愛知縣）的武家。|織田信長（戰國時代大名）
+jp|明智|美濃國（今岐阜縣）的武家。|明智光秀（戰國時代武將）
+jp|長宗我部|土佐國（今高知縣）的武家。|長宗我部元親（戰國時代大名）
+jp|京極|近江國的武家，源自宇多源氏。|京極高次（戰國至江戶初期大名）
+jp|藤堂|近江國出身的武家。|藤堂高虎（戰國至江戶初期大名）
+jp|橘|古代賜姓，與橘子有關。|橘諸兄（奈良時代政治家）
+jp|一条|平安時代以來的公家（貴族）名門，五攝家之一。|一条兼良（室町時代公卿、學者）
+jp|九条|平安時代以來的公家（貴族）名門，五攝家之一。|九条兼実（平安末至鎌倉初期公卿）
+jp|西園寺|鎌倉時代以來的公家（貴族）名門。|西園寺公望（明治至昭和時期政治家）
+jp|有栖川|江戶時代的皇族「宮家」之一。|有栖川宮熾仁親王（幕末至明治皇族）
+jp|秋月|九州的武家。|秋月種長（戰國至江戶初期大名）
+kr|김|韓國人口最多的姓，約每五個人就有一個姓金。漢字是「金」。|金庾信（新羅名將）、金正浩（朝鮮地圖學家，繪製《大東輿地圖》）
+kr|이|韓國人口很多的姓，漢字常是「李」。|李舜臣（朝鮮名將）、李滉（朝鮮儒學者）、李珥（朝鮮儒學者）
+kr|박|漢字是「朴」，傳說新羅始祖朴赫居世姓朴。|朴赫居世（新羅傳說中的始祖）、朴趾源（朝鮮實學者）
+kr|최|漢字是「崔」。|崔致遠（新羅學者）、崔瑩（高麗將領）
+kr|정|漢字有「鄭」「丁」等。|鄭夢周（高麗學者）、鄭道傳（朝鮮開國功臣）、丁若鏞（朝鮮實學者）
+kr|강|漢字是「姜」。|姜邯贊（高麗名將）
+kr|조|漢字是「趙」「曺」等。|趙光祖（朝鮮儒學者）
+kr|윤|漢字是「尹」。|
+kr|장|漢字是「張」「蔣」等。|蔣英實（朝鮮科學家，製作水時計等儀器）
+kr|임|漢字是「林」「任」。|林巨正（朝鮮時代盜賊首領）
+kr|서|漢字是「徐」。|徐熙（高麗外交家）
+kr|신|漢字是「申」「辛」「愼」等。|申師任堂（朝鮮女性藝術家）
+kr|권|漢字是「權」。|權慄（壬辰倭亂的朝鮮將領）
+kr|황|漢字是「黃」。|黃真伊（朝鮮時代妓生、詩人）
+kr|안|漢字是「安」。|安重根（朝鮮獨立運動家）
+kr|송|漢字是「宋」。|宋時烈（朝鮮儒學者）
+kr|류|漢字是「柳」「劉」。|柳成龍（朝鮮宰相，壬辰倭亂時輔佐朝廷）
+kr|전|漢字是「全」「田」等。|全琫準（東學農民運動領袖）
+kr|허|漢字是「許」。|許浚（朝鮮醫學家，《東醫寶鑑》作者）
+kr|남궁|複姓，漢字是「南宮」。|
+kr|선우|複姓，漢字是「鮮于」。|
+kr|황보|複姓，漢字是「皇甫」。|
+kr|제갈|複姓，漢字是「諸葛」。|
+en|Smith|英語世界最常見的姓之一，原意是「鐵匠」。|Adam Smith（亞當·斯密，經濟學家）
+en|Johnson|意思是「約翰的兒子」。|Samuel Johnson（編寫《英語大辭典》的作家）
+en|Brown|原本形容髮色或膚色偏棕。|John Brown（美國廢奴主義者）
+en|Jones|意思是「約翰的兒子」，在威爾斯很常見。|Inigo Jones（英國建築師）、John Paul Jones（美國獨立戰爭海軍軍官）
+en|Miller|原意是「磨坊主人」。|
+en|Wilson|意思是「威爾的兒子」。|Woodrow Wilson（美國第28任總統）
+en|Taylor|原意是「裁縫師」。|Zachary Taylor（美國第12任總統）
+en|Moore|原意是「住在荒野或沼地的人」。|Thomas Moore（愛爾蘭詩人）
+en|Clark|原意是「書記、抄寫員」。|William Clark（參與劉易斯與克拉克探險）
+en|Lewis|源自威爾斯與法語的人名。|Meriwether Lewis（劉易斯與克拉克探險隊領隊）
+en|Walker|原意是「縮絨工人」，處理羊毛布料的工匠。|
+en|Wright|原意是「工匠、製造者」。|
+en|Adams|意思是「亞當的兒子」。|John Adams（美國第2任總統）、John Quincy Adams（美國第6任總統）
+en|Nelson|意思是「尼爾的兒子」。|Horatio Nelson（英國海軍名將）
+en|Cook|原意是「廚師」。|James Cook（英國探險家、航海家）
+en|Morgan|威爾斯的人名，常見於威爾斯。|Henry Morgan（十七世紀英國私掠船長）
+en|Cooper|原意是「桶匠」。|
+en|Wolfe|意思是「狼」。|James Wolfe（英國將軍）
+en|Marlowe|源自古英語，意思大致是「湖邊的遺跡」。|Christopher Marlowe（莎士比亞同時代的劇作家）
+en|Hawthorne|意思是「山楂樹」。|Nathaniel Hawthorne（美國作家，《紅字》作者）
+en|Nightingale|意思是「夜鶯」。|Florence Nightingale（南丁格爾，現代護理的奠基者）
+en|Lancaster|源自英國地名，與蘭開斯特家族有關。|John of Gaunt（第一代蘭開斯特公爵）
+en|Fairfax|意思是「金髮」。|Thomas Fairfax（英國內戰時議會軍將領）
+en|Pendragon|威爾斯語，意思是「龍首領」。|Uther Pendragon（傳說中亞瑟王的父親）
+en|Sinclair|源自法國地名 Saint-Clair。|
+fr|Martin|源自聖馬丁（Saint Martin），是法國很常見的姓。|
+fr|Dubois|意思是「住在樹林附近的人」。|
+fr|Leroy|意思是「國王」。|
+fr|Fournier|原意是「麵包師傅、爐灶工人」。|
+fr|Rousseau|原意是「紅髮的人」。|Jean-Jacques Rousseau（盧梭，啟蒙思想家）
+fr|Fontaine|意思是「泉水」。|Jean de La Fontaine（拉封丹，寓言詩人）
+fr|Delacroix|意思是「十字架旁的人」。|Eugène Delacroix（德拉克洛瓦，浪漫派畫家）
+fr|Beaumarchais|法國劇作家的筆名，常被當作姓氏。|Pierre Beaumarchais（《費加洛的婚禮》作者）
+fr|Valois|源自法國地名，與瓦盧瓦王朝有關。|
+fr|Beaumont|意思是「美麗的山丘」。|Jeanne-Marie Leprince de Beaumont（《美女與野獸》的作者）
+fr|Villeneuve|意思是「新城鎮」。|Pierre-Charles Villeneuve（法國海軍將領）
+de|Müller|原意是「磨坊主人」，德國最常見的姓之一。|
+de|Schmidt|原意是「鐵匠」。|
+de|Schneider|原意是「裁縫師」。|
+de|Weber|原意是「織布工人」。|Max Weber（社會學家）、Carl Maria von Weber（作曲家）
+de|Wagner|原意是「車匠」。|Richard Wagner（華格納，作曲家）
+de|Koch|原意是「廚師」。|Robert Koch（細菌學家）
+de|Hoffmann|原意是「莊園管理人」。|E.T.A. Hoffmann（浪漫派作家、作曲家）
+de|Hartmann|意思是「堅強的人」。|Hartmann von Aue（中世紀詩人）
+de|Adler|意思是「老鷹」。|
+de|Morgenstern|意思是「晨星」。|
+es|García|西班牙最常見的姓之一。|Gabriel García Márquez（作家）、Federico García Lorca（詩人）
+es|Rodríguez|意思是「羅德里戈的兒子」，「-ez」結尾表示「某某的兒子」。|
+es|González|意思是「貢薩洛的兒子」。|
+es|Fernández|意思是「費爾南多的兒子」。|
+es|Martínez|意思是「馬丁的兒子」。|
+es|Sánchez|意思是「桑喬的兒子」。|
+es|Pérez|意思是「佩德羅的兒子」。|
+es|Gómez|意思是「戈梅的兒子」。|
+es|Díaz|意思是「迭戈的兒子」。|
+es|Romero|原意是「前往羅馬的朝聖者」。|
+es|Torres|意思是「塔樓」。|
+es|Castro|意思是「城堡、要塞」。|Rosalía de Castro（加利西亞女詩人）
+it|Rossi|義大利最常見的姓之一，意思是「紅髮的人」。|
+it|Russo|意思是「紅髮的人」。|
+it|Colombo|意思是「鴿子」。|Cristoforo Colombo（哥倫布）
+it|Ricci|意思是「捲髮」。|Matteo Ricci（利瑪竇，來華耶穌會傳教士）
+it|Esposito|原意是「被遺棄、被收養的孩子」。|
+it|Visconti|中世紀統治米蘭的家族。|Gian Galeazzo Visconti（米蘭公爵）
+it|Sforza|繼瓦盧瓦與維斯孔蒂家之後統治米蘭的家族。|Francesco Sforza（米蘭公爵）
+it|Gonzaga|中世紀至文藝復興時期統治曼圖亞的家族。|Federico II Gonzaga（曼圖亞公爵）
+it|Orsini|羅馬的名門貴族，意思與「小熊」有關。|
+it|Della Rovere|文藝復興時期的名門，出過兩位教宗。|Julius II（教宗儒略二世）
+ru|Иванов|意思是「伊凡的兒子」，俄國最常見的姓之一。|
+ru|Петров|意思是「彼得的兒子」。|
+ru|Романов|意思是「羅曼的兒子」，也是羅曼諾夫王朝的姓。|Mikhail Romanov（羅曼諾夫王朝第一任沙皇）
+ru|Оболенский|留里克王朝後代的公爵家族。|
+ru|Вяземский|留里克王朝後代的公爵家族。|Pyotr Vyazemsky（詩人，普希金的朋友）
+ru|Державин|俄羅斯貴族姓氏。|Gavrila Derzhavin（十八世紀詩人）
+ru|Орлов|意思與「老鷹」有關。|Grigory Orlov（葉卡捷琳娜二世的寵臣）
+ru|Воронцов|俄羅斯名門貴族，意思與「烏鴉」有關。|Mikhail Vorontsov（十九世紀將領、總督）
+ru|Шереметев|俄羅斯名門貴族。|Boris Sheremetev（彼得大帝時期的元帥）
+nd|Johansson|瑞典語「約翰的兒子」。|
+nd|Andersson|瑞典語「安德斯的兒子」，「-sson」結尾表示「某某的兒子」。|
+nd|Hansen|丹麥、挪威語「漢斯的兒子」，「-sen」結尾表示「某某的兒子」。|
+nd|Nielsen|丹麥、挪威語「尼爾斯的兒子」。|Carl Nielsen（丹麥作曲家）
+nd|Jensen|丹麥、挪威語「延斯的兒子」。|
+nd|Larsen|丹麥、挪威語「勞里茨的兒子」。|
+nd|Sørensen|丹麥、挪威語「瑟倫的兒子」。|
+nd|Virtanen|芬蘭最常見的姓之一，源自芬蘭語「virta」（河流）。|
+nd|Berg|意思是「山」。|
+nd|Lindgren|意思是「菩提樹的樹枝」。|`.split("\n").map(l => { const [g,x,intro,ppl] = l.split("|"); return [g+"|"+x, {intro, people:ppl}]; }));
+const surGroup = c => isZh(c) ? "zh" : c;
+function surInfoBlock(n){
+  const x = n.surname, info = SUR_INFO.get(surGroup(n.country)+"|"+x);
+  const link = h("a",{href:"https://zh.wikipedia.org/w/index.php?search="+encodeURIComponent(x+" 姓"),target:"_blank",rel:"noopener"},"到維基百科查「"+x+"」");
+  if (!info) return [h("p",null,"內建資料還沒有這個姓的介紹（也可能是創作用的姓氏）。"), h("p",{className:"small"},link)];
+  return [h("p",null,info.intro),
+    info.people ? h("p",null,h("b",null,"歷史上姓「"+x+"」的人："),info.people) : null,
+    h("p",{className:"small"},"簡短整理，來源說法不一，正式使用前請再查證。",link)];
+}
 function nameCard(n){
   const zh = isZh(n.country);
   const head = zh
@@ -3936,13 +4185,13 @@ function nameCard(n){
   fb.dataset.fav = favKey(n); paintFav(fb, favKey(n));
   const chars = zh ? (n.chars && n.chars.length ? n.chars : [...n.name].map(c => CHARS.get(c)).filter(Boolean)) : [];
   let reading = n.reading || (zh ? [...n.name].map(c => CHARS.get(c)?.zhuyin || "（查不到）").join("　") : "");
-  if (zh && n.surname) reading = (surReading(n.surname) || "（姓的注音查不到）") + "　｜　" + reading;
+  if (zh && n.surname) reading = (surReading(n.surname) || "（姓的注音查不到）") + (n.name ? "　｜　" + reading : "");
   return h("article",{className:"card"},
     h("div",{className:"top"},head,fb),
     zh ? (reading ? h("div",{className:"small"},reading) : null) : foreignLines(n,reading),
     nameVoice(n),
-    h("div",null,h("span",{className:"tag"},G_LABEL[n.g]||"不限"),(n.tags||[]).map(t=>h("span",{className:"tag"},t))),
-    h("p",null,n.meaning),
+    n.name ? h("div",null,h("span",{className:"tag"},G_LABEL[n.g]||"不限"),(n.tags||[]).map(t=>h("span",{className:"tag"},t))) : null,
+    n.name ? h("p",null,n.meaning) : surInfoBlock(n),
     chars.length ? h("details",null,h("summary",null,"看每個字的意思"),
       h("dl",null,chars.map(c=>[h("dt",null,c.char+(c.zhuyin?" "+c.zhuyin:"")),h("dd",null,[c.meaning,c.naming?"寓意："+c.naming:""].filter(Boolean).join("。"))]))) : null,
     n.flower ? h("p",{className:"small"},"花語靈感："+n.flower) : null,
@@ -4316,6 +4565,17 @@ function generate(){
   const q = conditions(), msg = [];
   if (q.badInc) return {list:[], msg:["中文名字的指定用字請填中文。"]};
   if (q.homo?.error) return {list:[], msg:[q.homo.error]};
+  if ($("surMode").value === "only") {   /* 只要姓氏：不產生名字 */
+    const set = new Set();
+    const known = [...new Set([...SURNAMES[q.c].flat(), ...(isZh(q.c) ? [...BJX_SINGLE, ...BJX_DOUBLE] : [])])].filter(x => SUR_INFO.has(surGroup(q.c) + "|" + x));
+    for (let i = 0; i < 300 && set.size < 6; i++) {
+      /* 沒限制常見程度時，多挑有介紹的姓，讓下面比較常看到介紹 */
+      const x = !q.rarity && known.length && Math.random() < .7 ? rand(known) : isZh(q.c) && Math.random() < .12 ? rand(BJX_DOUBLE) : randomSurname(q.c, q.rarity);
+      if (x) set.add(x);
+    }
+    const only = [...set].map(x => ({country:q.c, name:"", surname:x, reading:q.c === "jp" ? (JP_KANA.get(x) || "") : "", g:"u", tags:[], eras:[], meaning:"只有姓氏，名字可以自己再想。", note:""}));
+    return {list:only, msg: only.length ? [] : ["這個國家沒有內建姓氏。"]};
+  }
   let list = shuffle(filterLib(q));
   if (q.zh && (q.era !== "classic" || q.use.length)) {
     let found = combos(q, true);
