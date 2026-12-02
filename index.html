@@ -197,7 +197,18 @@ dd{margin:0}
 @keyframes blink{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.cover .enter{animation:none}}
 @keyframes fade{to{opacity:0}}
+html{scrollbar-gutter:stable}
 html.covered{overflow:hidden}
+.usebtn{align-self:flex-start;border-radius:999px;padding:3px 13px;font-size:.88rem}
+.usebtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.form{gap:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two[hidden]{display:none}
+.form legend{margin-bottom:6px}
+details.adv{border:1px solid var(--line);border-radius:calc(var(--r) * .7);padding:2px 12px}
+details.adv>summary{padding:9px 0}
+.advbody{display:flex;flex-direction:column;gap:14px;padding:4px 0 14px}
+#bjx summary{font-weight:400;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -208,7 +219,7 @@ html.covered{overflow:hidden}
     <div class="big" aria-hidden="true"><span>取</span><span>名</span><span>所</span></div>
     <div class="big trace" aria-hidden="true"><span>取</span><span>名</span><span>所</span></div>
     <p class="tag2">幫角色取名字、查字義、找花語靈感</p>
-    <p class="enter">點一下畫面開始</p>
+    <p class="enter" id="enterText">點一下畫面開始</p>
   </div>
 </div></div>
 <div class="wrap">
@@ -242,23 +253,37 @@ html.covered{overflow:hidden}
       <fieldset><legend>性別</legend><div class="chips" id="genderChips"></div></fieldset>
       <div><label for="country">國家／語言</label><select id="country"></select></div>
       <div><label for="era">年代</label><select id="era"></select></div>
-      <fieldset><legend>希望的意義（可複選）</legend><div class="chips" id="tagChips"></div></fieldset>
-      <div><label for="wish">自己寫希望的意義</label><input id="wish" maxlength="60" placeholder="例如：海、月亮、自由"><span class="small">可寫多個，用「、」或空格分開。</span></div>
-      <div><label for="rarity">常見程度</label><select id="rarity"><option value="">不限</option><option value="common">常見</option><option value="rare">特別／少見（適合角色）</option></select></div>
-      <div><label for="surMode">姓氏</label><select id="surMode"><option value="">不加姓</option><option value="own">自己填</option><option value="random">隨機配姓</option><option value="random2">隨機複姓（中文）</option></select></div>
-      <div id="surWrap" hidden><label for="surname">填入姓氏</label><input id="surname" maxlength="20" placeholder="例如：林"></div>
-      <div id="midBox" hidden><label for="midMode" id="midLabel">中間名</label><select id="midMode"><option value="">不加中間名</option><option value="random">隨機增加中間名</option><option value="own">自己填</option></select></div>
-      <div id="midWrap" hidden><label for="midname">填入中間名</label><input id="midname" maxlength="30"></div>
-      <details class="zh" id="bjx"><summary>百家姓與常用姓（點一下就填入）</summary>
-        <input id="surSearch" placeholder="搜尋姓氏或注音" aria-label="搜尋姓氏" style="margin:8px 0"><div class="chips surlist" id="surChips"></div></details>
-      <div><label for="include">名字裡一定要有的字</label><input id="include" maxlength="12" placeholder="例如：晴（外文可填字母）"></div>
-      <div class="zh"><label for="pos">這個字放在哪裡</label><select id="pos"><option value="">都可以</option><option value="first">名字第一個字</option><option value="last">名字最後一個字</option></select></div>
-      <div class="zh"><label for="homo">同音不同字</label><input id="homo" maxlength="20" placeholder="例如：子晴，或 ㄗˇ ㄑㄧㄥˊ">
-        <label class="check"><input type="checkbox" id="anyTone"> 聲調不同也可以</label></div>
-      <div class="zh"><label for="len">名字字數</label><select id="len"><option value="">不限</option><option value="1">單名</option><option value="2">雙名</option></select></div>
-      <div class="zh"><label for="avoid">不想用的字</label><input id="avoid" placeholder="例如：淑美"></div>
+      <fieldset><legend>意義（可複選）</legend><div class="chips" id="tagChips"></div>
+        <input id="wish" maxlength="60" placeholder="其他意義，例如：海 月亮" aria-label="自己寫其他意義" style="margin-top:8px"></fieldset>
+      <div><label for="surMode">姓氏</label><select id="surMode"><option value="">不加姓</option><option value="own">自己填</option><option value="random">隨機配姓</option><option value="random2">隨機複姓</option></select></div>
+      <div id="surWrap" hidden><input id="surname" maxlength="20" placeholder="例如：林" aria-label="姓氏"></div>
+      <details class="zh" id="bjx"><summary>從百家姓選</summary>
+        <input id="surSearch" placeholder="找姓氏或注音" aria-label="搜尋姓氏" style="margin:8px 0"><div class="chips surlist" id="surChips"></div></details>
+      <div id="useBox" hidden><label for="useMode">挑的字</label><div class="chips" id="useChips" style="margin-bottom:8px"></div>
+        <div class="row" style="margin-bottom:8px"><button type="button" id="useAll" class="usebtn">全選</button><button type="button" id="useNone" class="usebtn">全取消</button><button type="button" id="useTrash" class="usebtn" aria-label="把勾選的字丟掉" title="把勾選的字丟掉">🗑</button></div>
+        <div class="status" id="useConfirm" hidden style="margin-bottom:8px"><p id="useConfirmText" style="margin:0 0 8px"></p>
+          <div class="row"><button type="button" class="primary usebtn" id="useConfirmYes">丟掉</button><button type="button" class="usebtn" id="useConfirmNo">先不要</button></div></div>
+        <select id="useMode"><option value="any">至少用一個</option><option value="only">只用這些字</option><option value="off">先不用</option></select>
+        <label class="check"><input type="checkbox" id="useHomo"> 同音字也可以</label></div>
+      <details class="adv" id="adv"><summary>更多條件</summary>
+        <div class="advbody">
+          <div class="two">
+            <div><label for="rarity">常見程度</label><select id="rarity"><option value="">不限</option><option value="common">常見</option><option value="rare">少見</option></select></div>
+            <div class="zh"><label for="len">字數</label><select id="len"><option value="">不限</option><option value="1">單名</option><option value="2">雙名</option></select></div>
+          </div>
+          <div id="midBox" hidden><label for="midMode" id="midLabel">中間名</label><select id="midMode"><option value="">不加</option><option value="random">隨機</option><option value="own">自己填</option></select></div>
+          <div id="midWrap" hidden><input id="midname" maxlength="30" aria-label="中間名"></div>
+          <div class="zh two">
+            <div><label for="include">一定要有的字</label><input id="include" maxlength="12" placeholder="例如：晴"></div>
+            <div><label for="pos">位置</label><select id="pos"><option value="">不限</option><option value="first">第一字</option><option value="last">最後一字</option></select></div>
+          </div>
+          <div class="zh"><label for="homo">同音字</label><input id="homo" maxlength="20" placeholder="例如：子晴 或 ㄗˇ ㄑㄧㄥˊ">
+            <label class="check"><input type="checkbox" id="anyTone"> 聲調可以不同</label></div>
+          <div class="zh"><label for="avoid">不要的字</label><input id="avoid" placeholder="例如：淑美"></div>
+        </div>
+      </details>
       <button type="submit" class="primary go">隨機生成 6 個</button>
-      <button type="button" id="resetBtn">清除條件</button>
+      <button type="button" id="resetBtn">清除</button>
     </form>
     </div>
     <div class="stack">
@@ -277,9 +302,20 @@ html.covered{overflow:hidden}
       <div class="row"><input id="charInput" placeholder="例如：品妍"><button type="submit" class="primary">查詢</button><button type="button" id="randChar">隨機看一個字</button></div>
       <p class="small" style="margin-top:10px">正式使用前，請到 <a href="https://dict.revised.moe.edu.tw/" target="_blank" rel="noopener">教育部《重編國語辭典》</a>確認讀音與字義，筆畫可查 <a href="https://dict.variants.moe.edu.tw/" target="_blank" rel="noopener">教育部《異體字字典》</a>。</p>
     </form>
+    <div class="panel" id="pickPanel" hidden>
+      <h2>我挑的字（要拿去取名字）</h2>
+      <div class="chips" id="pickChips"></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="primary" id="goUse">拿去取名字 »</button><button type="button" id="clearUse">全部取消</button></div>
+    </div>
     <div class="status" id="charStatus" role="status"></div>
+    <div class="row" id="charPickRow" hidden><button type="button" class="usebtn" id="pickAllCur">全選這些字卡</button><button type="button" class="usebtn" id="pickNoneCur">取消這些字卡</button></div>
     <div class="grid" id="charResults"></div>
-    <div class="panel"><h2>內建字庫（點一下就能查）</h2><div class="chips" id="charList"></div></div>
+    <div class="panel"><h2>內建字庫（可以用部首找字）</h2>
+      <div class="row"><input id="radSearch" maxlength="1" placeholder="輸入部首或某個字，例如：水" aria-label="輸入部首或某個字"><button type="button" id="radAll">看全部</button></div>
+      <p class="small" id="radInfo" style="margin:8px 0"></p>
+      <div class="chips surlist" id="radChips" aria-label="部首列表"></div>
+      <h2 style="margin-top:14px" id="radTitle">全部的字（點一下就能查）</h2>
+      <div class="chips" id="charList"></div></div>
   </section>
 
   <section id="tab-flower" class="stack" hidden>
@@ -4080,14 +4116,33 @@ const normZ = (z,any) => { z = z.replace(/[˙ˉ]/g,""); return any ? z.replace(/
 /* 自己寫的意義：關鍵詞 → 相關字 */
 const SYN_RAW = "海:海洋瀚滄溟瀾汐浩|水:水清澄湛泠漪瀲沐淵泠|河:江川洛淮沅湘淇沂|月:月朧朔玥望汐|星:星辰曜璇|太陽:陽曦旭晞昀暉|陽光:陽曦旭晞昀暉煦|光:光明曜曄燁煜熠昭晞曦暉輝瑩|火:炎焱燼熾燃煜燁燭燈烈|風:風嵐颯|雨:雨霖霏霽露|雪:雪霜冽寒|冬:雪霜冽寒|春:春櫻桃杏芊|夏:夏荷暄|秋:秋楓|天空:霄蒼昊雲虹宇|雲:雲霄靄雯|山:山岳峰嵩崢嵐|森林:林森梧檀楠柏松|樹:柏松桐梧榆槐檀楠楓柳|花:花卉櫻梅蘭蓮荷棠槿薇芙桃杏|草:芷蘭芸蕙蘅芊葵|鳥:鳶鶴鴻雁鷺鳳凰鸞燕鵬翎羽|飛:翔翱羽鵬鳶|自由:翔翱鳶風羽野逸雲|夜:夜宵暮墨玄朧闌|黑:墨玄黛冥夜|白:白皓素霜雪|紅:紅絳丹朱緋彤|藍:藍蒼滄碧|綠:翠碧青|冷:霜雪冽寒泠凜冥|孤:孤寂默闌離|神秘:玄幽隱冥霧幻緲淵|夢:夢幻朧緲|強:雄毅凱烈傲崢鵬|勇:勇毅凱烈駿|王:君臨御宸廷鳳麟龍|帝:宸御臨龍|戰:劍刃鋒武烈|劍:劍刃鋒|俠:劍豪義瀟颯|音樂:音樂弦琴瑟笙簫箏笛韶韻歌|書:書卷硯墨簡聿翰文|詩:詩吟辭韻|聰明:睿智慧敏聰穎哲靈|智:睿智慧哲穎策|平安:安寧泰康晏祐佑|健康:康健泰|快樂:樂欣怡悅愉歆笑歡|開心:樂欣怡悅愉歆笑歡|幸福:福祥祺瑞禎嘉|希望:希望曦晞曉旭|溫柔:柔溫婉怡漪煦|善良:善仁淑惠恩|美:美麗妍姝瑤倩|玉:玉瑜瑾瑤瓊璐琛琳琪瑄玨珩|寶:寶珍琛鈺瑤|思念:念憶懷思歸|愛:愛恩珍念緣|時間:辰時晏朔韶|新:新初曉朔蘇|家:家庭歸寧";
 const SYN = SYN_RAW.split("|").map(x => x.split(":"));
+/* 把一個意義詞拆成小段：「平安健康」→ 平安健康、平安、健康；兩個字的詞也拆成單字 */
+const STOP_CH = "的之感一般像如很想要希望";
+function pieces(t){
+  const out = new Set([t]);
+  if (t.length > 2) for (let i = 0; i < t.length; i += 2) out.add(t.slice(i, i + 2));
+  if (t.length <= 3) for (const c of t) out.add(c);
+  return [...out].filter(x => x.length > 1 || !STOP_CH.includes(x));
+}
+const tagSets = new Map();
+function tagCharSet(t){
+  if (!tagSets.has(t)) {
+    const ps = pieces(t), set = new Set([...(TAG_CHARS[t] || "")]);
+    for (const v of CHARS.values()) if (ps.some(x => v.meaning.includes(x) || v.naming.includes(x))) set.add(v.char);
+    tagSets.set(t, set);
+  }
+  return tagSets.get(t);
+}
+const pickedHit = cs => [...picked].some(t => cs.some(c => tagCharSet(t).has(c)));
 function parseWish(){
   const terms = $("wish").value.split(/[\s、，,；;\/]+/).filter(Boolean);
   return terms.map(t => {
     const keys = SYN.filter(([k]) => t.includes(k));
     const bare = t.replace(/^(像|如|希望|想要|很)/,"").replace(/(一樣|般|的感覺|感)$/,"") || t;
     const chars = new Set(keys.flatMap(([,v]) => [...v]).filter(c => CHARS.has(c)));
-    for (const v of CHARS.values()) if (v.char === bare || v.meaning.includes(bare) || v.naming.includes(bare)) chars.add(v.char);
-    return {term:t, words:[bare, ...keys.map(([k])=>k)], chars};
+    const ps = pieces(bare);   /* 放寬：詞的每一小段只要有一個字符合就算 */
+    for (const v of CHARS.values()) if (ps.some(x => v.char === x || v.meaning.includes(x) || v.naming.includes(x))) chars.add(v.char);
+    return {term:t, words:[...new Set([bare, ...ps, ...keys.map(([k])=>k)])], chars};
   });
 }
 const wishHitsEntry = (n,wish) => !wish.length || wish.some(w => w.words.some(x => n.meaning.includes(x) || n.tags.some(t=>t.includes(x))) || (isZh(n.country)||n.country==="zh") && [...n.name].some(c => w.chars.has(c)));
@@ -4095,6 +4150,32 @@ const wishScore = (cs,wish) => wish.filter(w => cs.some(c => w.chars.has(c))).le
 
 /* 取名頁 */
 let gender = ""; const picked = new Set(); let limit = 12;
+/* 從「查字義」挑來取名的字（存在這台裝置的瀏覽器裡） */
+const USE_KEY = "huazi-use";
+let useChars = [];
+try { useChars = (JSON.parse(localStorage.getItem(USE_KEY)) || []).filter(c => typeof c === "string" && c.length === 1); } catch {}
+let useOff = new Set();   /* 挑了但這次先不用的字 */
+try { useOff = new Set(JSON.parse(localStorage.getItem(USE_KEY + "-off")) || []); } catch {}
+const activeUse = () => useChars.filter(c => !useOff.has(c));
+/* 同音也可以：把讀音相同的字也算進去 */
+function expandUse(cs){
+  if (!cs.length || !$("useHomo").checked) return cs;
+  const any = $("anyTone").checked, sy = new Set(cs.flatMap(c => readings(c).map(z => normZ(z,any))));
+  return [...new Set([...cs, ...[...CHARS.keys()].filter(c => readings(c).some(z => sy.has(normZ(z,any))))])];
+}
+function paintUse(){
+  useOff = new Set([...useOff].filter(c => useChars.includes(c)));
+  $("useConfirm").hidden = true; $("useTrash").disabled = !activeUse().length;
+  try { localStorage.setItem(USE_KEY, JSON.stringify(useChars)); localStorage.setItem(USE_KEY + "-off", JSON.stringify([...useOff])); } catch {}
+  document.querySelectorAll("[data-use]").forEach(b => { const on = useChars.includes(b.dataset.use); b.setAttribute("aria-pressed", on); b.textContent = on ? "☑ 已加入取名" : "☐ 加入取名"; });
+  const chip = c => h("button",{type:"button",title:"從挑的字拿掉「"+c+"」",on:{click:()=>toggleUse(c)}},c+" ✕");
+  const tick = c => h("button",{type:"button",className:"usebtn","aria-pressed":String(!useOff.has(c)),title:"勾選或取消「"+c+"」",on:{click:()=>{ useOff.has(c) ? useOff.delete(c) : useOff.add(c); paintUse(); refresh(); }}}, (useOff.has(c) ? "☐ " : "☑ ") + c);
+  $("pickPanel").hidden = !useChars.length; $("pickChips").replaceChildren(...useChars.map(chip));
+  $("useChips").replaceChildren(...useChars.map(tick));
+  $("useBox").hidden = !useChars.length || !isZh($("country").value);
+}
+function toggleUse(c){ const i = useChars.indexOf(c); if (i < 0) useChars.push(c); else { useChars.splice(i,1); useOff.delete(c); } paintUse(); refresh(); }
+const useBtn = c => { const b = h("button",{type:"button",className:"usebtn",on:{click:()=>toggleUse(c)}}); b.dataset.use = c; return b; };
 function chipGroup(box, items, isOn, onClick){
   box.replaceChildren(...items.map(([v,label]) => {
     const b = h("button",{type:"button",on:{click:()=>{onClick(v); [...box.children].forEach((x,i)=>x.setAttribute("aria-pressed",isOn(items[i][0])));}}},label);
@@ -4124,7 +4205,8 @@ function conditions(){
     badInc: zh && inc !== "" && ![...inc].some(isHan),
     pos: zh ? $("pos").value : "", len: zh ? Number($("len").value) : 0,
     avoid: zh ? [...$("avoid").value].filter(isHan) : [], homo: zh ? parseHomo() : null,
-    surname: $("surMode").value === "own" ? $("surname").value.trim() : ""};
+    surname: $("surMode").value === "own" ? $("surname").value.trim() : "",
+    use: zh && $("useMode").value !== "off" ? expandUse(activeUse()) : [], useMode: $("useMode").value};
 }
 /* 把同音欄位變成每個字可接受的讀音 */
 function parseHomo(){
@@ -4148,6 +4230,7 @@ function matchName(name, q){
   const cs = [...name];
   if (q.len && cs.length !== q.len) return false;
   if (q.avoid.some(a => name.includes(a))) return false;
+  if (q.use.length && (q.useMode === "only" ? !cs.every(c => q.use.includes(c)) : !cs.some(c => q.use.includes(c)))) return false;
   if (!q.inc.every(x => name.includes(x))) return false;
   if (q.pos === "first" && q.inc.length && cs[0] !== q.inc[0]) return false;
   if (q.pos === "last" && q.inc.length && cs[cs.length-1] !== q.inc[q.inc.length-1]) return false;
@@ -4165,8 +4248,7 @@ function filterLib(q){
     genderOK(n.g) &&
     (!q.era || n.eras.includes(q.era)) &&
     (!q.rarity || (q.rarity === "rare") === isRareEntry(n)) &&
-    (!picked.size || n.tags.some(t => picked.has(t))) &&
-    wishHitsEntry(n,q.wish) &&
+    ((!picked.size && !q.wish.length) || (picked.size && (n.tags.some(t => picked.has(t)) || (q.zh && pickedHit([...n.name])))) || (q.wish.length && wishHitsEntry(n,q.wish))) &&
     (q.zh ? matchName(n.name,q) : q.inc.every(x => (n.name+" "+n.reading).toLowerCase().includes(x)))
   ).map(n => ({...n, country:q.c, surname:q.surname, middle:ownMiddle(q.c)}));
 }
@@ -4183,10 +4265,10 @@ function combos(q, strict){
   else {
     let pool = [...CHARS.keys()].filter(c => !NO_RANDOM.includes(c));
     if (q.era) { const used = new Set(NAMES.filter(n => (n.country === "tw" || n.country === q.c) && n.eras.includes(q.era)).flatMap(n => [...n.name])); pool = pool.filter(c => used.has(c)); }
-    const all = [...new Set([...pool, ...q.inc])];
-    lists = q.len === 1 ? [all] : [all, all];
+    const all = [...new Set([...pool, ...q.inc, ...q.use])], base = q.use.length && q.useMode === "only" ? q.use : all;
+    lists = q.len === 1 ? [base] : [base, base];
   }
-  lists = lists.map(l => l.filter(c => q.inc.includes(c) || (genderOK(charGender(c)) && !q.avoid.includes(c))));
+  lists = lists.map(l => l.filter(c => q.inc.includes(c) || (q.use.includes(c) && !q.avoid.includes(c)) || (genderOK(charGender(c)) && !q.avoid.includes(c))));
   const out = [];
   const test = cs => {
     if (new Set(cs).size !== cs.length) return;
@@ -4195,13 +4277,23 @@ function combos(q, strict){
     if (strict) {
       if (q.rarity === "common" && !cs.every(c => COMMON.includes(c))) return;
       if (q.rarity === "rare" && !cs.some(c => RARE.includes(c))) return;
-      if (q.wish.length && !wishScore(cs,q.wish)) return;
-      if (picked.size && !cs.some(c => [...picked].some(t => TAG_CHARS[t].includes(c)))) return;
+      /* 意義放寬：只要有任何一個字符合，不用整個名字連起來都有那個意義 */
+      if ((q.wish.length || picked.size) && !((q.wish.length && wishScore(cs,q.wish)) || (picked.size && pickedHit(cs)))) return;
     }
     out.push(cs);
   };
   if (lists.length === 1) { lists[0].forEach(a => test([a])); return out; }
   const [A,B] = lists;
+  if (!q.homo && q.use.length && q.useMode === "any") { /* 至少用到挑的字：每個挑的字配上其他字，前後都試 */
+    if (q.use.length * A.length > 50000) {
+      const seen = new Set();
+      for (let i = 0; i < 30000 && out.length < 400; i++) {
+        const a = rand(q.use), b = rand(A), cs = Math.random() < .5 ? [a,b] : [b,a], k = cs.join("");
+        if (!seen.has(k)) { seen.add(k); test(cs); }
+      }
+    } else q.use.forEach(a => A.forEach(b => { test([a,b]); test([b,a]); }));
+    return out;
+  }
   if (A.length * B.length > 60000) {
     const seen = new Set();
     for (let i = 0; i < 30000 && out.length < 400; i++) {
@@ -4225,12 +4317,15 @@ function generate(){
   if (q.badInc) return {list:[], msg:["中文名字的指定用字請填中文。"]};
   if (q.homo?.error) return {list:[], msg:[q.homo.error]};
   let list = shuffle(filterLib(q));
-  if (q.zh && q.era !== "classic") {
+  if (q.zh && (q.era !== "classic" || q.use.length)) {
     let found = combos(q, true);
     if (q.homo && !found.length && !list.length) { found = combos(q, false); if (found.length) msg.push("同音字有限，這次先不看「意義」和「常見程度」。"); }
-    const note = q.homo ? "同音字隨機搭配" : q.era ? "用這個年代熱門名字裡的字隨機搭配" : q.rarity === "common" ? "用常見字隨機搭配，不一定是常見的名字" : "電腦隨機搭配的組合";
+    if (q.use.length && !q.homo && found.length < 6) { const more = combos(q, false); if (more.length > found.length) { if (!found.length) msg.push("你挑的字和其他條件很難搭配，這次先不看「意義」和「常見程度」。"); found = more; } }
+    if (q.use.length) list = [];   /* 有挑字時，名字都由挑的字組出來，不從內建名字庫挑 */
+    const note = q.use.length ? "用你挑的字隨機搭配，不是內建名字庫裡的名字" : q.homo ? "同音字隨機搭配" : q.era ? "用這個年代熱門名字裡的字隨機搭配" : q.rarity === "common" ? "用常見字隨機搭配，不一定是常見的名字" : "電腦隨機搭配的組合";
     if (q.wish.length > 1) { const best = found.filter(cs => wishScore(cs,q.wish) > 1); if (best.length >= 4) found = best; }
     list = list.slice(0, found.length ? 2 : 6);
+    if (q.use.length) list = [];
     const seen = new Set(list.map(n => n.name));
     for (const cs of shuffle(found)) { if (list.length >= 6) break; const name = cs.join(""); if (!seen.has(name)) { seen.add(name); list.push(makeCombo(cs,q,note)); } }
     list = shuffle(list);
@@ -4242,6 +4337,7 @@ function generate(){
   const none = q.wish.filter(w => q.zh ? !w.chars.size : !NAMES.some(n => n.country === q.c && wishHitsEntry(n,[w])));
   if (none.length) msg.push("找不到和「"+none.map(w=>w.term).join("、")+"」有關的資料，可以換簡單一點的詞，例如：海、月、自由。");
   if ($("midMode").value === "random" && MID_COUNTRIES.includes(q.c)) list = list.map(n => ({...n, middle:randomMiddle(n,q.rarity)}));
+  if (q.use.length && q.useMode === "only" && q.use.length < 2 && q.len !== 1) msg.push("「只用這些字」至少要挑 2 個不同的字，或把名字字數改成單名。");
   if (!list.length) msg.push("沒有符合的名字。可以少選一個條件再試試。");
   else if (list.length < 6) msg.push("符合條件的名字只有 "+list.length+" 個。");
   return {list, msg};
@@ -4261,11 +4357,13 @@ function refresh(){
   limit = 12;
   const zh = isZh($("country").value);
   document.querySelectorAll(".zh").forEach(el => el.hidden = !zh);
+  $("useBox").hidden = !zh || !useChars.length;
   $("surWrap").hidden = $("surMode").value !== "own";
   const c = $("country").value, hasMid = MID_COUNTRIES.includes(c);
   $("midBox").hidden = !hasMid;
   $("midWrap").hidden = !hasMid || $("midMode").value !== "own";
-  $("midLabel").textContent = c === "ru" ? "中間名（俄文用父稱，由父親的名字變成）" : "中間名";
+  $("midLabel").textContent = c === "ru" ? "父稱（中間名）" : "中間名";
+  if (["rarity","len","midMode","include","pos","homo","avoid"].some(id => $(id).value) || $("anyTone").checked) $("adv").open = true;
   $("midname").placeholder = c === "ru" ? "例如：Ивановна" : "例如：Rose";
   $("surname").placeholder = zh ? "例如：林" : "例如：" + (SURNAMES[c][0][0] || "");
   $("randBlock").hidden = true; $("nameStatus").textContent = "";
@@ -4276,7 +4374,7 @@ function refresh(){
 ["surname","midname","avoid","include","homo","wish"].forEach(id => $(id).addEventListener("input",refresh));
 $("country").addEventListener("change",()=>{ $("surname").value=""; $("midname").value=""; $("include").value=""; refresh(); });
 $("moreBtn").addEventListener("click",()=>{limit+=12;renderLib();});
-$("resetBtn").addEventListener("click",()=>{ $("nameForm").reset(); gender=""; picked.clear(); setupChips(); refresh(); });
+$("resetBtn").addEventListener("click",()=>{ $("nameForm").reset(); useOff.clear(); paintUse(); gender=""; picked.clear(); setupChips(); refresh(); });
 $("nameForm").addEventListener("submit", ev => {
   ev.preventDefault();
   const {list, msg} = generate();
@@ -4293,6 +4391,7 @@ const dictLink = c => h("p",null,h("a",{href:"https://dict.revised.moe.edu.tw/se
 function charCard(c){
   return h("article",{className:"card"},
     h("div",{className:"tiles"},h("div",{className:"tile surname"},h("span",null,c.char))),
+    useBtn(c.char),
     h("dl",null,[["注音",c.zhuyin],["部首",c.radical],["字義",c.meaning],["取名寓意",c.naming]].filter(x=>x[1]).map(([k,v])=>[h("dt",null,k),h("dd",null,v)])),
     voiceRow(c.char,[["🔊 聽發音",c.char,"zh-TW",.8]]),
     (c.zhuyin||"").includes("／") ? h("p",{className:"small"},"這是多音字，語音只會唸其中一個讀音，請以上面的注音為準。") : null,
@@ -4301,18 +4400,61 @@ function charCard(c){
 function unknownCard(c){
   return h("article",{className:"card"},h("div",{className:"tiles"},h("div",{className:"tile surname"},h("span",null,c))),
     h("p",null,"內建字庫還沒有這個字。"),
+    useBtn(c),
     voiceRow(c,[["🔊 聽發音",c,"zh-TW",.8]]),
     dictLink(c));
 }
+let curChars = [];
 function showChars(text){
   const list = [...new Set([...text].filter(isHan))].slice(0,6);
+  curChars = list; $("charPickRow").hidden = !list.length;
   $("charStatus").textContent = list.length ? "" : "請輸入中文字。";
   $("charResults").replaceChildren(...list.map(c => CHARS.has(c) ? charCard(CHARS.get(c)) : unknownCard(c)));
+  paintUse();
 }
 function lookup(c){ $("charInput").value = c; showChars(c); go("char"); window.scrollTo(0,0); }
 $("charForm").addEventListener("submit",e=>{e.preventDefault();showChars($("charInput").value);});
 $("randChar").addEventListener("click",()=>lookup(rand([...CHARS.keys()])));
-$("charList").append(...[...CHARS.keys()].map(c=>h("button",{type:"button",on:{click:()=>lookup(c)}},c)));
+/* 內建字庫：用部首找字（部首依康熙字典順序排列） */
+const RAD_ORDER = "一丨丶丿乙亅二亠人儿入八冂冖冫几凵刀力勹匕匚匸十卜卩厂厶又口囗土士夂夊夕大女子宀寸小尢尸屮山巛工己巾干幺广廴廾弋弓彐彡彳心戈戶手支攴文斗斤方无日曰月木欠止歹殳毋比毛氏气水火爪父爻爿片牙牛犬玄玉瓜瓦甘生用田疋疒癶白皮皿目矛矢石示禸禾穴立竹米糸缶网羊羽老而耒耳聿肉臣自至臼舌舛舟艮色艸虍虫血行衣襾見角言谷豆豕豸貝赤走足身車辛辰辵邑酉釆里金長門阜隶隹雨靑青非面革韋韭音頁風飛食首香馬骨高髟鬥鬯鬲鬼魚鳥鹵鹿麥麻黃黍黑黹黽鼎鼓鼠鼻齊齒龍龜龠";
+const RAD_ALIAS = new Map([..."氵水 扌手 忄心 犭犬 礻示 衤衣 艹艸 辶辵 阝阜 纟糸 讠言 钅金 饣食 钅金 灬火 爫爪 罒网 罓网 肀聿 歺歹 𠂉丿 刂刀 亻人 彳彳 牜牛 王玉 月肉 疒疒".split(" ").filter(Boolean).map(x => [x[0], x[1]])]);
+const radCount = new Map();
+for (const v of CHARS.values()) { const r = (v.radical || "").trim(); if (r) radCount.set(r, (radCount.get(r) || 0) + 1); }
+const radList = [...radCount.keys()].sort((a,b) => { const x = RAD_ORDER.indexOf(a), y = RAD_ORDER.indexOf(b); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y) || a.localeCompare(b); });
+let radSel = "";
+function paintRad(){
+  document.querySelectorAll("#radChips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === radSel));
+  const chars = [...CHARS.values()].filter(v => !radSel || v.radical === radSel).map(v => v.char);
+  $("radTitle").textContent = radSel ? "「" + radSel + "」部的字（" + chars.length + " 個，點一下就能查）" : "全部的字（" + chars.length + " 個，點一下就能查）";
+  $("charList").replaceChildren(...chars.map(c => h("button",{type:"button",on:{click:()=>lookup(c)}},c)));
+}
+const pickRad = r => { radSel = radSel === r ? "" : r; $("radInfo").textContent = ""; paintRad(); };
+$("radChips").append(...radList.map(r => { const b = h("button",{type:"button",title:r+"部",on:{click:()=>pickRad(r)}},r,h("span",{className:"zy"},String(radCount.get(r)))); b.dataset.r = r; return b; }));
+$("radAll").addEventListener("click",()=>{ radSel = ""; $("radSearch").value = ""; $("radInfo").textContent = ""; paintRad(); });
+$("radSearch").addEventListener("input",()=>{
+  const x = $("radSearch").value.trim(); if (!x) { radSel = ""; $("radInfo").textContent = ""; return paintRad(); }
+  const r = radCount.has(x) ? x : RAD_ALIAS.get(x) && radCount.has(RAD_ALIAS.get(x)) ? RAD_ALIAS.get(x) : CHARS.get(x)?.radical;
+  if (r) { radSel = r; $("radInfo").textContent = r === x ? "" : "「" + x + "」" + (CHARS.has(x) ? "屬於" : "寫成") + "「" + r + "」部。"; }
+  else { radSel = ""; $("radInfo").textContent = "內建字庫沒有「" + x + "」這個部首或字，可以直接點下面的部首找。"; }
+  paintRad();
+});
+paintRad();
+$("goUse").addEventListener("click",()=>{ go("name"); window.scrollTo(0,0); });
+$("clearUse").addEventListener("click",()=>{ useChars = []; paintUse(); refresh(); });
+$("useMode").addEventListener("change",()=>{});
+$("useHomo").addEventListener("change",refresh);
+$("useTrash").addEventListener("click",()=>{
+  const gone = activeUse(); if (!gone.length) return;
+  $("useConfirmText").textContent = "是否將「" + gone.join("、") + "」丟掉？丟掉後要再到「查字義」重新挑。";
+  $("useConfirm").hidden = false; $("useConfirmNo").focus();
+});
+$("useConfirmNo").addEventListener("click",()=>{ $("useConfirm").hidden = true; $("useTrash").focus(); });
+$("useConfirmYes").addEventListener("click",()=>{ const gone = activeUse(); useChars = useChars.filter(c => !gone.includes(c)); paintUse(); refresh(); });
+$("useAll").addEventListener("click",()=>{ useOff.clear(); paintUse(); refresh(); });
+$("useNone").addEventListener("click",()=>{ useOff = new Set(useChars); paintUse(); refresh(); });
+$("pickAllCur").addEventListener("click",()=>{ curChars.forEach(c => { if (!useChars.includes(c)) useChars.push(c); }); paintUse(); refresh(); });
+$("pickNoneCur").addEventListener("click",()=>{ useChars = useChars.filter(c => !curChars.includes(c)); paintUse(); refresh(); });
+paintUse();
 
 /* 花語 */
 function flowerCard(f){
@@ -4402,6 +4544,7 @@ paintMode(); paintStyles();
 
 /* 封面：從右下角慢慢翻開 */
 (() => {
+  $("enterText").textContent = ["開始取名","開始寫作業","開始練字"][Math.floor(Math.random()*3)];
   const peel = $("peel"), c = $("cover"), flap = $("flap"), root = document.documentElement;
   root.classList.add("covered"); let busy = false;
   const clip = (poly, g) => { /* 留下 g(x)<=0 的部分 */
@@ -4433,7 +4576,7 @@ paintMode(); paintStyles();
   const enter = () => {
     if (busy) return; busy = true; c.classList.add("out");
     if (matchMedia("(prefers-reduced-motion:reduce)").matches) { peel.classList.add("fade"); setTimeout(done,420); return; }
-    const W = innerWidth, H = innerHeight, T = 2800, t0 = performance.now(); flap.hidden = false;
+    const W = root.clientWidth, H = root.clientHeight, T = 2800, t0 = performance.now(); flap.hidden = false;
     const ease = x => (1 - Math.cos(Math.PI*Math.min(x,1)*.85)) / (1 - Math.cos(Math.PI*.85));
     const step = now => { const x = Math.min(1,(now-t0)/T); draw(ease(x)*1.8, W, H); if (window.__peelEmpty || x >= 1) done(); else requestAnimationFrame(step); };
     requestAnimationFrame(step);
