@@ -236,7 +236,6 @@ details.adv>summary{padding:9px 0}
 #pet .brows{transition:transform .18s}
 #pet .mouthO{opacity:0;transform-origin:50% 40%;transition:transform .15s}
 #pet.sleep .eyes{opacity:0}
-#pet.awake .eyes{animation:petBlink 4.6s infinite}
 #pet.startle .eyes{animation:none}
 #pet.startle .brows{transform:translateY(-75%)}
 #pet.talk .mouth{opacity:0}
@@ -257,7 +256,6 @@ details.adv>summary{padding:9px 0}
 @keyframes petNod{0%,100%{transform:translateY(0) rotate(0)}58%{transform:translateY(3.4%) rotate(4.5deg)}70%{transform:translateY(3.6%) rotate(5deg)}76%{transform:translateY(.4%) rotate(.5deg)}84%{transform:translateY(1.4%) rotate(1.8deg)}}
 @keyframes petBreathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.012)}}
 @keyframes petSway{0%,100%{transform:rotate(0)}58%,70%{transform:rotate(-4deg)}76%{transform:rotate(3deg)}}
-@keyframes petBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 @keyframes petStartle{0%{transform:translateY(2%) rotate(3deg)}40%{transform:translateY(-1.8%) rotate(-1.5deg)}100%{transform:translateY(1%) rotate(1deg)}}
 @keyframes petPoke{0%{transform:translateY(1%) rotate(1deg)}40%{transform:translateY(-2%) rotate(-2deg)}100%{transform:translateY(1%) rotate(1deg)}}
 @keyframes petWrite{0%,100%{transform:translate(0,0)}50%{transform:translate(-1.1%,.5%)}}
@@ -327,12 +325,11 @@ details.adv>summary{padding:9px 0}
 #pet .qm i:nth-child(2){left:.75em;top:-.35em;font-size:.7em;animation-delay:.25s}
 @keyframes petQ{0%{opacity:0;transform:translateY(.6em) scale(.5)}35%{opacity:1;transform:translateY(-.1em) scale(1.15) rotate(-8deg)}100%{opacity:1;transform:translateY(0) rotate(8deg)}}
 /* 眨眼時眼皮一起動 */
-#pet .lids{transition:transform .18s}
-#pet.awake .lids{animation:petBlinkLid 4.6s infinite}
-#pet.startle .lids,#pet.dizzy .lids{animation:none}
+#pet .lids,#pet .eyes{transition:opacity .15s,transform .09s ease-in-out}
+#pet.awake.blink .eyes{transform:scaleY(.12)}
+#pet.awake.blink .lids{transform:translateY(15%)}
 #pet.sleep .lids,#pet.petted .lids{transform:translateY(14%)}
-#pet.yawn .lids{animation:none;transform:translateY(8%)}
-@keyframes petBlinkLid{0%,92%,100%{transform:translateY(0)}95%{transform:translateY(15%)}}
+#pet.yawn .lids{transform:translateY(8%)}
 /* 夜燈（暗色模式才出現） */
 #pet .lamp{position:absolute;left:11%;top:25%;width:9.5%;aspect-ratio:40/90;display:none;pointer-events:none}
 :root[data-theme="dark"] #pet .lamp{display:block}
@@ -5341,6 +5338,14 @@ setupChips(); refresh(); renderFlowers(); renderFavs(); showChars("晴"); go("na
   });
   if (cSel) cSel.addEventListener("change", () => applyLang(false));
   pet.classList.remove("lang-zh"); pet.classList.add("lang-" + lang);
+  /* 眼睛和眼皮用同一個 class 一起眨，間隔隨機比較自然 */
+  (function blinkLoop(){
+    pet.classList.add("blink");
+    setTimeout(() => {
+      pet.classList.remove("blink");
+      setTimeout(blinkLoop, Math.random() < .2 ? 160 : 2200 + Math.random() * 3200);
+    }, 130);
+  })();
   py = vh() - PH(); applyDock(); window.addEventListener("resize", applyDock); try { new ResizeObserver(applyDock).observe(document.documentElement); } catch {}
   [800, 2000, 4000].forEach(t => setTimeout(applyDock, t));
   paintLamp();
