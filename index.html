@@ -298,7 +298,7 @@ details.adv>summary{padding:9px 0}
 
   <section id="tab-char" class="cols" hidden>
     <div class="side">
-      <div class="sidebar"><button type="button" id="radToggle" aria-controls="radForm" aria-expanded="true">« 收起部首</button></div>
+      <div class="sidebar"><button type="button" id="radToggle" aria-controls="radForm" aria-expanded="true">« 收起部首</button><button type="button" class="primary quick" id="randChar2">隨機看一個字</button></div>
       <div class="backdrop" id="radBackdrop"></div>
       <form class="panel form" id="radForm">
         <button type="button" class="drawer-close" id="radClose">✕ 收起部首</button>
@@ -326,7 +326,7 @@ details.adv>summary{padding:9px 0}
   <section id="tab-flower" class="stack" hidden>
     <form class="panel" id="flowerForm">
       <label for="flowerInput">輸入花名或意思</label>
-      <div class="row"><input id="flowerInput" placeholder="例如：百合、希望、思念"><button type="button" class="primary" id="randFlower">隨機看一種花</button></div>
+      <div class="row"><input id="flowerInput" placeholder="例如：百合、希望、思念"><button type="button" class="primary" id="randFlower">隨機看一種花</button><button type="button" id="allFlower">全部</button></div>
       <p class="small" style="margin-top:10px">打字時會先找內建花語。花語會因國家、顏色和資料來源而不同。</p>
     </form>
     <div class="status" id="flowerStatus" role="status"></div>
@@ -4688,6 +4688,7 @@ function showChars(text){
 }
 function lookup(c){ $("radSearch").value = c; $("radInfo").textContent = ""; showChars(c); go("char"); window.scrollTo(0,0); }
 $("randChar").addEventListener("click",()=>lookup(rand([...CHARS.keys()])));
+$("randChar2").addEventListener("click",()=>lookup(rand([...CHARS.keys()])));
 /* 內建字庫：用部首找字（部首依康熙字典順序排列） */
 const RAD_ORDER = "一丨丶丿乙亅二亠人儿入八冂冖冫几凵刀力勹匕匚匸十卜卩厂厶又口囗土士夂夊夕大女子宀寸小尢尸屮山巛工己巾干幺广廴廾弋弓彐彡彳心戈戶手支攴文斗斤方无日曰月木欠止歹殳毋比毛氏气水火爪父爻爿片牙牛犬玄玉瓜瓦甘生用田疋疒癶白皮皿目矛矢石示禸禾穴立竹米糸缶网羊羽老而耒耳聿肉臣自至臼舌舛舟艮色艸虍虫血行衣襾見角言谷豆豕豸貝赤走足身車辛辰辵邑酉釆里金長門阜隶隹雨靑青非面革韋韭音頁風飛食首香馬骨高髟鬥鬯鬲鬼魚鳥鹵鹿麥麻黃黍黑黹黽鼎鼓鼠鼻齊齒龍龜龠";
 const RAD_ALIAS = new Map([..."氵水 扌手 忄心 犭犬 礻示 衤衣 艹艸 辶辵 阝阜 纟糸 讠言 钅金 饣食 钅金 灬火 爫爪 罒网 罓网 肀聿 歺歹 𠂉丿 刂刀 亻人 彳彳 牜牛 王玉 月肉 疒疒".split(" ").filter(Boolean).map(x => [x[0], x[1]])]);
@@ -4767,6 +4768,7 @@ function renderFlowers(){
 }
 $("flowerInput").addEventListener("input",renderFlowers);
 $("flowerForm").addEventListener("submit", e => { e.preventDefault(); renderFlowers(); });
+$("allFlower").addEventListener("click",()=>{ $("flowerInput").value=""; renderFlowers(); $("flowerStatus").textContent="全部共 "+FLOWERS.length+" 種花。"; });
 $("randFlower").addEventListener("click",()=>{ $("flowerInput").value=""; $("flowerStatus").textContent=""; $("flowerResults").replaceChildren(flowerCard(rand(FLOWERS))); });
 
 /* 收藏頁 */
