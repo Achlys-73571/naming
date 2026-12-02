@@ -209,6 +209,7 @@ details.adv{border:1px solid var(--line);border-radius:calc(var(--r) * .7);paddi
 details.adv>summary{padding:9px 0}
 .advbody{display:flex;flex-direction:column;gap:14px;padding:4px 0 14px}
 #bjx summary{font-weight:400;color:var(--soft)}
+@media (max-width:900px){#tab-char .stack{scroll-margin-top:calc(var(--navh,84px) + 64px)}}
 </style>
 </head>
 <body>
@@ -273,12 +274,10 @@ details.adv>summary{padding:9px 0}
           </div>
           <div id="midBox" hidden><label for="midMode" id="midLabel">中間名</label><select id="midMode"><option value="">不加</option><option value="random">隨機</option><option value="own">自己填</option></select></div>
           <div id="midWrap" hidden><input id="midname" maxlength="30" aria-label="中間名"></div>
-          <div class="zh two">
-            <div><label for="include">一定要有的字</label><input id="include" maxlength="12" placeholder="例如：晴"></div>
-            <div><label for="pos">位置</label><select id="pos"><option value="">不限</option><option value="first">第一字</option><option value="last">最後一字</option></select></div>
-          </div>
-          <div class="zh"><label for="homo">同音字</label><input id="homo" maxlength="20" placeholder="例如：子晴 或 ㄗˇ ㄑㄧㄥˊ">
-            <label class="check"><input type="checkbox" id="anyTone"> 聲調可以不同</label></div>
+          <div class="zh"><label for="include">指定用字</label><input id="include" maxlength="12" placeholder="例如：晴">
+            <label class="check"><input type="checkbox" id="incHomo"> 同音字也可以</label>
+            <label class="check" id="toneBox" hidden><input type="checkbox" id="anyTone"> 聲調可以不同</label></div>
+          <div class="zh"><label for="pos">位置</label><select id="pos"><option value="">不限</option><option value="first">第一字</option><option value="last">最後一字</option></select></div>
           <div class="zh"><label for="avoid">不要的字</label><input id="avoid" placeholder="例如：淑美"></div>
         </div>
       </details>
@@ -296,26 +295,31 @@ details.adv>summary{padding:9px 0}
     </div>
   </section>
 
-  <section id="tab-char" class="stack" hidden>
-    <form class="panel" id="charForm">
-      <label for="charInput">輸入中文字（一次最多 6 個字）</label>
-      <div class="row"><input id="charInput" placeholder="例如：品妍"><button type="submit" class="primary">查詢</button><button type="button" id="randChar">隨機看一個字</button></div>
-      <p class="small" style="margin-top:10px">正式使用前，請到 <a href="https://dict.revised.moe.edu.tw/" target="_blank" rel="noopener">教育部《重編國語辭典》</a>確認讀音與字義，筆畫可查 <a href="https://dict.variants.moe.edu.tw/" target="_blank" rel="noopener">教育部《異體字字典》</a>。</p>
-    </form>
+  <section id="tab-char" class="cols" hidden>
+    <div class="side">
+      <div class="sidebar"><button type="button" id="radToggle" aria-controls="radForm" aria-expanded="true">« 收起部首</button></div>
+      <div class="backdrop" id="radBackdrop"></div>
+      <form class="panel form" id="radForm">
+        <button type="button" class="drawer-close" id="radClose">✕ 收起部首</button>
+        <h2>內建字庫：用部首找字</h2>
+        <div><label for="radSearch">查字（一次最多 6 個字）或輸入部首</label>
+          <div class="row"><input id="radSearch" maxlength="6" placeholder="例如：品妍、水" autocomplete="off"><button type="submit" class="primary">查詢</button><button type="button" id="randChar">隨機看一個字</button></div>
+          <p class="small" id="radInfo" style="margin-top:6px"></p></div>
+        <div class="chips" id="radChips" aria-label="部首列表"></div>
+        <button type="button" id="radAll">清除選擇</button>
+        <p class="small">正式使用前，請到 <a href="https://dict.revised.moe.edu.tw/" target="_blank" rel="noopener">教育部《重編國語辭典》</a>確認讀音與字義，筆畫可查 <a href="https://dict.variants.moe.edu.tw/" target="_blank" rel="noopener">教育部《異體字字典》</a>。</p>
+      </form>
+    </div>
+    <div class="stack">
     <div class="panel" id="pickPanel" hidden>
-      <h2>我挑的字（要拿去取名字）</h2>
+      <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">我挑的字</h2><span class="row"><button type="button" id="clearUse">全部取消</button><button type="button" class="primary" id="goUse">拿去取名字 »</button></span></div>
       <div class="chips" id="pickChips"></div>
-      <div class="row" style="margin-top:10px"><button type="button" class="primary" id="goUse">拿去取名字 »</button><button type="button" id="clearUse">全部取消</button></div>
     </div>
     <div class="status" id="charStatus" role="status"></div>
     <div class="row" id="charPickRow" hidden><button type="button" class="usebtn" id="pickAllCur">全選這些字卡</button><button type="button" class="usebtn" id="pickNoneCur">取消這些字卡</button></div>
     <div class="grid" id="charResults"></div>
-    <div class="panel"><h2>內建字庫（可以用部首找字）</h2>
-      <div class="row"><input id="radSearch" maxlength="1" placeholder="輸入部首或某個字，例如：水" aria-label="輸入部首或某個字"><button type="button" id="radAll">看全部</button></div>
-      <p class="small" id="radInfo" style="margin:8px 0"></p>
-      <div class="chips surlist" id="radChips" aria-label="部首列表"></div>
-      <h2 style="margin-top:14px" id="radTitle">全部的字（點一下就能查）</h2>
-      <div class="chips" id="charList"></div></div>
+      <p id="charMoreWrap" hidden><button type="button" id="charMore">看更多</button></p>
+    </div>
   </section>
 
   <section id="tab-flower" class="stack" hidden>
@@ -4452,11 +4456,18 @@ function conditions(){
   return {c, zh, wish:parseWish(), era:$("era").value, rarity:$("rarity").value,
     inc: zh ? [...new Set([...inc].filter(isHan))] : (inc ? [inc.toLowerCase()] : []),
     badInc: zh && inc !== "" && ![...inc].some(isHan),
+    incSets: zh ? [...new Set([...inc].filter(isHan))].map(ch => $("incHomo").checked ? homoSet(ch) : [ch]) : [],
     pos: zh ? $("pos").value : "", len: zh ? Number($("len").value) : 0,
-    avoid: zh ? [...$("avoid").value].filter(isHan) : [], homo: zh ? parseHomo() : null,
+    avoid: zh ? [...$("avoid").value].filter(isHan) : [], homo: null,
     surname: $("surMode").value === "own" ? $("surname").value.trim() : "",
     use: zh && $("useMode").value !== "off" ? expandUse(activeUse()) : [], useMode: $("useMode").value};
 }
+/* 某個字加上同音字（聲調可選不同） */
+function homoSet(ch){
+  const any = $("anyTone").checked, sy = new Set(readings(ch).map(z => normZ(z,any)));
+  return [...new Set([ch, ...(sy.size ? [...CHARS.keys()].filter(c => readings(c).some(z => sy.has(normZ(z,any)))) : [])])];
+}
+function syncTone(){ $("toneBox").hidden = !($("incHomo").checked || $("useHomo").checked); }
 /* 把同音欄位變成每個字可接受的讀音 */
 function parseHomo(){
   const raw = $("homo").value.trim(); if (!raw) return null;
@@ -4480,9 +4491,10 @@ function matchName(name, q){
   if (q.len && cs.length !== q.len) return false;
   if (q.avoid.some(a => name.includes(a))) return false;
   if (q.use.length && (q.useMode === "only" ? !cs.every(c => q.use.includes(c)) : !cs.some(c => q.use.includes(c)))) return false;
-  if (!q.inc.every(x => name.includes(x))) return false;
-  if (q.pos === "first" && q.inc.length && cs[0] !== q.inc[0]) return false;
-  if (q.pos === "last" && q.inc.length && cs[cs.length-1] !== q.inc[q.inc.length-1]) return false;
+  const S = q.incSets && q.incSets.length ? q.incSets : q.inc.map(x => [x]);
+  if (!S.every(set => set.some(x => name.includes(x)))) return false;
+  if (q.pos === "first" && S.length && !S[0].includes(cs[0])) return false;
+  if (q.pos === "last" && S.length && !S[S.length-1].includes(cs[cs.length-1])) return false;
   if (q.homo) {
     if (q.homo.error || cs.length !== q.homo.lists.length || name === q.homo.original) return false;
     if (!cs.every((c,i) => q.homo.lists[i].includes(c))) return false;
@@ -4514,10 +4526,10 @@ function combos(q, strict){
   else {
     let pool = [...CHARS.keys()].filter(c => !NO_RANDOM.includes(c));
     if (q.era) { const used = new Set(NAMES.filter(n => (n.country === "tw" || n.country === q.c) && n.eras.includes(q.era)).flatMap(n => [...n.name])); pool = pool.filter(c => used.has(c)); }
-    const all = [...new Set([...pool, ...q.inc, ...q.use])], base = q.use.length && q.useMode === "only" ? q.use : all;
+    const all = [...new Set([...pool, ...q.inc, ...(q.incSets||[]).flat(), ...q.use])], base = q.use.length && q.useMode === "only" ? q.use : all;
     lists = q.len === 1 ? [base] : [base, base];
   }
-  lists = lists.map(l => l.filter(c => q.inc.includes(c) || (q.use.includes(c) && !q.avoid.includes(c)) || (genderOK(charGender(c)) && !q.avoid.includes(c))));
+  lists = lists.map(l => l.filter(c => q.inc.includes(c) || (q.incSets||[]).some(st => st.includes(c)) || (q.use.includes(c) && !q.avoid.includes(c)) || (genderOK(charGender(c)) && !q.avoid.includes(c))));
   const out = [];
   const test = cs => {
     if (new Set(cs).size !== cs.length) return;
@@ -4623,18 +4635,18 @@ function refresh(){
   $("midBox").hidden = !hasMid;
   $("midWrap").hidden = !hasMid || $("midMode").value !== "own";
   $("midLabel").textContent = c === "ru" ? "父稱（中間名）" : "中間名";
-  if (["rarity","len","midMode","include","pos","homo","avoid"].some(id => $(id).value) || $("anyTone").checked) $("adv").open = true;
+  if (["rarity","len","midMode","include","pos","avoid"].some(id => $(id).value) || $("incHomo").checked) $("adv").open = true;
   $("midname").placeholder = c === "ru" ? "例如：Ивановна" : "例如：Rose";
   $("surname").placeholder = zh ? "例如：林" : "例如：" + (SURNAMES[c][0][0] || "");
   $("randBlock").hidden = true; $("nameStatus").textContent = "";
   $("libBlock").hidden = false;
   renderLib();
 }
-["country","era","len","rarity","surMode","midMode","pos","anyTone"].forEach(id => $(id).addEventListener("change",refresh));
-["surname","midname","avoid","include","homo","wish"].forEach(id => $(id).addEventListener("input",refresh));
+["country","era","len","rarity","surMode","midMode","pos","anyTone","incHomo"].forEach(id => $(id).addEventListener("change",refresh));
+["surname","midname","avoid","include","wish"].forEach(id => $(id).addEventListener("input",refresh));
 $("country").addEventListener("change",()=>{ $("surname").value=""; $("midname").value=""; $("include").value=""; refresh(); });
 $("moreBtn").addEventListener("click",()=>{limit+=12;renderLib();});
-$("resetBtn").addEventListener("click",()=>{ $("nameForm").reset(); useOff.clear(); paintUse(); gender=""; picked.clear(); setupChips(); refresh(); });
+$("resetBtn").addEventListener("click",()=>{ $("nameForm").reset(); syncTone(); useOff.clear(); paintUse(); gender=""; picked.clear(); setupChips(); refresh(); });
 $("nameForm").addEventListener("submit", ev => {
   ev.preventDefault();
   const {list, msg} = generate();
@@ -4667,13 +4679,13 @@ function unknownCard(c){
 let curChars = [];
 function showChars(text){
   const list = [...new Set([...text].filter(isHan))].slice(0,6);
-  curChars = list; $("charPickRow").hidden = !list.length;
+  curChars = list; $("charPickRow").hidden = !list.length; $("charMoreWrap").hidden = true;
+  if (typeof radSel !== "undefined" && radSel) { radSel = ""; paintRad(); }
   $("charStatus").textContent = list.length ? "" : "請輸入中文字。";
   $("charResults").replaceChildren(...list.map(c => CHARS.has(c) ? charCard(CHARS.get(c)) : unknownCard(c)));
   paintUse();
 }
-function lookup(c){ $("charInput").value = c; showChars(c); go("char"); window.scrollTo(0,0); }
-$("charForm").addEventListener("submit",e=>{e.preventDefault();showChars($("charInput").value);});
+function lookup(c){ $("radSearch").value = c; $("radInfo").textContent = ""; showChars(c); go("char"); window.scrollTo(0,0); }
 $("randChar").addEventListener("click",()=>lookup(rand([...CHARS.keys()])));
 /* 內建字庫：用部首找字（部首依康熙字典順序排列） */
 const RAD_ORDER = "一丨丶丿乙亅二亠人儿入八冂冖冫几凵刀力勹匕匚匸十卜卩厂厶又口囗土士夂夊夕大女子宀寸小尢尸屮山巛工己巾干幺广廴廾弋弓彐彡彳心戈戶手支攴文斗斤方无日曰月木欠止歹殳毋比毛氏气水火爪父爻爿片牙牛犬玄玉瓜瓦甘生用田疋疒癶白皮皿目矛矢石示禸禾穴立竹米糸缶网羊羽老而耒耳聿肉臣自至臼舌舛舟艮色艸虍虫血行衣襾見角言谷豆豕豸貝赤走足身車辛辰辵邑酉釆里金長門阜隶隹雨靑青非面革韋韭音頁風飛食首香馬骨高髟鬥鬯鬲鬼魚鳥鹵鹿麥麻黃黍黑黹黽鼎鼓鼠鼻齊齒龍龜龠";
@@ -4681,28 +4693,48 @@ const RAD_ALIAS = new Map([..."氵水 扌手 忄心 犭犬 礻示 衤衣 艹艸 
 const radCount = new Map();
 for (const v of CHARS.values()) { const r = (v.radical || "").trim(); if (r) radCount.set(r, (radCount.get(r) || 0) + 1); }
 const radList = [...radCount.keys()].sort((a,b) => { const x = RAD_ORDER.indexOf(a), y = RAD_ORDER.indexOf(b); return (x < 0 ? 999 : x) - (y < 0 ? 999 : y) || a.localeCompare(b); });
-let radSel = "";
-function paintRad(){
-  document.querySelectorAll("#radChips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === radSel));
-  const chars = [...CHARS.values()].filter(v => !radSel || v.radical === radSel).map(v => v.char);
-  $("radTitle").textContent = radSel ? "「" + radSel + "」部的字（" + chars.length + " 個，點一下就能查）" : "全部的字（" + chars.length + " 個，點一下就能查）";
-  $("charList").replaceChildren(...chars.map(c => h("button",{type:"button",on:{click:()=>lookup(c)}},c)));
-}
-const pickRad = r => { radSel = radSel === r ? "" : r; $("radInfo").textContent = ""; paintRad(); };
-$("radChips").append(...radList.map(r => { const b = h("button",{type:"button",title:r+"部",on:{click:()=>pickRad(r)}},r,h("span",{className:"zy"},String(radCount.get(r)))); b.dataset.r = r; return b; }));
-$("radAll").addEventListener("click",()=>{ radSel = ""; $("radSearch").value = ""; $("radInfo").textContent = ""; paintRad(); });
-$("radSearch").addEventListener("input",()=>{
-  const x = $("radSearch").value.trim(); if (!x) { radSel = ""; $("radInfo").textContent = ""; return paintRad(); }
-  const r = radCount.has(x) ? x : RAD_ALIAS.get(x) && radCount.has(RAD_ALIAS.get(x)) ? RAD_ALIAS.get(x) : CHARS.get(x)?.radical;
-  if (r) { radSel = r; $("radInfo").textContent = r === x ? "" : "「" + x + "」" + (CHARS.has(x) ? "屬於" : "寫成") + "「" + r + "」部。"; }
-  else { radSel = ""; $("radInfo").textContent = "內建字庫沒有「" + x + "」這個部首或字，可以直接點下面的部首找。"; }
+let radSel = "", radChars = [], radLimit = 24;
+function paintRad(){ document.querySelectorAll("#radChips button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === radSel)); }
+/* 選了部首：那個部首的所有字卡直接出現 */
+function showRadical(){
   paintRad();
-});
+  if (!radSel) { radChars = []; curChars = []; $("charResults").replaceChildren(); $("charPickRow").hidden = true; $("charMoreWrap").hidden = true; $("charStatus").textContent = ""; return; }
+  radChars = [...CHARS.values()].filter(v => v.radical === radSel).map(v => v.char);
+  curChars = radChars; $("charPickRow").hidden = false;
+  $("charStatus").textContent = "「" + radSel + "」部共有 " + radChars.length + " 個字。";
+  drawRad(); paintUse();
+}
+function drawRad(){
+  $("charResults").replaceChildren(...radChars.slice(0,radLimit).map(c => charCard(CHARS.get(c))));
+  $("charMoreWrap").hidden = radChars.length <= radLimit; paintUse();
+}
+$("charMore").addEventListener("click",()=>{ radLimit += 24; drawRad(); });
+const pickRad = r => {
+  radSel = radSel === r ? "" : r; radLimit = 24; $("radInfo").textContent = ""; $("radSearch").value = "";
+  showRadical(); if (narrow.matches) setCharSide(false);
+  document.querySelector("#tab-char .stack").scrollIntoView({block:"start",behavior:"smooth"});
+};
+$("radChips").append(...radList.map(r => { const b = h("button",{type:"button",title:r+"部",on:{click:()=>pickRad(r)}},r,h("span",{className:"zy"},String(radCount.get(r)))); b.dataset.r = r; return b; }));
+$("radAll").addEventListener("click",()=>{ radSel = ""; $("radSearch").value = ""; $("radInfo").textContent = ""; showRadical(); });
+/* 查詢：一個部首 → 該部首全部的字；其他 → 查字 */
+function doSearch(){
+  const x = $("radSearch").value.trim(); radLimit = 24;
+  if (!x) { radSel = ""; $("radInfo").textContent = ""; return showRadical(); }
+  const one = [...x].length === 1;
+  const r = !one ? "" : radCount.has(x) ? x : RAD_ALIAS.get(x) && radCount.has(RAD_ALIAS.get(x)) ? RAD_ALIAS.get(x) : "";
+  if (r) { radSel = r; $("radInfo").textContent = r === x ? "" : "「" + x + "」寫成「" + r + "」部。"; return showRadical(); }
+  radSel = ""; paintRad(); showChars(x);
+  $("radInfo").textContent = [...x].some(isHan) ? "" : "請輸入中文字。";
+}
+$("radSearch").addEventListener("input",doSearch);
+$("radForm").addEventListener("submit",e=>{ e.preventDefault(); doSearch(); if (narrow.matches) setCharSide(false); });
 paintRad();
 $("goUse").addEventListener("click",()=>{ go("name"); window.scrollTo(0,0); });
 $("clearUse").addEventListener("click",()=>{ useChars = []; paintUse(); refresh(); });
 $("useMode").addEventListener("change",()=>{});
-$("useHomo").addEventListener("change",refresh);
+$("useHomo").addEventListener("change",()=>{ syncTone(); refresh(); });
+$("incHomo").addEventListener("change",syncTone);
+syncTone();
 $("useTrash").addEventListener("click",()=>{
   const gone = activeUse(); if (!gone.length) return;
   $("useConfirmText").textContent = "是否將「" + gone.join("、") + "」丟掉？丟掉後要再到「查字義」重新挑。";
@@ -4754,15 +4786,23 @@ function setSide(open){
   const b = $("sideToggle"); b.setAttribute("aria-expanded",open);
   b.textContent = open ? "« 收起條件" : "條件 »";
 }
+function setCharSide(open){
+  $("tab-char").classList.toggle("closed",!open);
+  const b = $("radToggle"); b.setAttribute("aria-expanded",open);
+  b.textContent = open ? "« 收起部首" : "部首 »";
+}
+$("radToggle").addEventListener("click",()=>setCharSide($("tab-char").classList.contains("closed")));
+$("radClose").addEventListener("click",()=>setCharSide(false));
+$("radBackdrop").addEventListener("click",()=>setCharSide(false));
 $("sideToggle").addEventListener("click",()=>setSide($("tab-name").classList.contains("closed")));
 $("drawerClose").addEventListener("click",()=>setSide(false));
 $("backdrop").addEventListener("click",()=>setSide(false));
-document.addEventListener("keydown",e=>{ if (e.key==="Escape" && narrow.matches) setSide(false); });
-narrow.addEventListener("change",()=>setSide(!narrow.matches));
+document.addEventListener("keydown",e=>{ if (e.key==="Escape" && narrow.matches) { setSide(false); setCharSide(false); } });
+narrow.addEventListener("change",()=>{ setSide(!narrow.matches); setCharSide(!narrow.matches); });
 const navEl = document.querySelector(".head");
 const setNavH = () => document.documentElement.style.setProperty("--navh",navEl.offsetHeight+"px");
 new ResizeObserver(setNavH).observe(navEl); setNavH();
-setSide(!narrow.matches);
+setSide(!narrow.matches); setCharSide(!narrow.matches);
 
 /* 風格（調色盤）與亮暗切換 */
 const root = document.documentElement, TKEY = "huazi-theme";
