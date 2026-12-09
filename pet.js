@@ -1,0 +1,288 @@
+(function(){
+  const pet = document.getElementById("pet"); if (!pet) return;
+  const sayEl = document.getElementById("petSay"), PEEK = 22;
+  const WAKE = ["啊…！","我、我沒有偷懶…","…有、有事嗎","對、對不起","…嗯？","別、別嚇我…"];
+  const CHAT = ["…我在看字","這個…我認得","…嗯","不要突然叫我…","字…有點多","…我會慢慢看","格子襯衫…綠豆糕？","背影…","想不起來下一句。","在？再…？","ㄣ…ㄥ…","床前明月光…","春眠不覺曉…","白日依山盡…","鋤禾日當午…","先帝創業未半而中道崩殂…","再接再厲？再接再勵？","一籌莫展？一愁莫展？"];
+  const WAKE_OT = ["…看不懂","這、這是字嗎…？","我、我沒讀過書…","咦…？？","…不會","對不起，我不懂…"];
+  const CHAT_OT = ["…完全不認得","這個…是什麼…","我沒上過學…","（縮）…","不要考我…","…想回家了"];
+  const WAKE_EN = ["啊…！","…這個我認得一點","筆…借你","…ABC…？"];
+  const CHAT_EN = ["…我只會一點點","這支筆…比較快","名字…好像不錯","…嗯"];
+  const pick = a => a[Math.floor(Math.random()*a.length)];
+  const cSel = document.getElementById("country");
+  const langOf = () => { const c = cSel ? cSel.value : "tw"; return ["tw","cn","hk"].includes(c) ? "zh" : c === "en" ? "en" : "ot"; };
+  let lang = langOf();
+  function applyLang(react){
+    const nl = langOf(); if (nl === lang && !react) return;
+    const was = lang; lang = nl;
+    pet.classList.remove("lang-zh","lang-en","lang-ot"); pet.classList.add("lang-" + nl);
+    if (nl !== was && pet.classList.contains("awake") && isOpen()) {
+      if (nl === "ot") { puzzle(); say(pick(WAKE_OT)); talk(1200); }
+      else say(nl === "en" ? "…換筆了" : "…是中文，太好了");
+    }
+  }
+  function puzzle(){ pet.classList.remove("puzzled"); void pet.offsetWidth; pet.classList.add("puzzled"); setTimeout(() => pet.classList.remove("puzzled"), 2800); }
+  const wakeLines = () => lang === "ot" ? WAKE_OT : lang === "en" ? WAKE_EN : WAKE;
+  const chatLines = () => lang === "ot" ? CHAT_OT : lang === "en" ? CHAT_EN : CHAT;
+  let sx = 0, sy = 0, ox = 0, oy = 0, px = 0, py = 0, dock = "r", moved = false, idleT, sayT, stT, talkT;
+  const vw = () => document.documentElement.clientWidth, vh = () => document.documentElement.clientHeight;
+  const PW = () => pet.offsetWidth, PH = () => pet.offsetHeight;
+  function place(){ pet.style.left = px + "px"; pet.style.top = py + "px"; }
+  function applyDock(){
+    pet.classList.toggle("closed", !!dock); pet.classList.toggle("dock-l", dock === "l"); pet.classList.toggle("dock-r", dock === "r");
+    py = Math.max(0, Math.min(py, vh() - PH()));
+    px = dock === "r" ? vw() - PW() : dock === "l" ? 0 : Math.max(0, Math.min(px, vw() - PW()));
+    place(); if (dock) { sleep(); sayEl.classList.remove("on"); }
+  }
+  const setDock = d => { dock = d; applyDock(); };
+  function openFromDock(){ const side = dock; dock = ""; pet.classList.remove("closed", "dock-l", "dock-r"); px = side === "l" ? 0 : vw() - PW(); place(); }
+  const isOpen = () => !pet.classList.contains("closed");
+  function say(t, ms){
+    clearTimeout(sayT); sayEl.textContent = t; sayEl.classList.add("on"); pet.classList.remove("qshow");
+    if (/[?？]/.test(t)) { void pet.offsetWidth; pet.classList.add("qshow"); }
+    sayT = setTimeout(() => { sayEl.classList.remove("on"); pet.classList.remove("qshow"); }, ms || 2800);
+  }
+  function talk(ms){ pet.classList.add("talk"); clearTimeout(talkT); talkT = setTimeout(() => pet.classList.remove("talk"), ms); }
+  function sleep(){
+    clearTimeout(idleT); clearTimeout(stT); clearTimeout(talkT);
+    pet.classList.remove("awake","startle","talk","yawn","poke","dizzy","petted","puzzled","qshow"); pet.classList.add("sleep");
+  }
+  function idle(){
+    clearTimeout(idleT);
+    idleT = setTimeout(() => {
+      if (doodling) return;
+      pet.classList.add("yawn"); say("…好睏", 2200);
+      idleT = setTimeout(() => { sleep(); sayEl.classList.remove("on"); }, 2200);
+    }, 22000);
+  }
+  function wake(){
+    if (pet.classList.contains("sleep")) {
+      pet.classList.remove("sleep"); pet.classList.add("awake","startle"); say(pick(wakeLines())); talk(1500); if (lang === "ot") puzzle();
+      clearTimeout(stT); stT = setTimeout(() => pet.classList.remove("startle"), 520);
+    } else {
+      pet.classList.remove("yawn","poke"); void pet.offsetWidth; pet.classList.add("poke"); say(pick(chatLines())); talk(1100); if (lang === "ot") puzzle();
+      clearTimeout(stT); stT = setTimeout(() => pet.classList.remove("poke"), 340);
+    }
+    idle();
+  }
+  /* 夜燈 */
+  const LAMP_KEY = "huazi-lamp", DIZL = ["…一下亮一下暗…暈…","…眼、眼睛花了…","…燈、燈在閃…"];
+  let lampOn = true, togs = [];
+  try { lampOn = localStorage.getItem(LAMP_KEY) !== "0"; } catch {}
+  const paintLamp = () => pet.classList.toggle("lamp-on", lampOn);
+  function noteToggle(){
+    const t = performance.now(); togs.push(t); togs = togs.filter(v => t - v < 2400);
+    if (togs.length >= 4 && isOpen()) { togs = []; dizzy(DIZL); return true; }
+    return false;
+  }
+  function toggleLamp(){
+    lampOn = !lampOn; try { localStorage.setItem(LAMP_KEY, lampOn ? "1" : "0"); } catch {}
+    paintLamp();
+    if (!noteToggle() && pet.classList.contains("awake")) { say(lampOn ? "…亮亮的" : "…好暗", 1800); talk(600); }
+  }
+  new MutationObserver(() => noteToggle()).observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+  /* 狂晃會暈 */
+  const DIZ = ["…暈…","…嗚…轉、轉圈圈…","…想、想吐…","…桌、桌子在動…"];
+  let dizT, dizSayT = 0, lastDir = 0, extremeX = 0, flips = [];
+  function dizzy(lines){
+    if (pet.classList.contains("sleep")) { pet.classList.remove("sleep"); pet.classList.add("awake"); }
+    pet.classList.remove("startle","yawn","poke","petted"); pet.classList.add("dizzy"); clearTimeout(idleT);
+    const t = performance.now(); if (t - dizSayT > 2600) { dizSayT = t; say(pick(lines || DIZ), 2200); }
+    clearTimeout(dizT); dizT = setTimeout(() => { pet.classList.remove("dizzy"); say("…呼…", 1800); if (!doodling) idle(); }, 2200);
+  }
+  function shake(x){
+    const d = x - extremeX; if (Math.abs(d) < 5) return;
+    const dir = d > 0 ? 1 : -1;
+    if (lastDir && dir !== lastDir) { const t = performance.now(); flips.push(t); flips = flips.filter(v => t - v < 1600); if (flips.length >= 4) dizzy(); }
+    lastDir = dir; extremeX = x;
+  }
+  /* 摸頭 */
+  const PAT = ["…！","…（僵住）","…不、不討厭…","…嗯…","…癢…","…（臉紅）"];
+  let pattingT, heartT = 0, patSayT = 0, travel = 0, lx = 0, ly = 0, zone = "other", petting = false;
+  const zoneOf = e => { const h = e.target.closest(".hit"); if (!h || !isOpen()) return "other";
+    return h.classList.contains("hhead") ? "head" : h.classList.contains("hlamp") ? "lamp" : h.classList.contains("tool") ? "tool" : h.classList.contains("props") ? "props" : "other"; };
+  function heart(){
+    const i = document.createElement("i"); i.textContent = "♥"; i.style.left = (40 + Math.random()*22) + "%";
+    document.getElementById("petHearts").appendChild(i); i.addEventListener("animationend", () => i.remove());
+  }
+  function pat(){
+    if (pet.classList.contains("sleep")) { pet.classList.remove("sleep"); pet.classList.add("awake"); }
+    pet.classList.remove("startle","yawn","poke"); pet.classList.add("petted"); petting = true; clearTimeout(idleT);
+    const t = performance.now();
+    if (t - heartT > 260) { heartT = t; heart(); }
+    if (t - patSayT > 2600) { patSayT = t; say(pick(PAT), 1800); }
+    clearTimeout(pattingT); pattingT = setTimeout(() => { petting = false; pet.classList.remove("petted"); if (!doodling) idle(); }, 700);
+  }
+  /* 偷筆來亂畫 */
+  const STEAL = ["啊…我、我的筆…","…那、那個是我的…","…！（僵住）","…你、你要用嗎…？"];
+  const DRAW = ["…你、你在畫什麼…","…畫、畫得…很好…","…（偷看）","…別畫太多…","…我、我也想畫…","…筆、筆要用完了…"];
+  const BACK = ["…謝、謝謝…","…還好有還我…","…下次…說一聲…"];
+  const cv = document.getElementById("doodle"), bar = document.getElementById("doodleBar");
+  let doodling = false, tool = "", mode = "draw", strokes = [], cur = null, erasing = false, ex = 0, ey = 0, drawSayT = 0, scareT = 0;
+  const STYLE = { pencil:{color:"#4b4b52", w:2.2, a:.85, name:"他的鉛筆", alt:"橡皮擦"}, pen:{color:"#2a3fd0", w:2.6, a:.95, name:"他的原子筆", alt:"立可帶"} };
+  const TAPE = {color:"#fdfdfb", w:12, a:1};
+  const SCARE = ["QAQ","…QAQ…我、我的臉…","(´；ω；`)","Σ(ﾟдﾟ)！","…(╥﹏╥)","…不、不要畫臉…QAQ","((((；ﾟДﾟ))))"];
+  const NS = "http://www.w3.org/2000/svg";
+  const ICON_E = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21l-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="M5 11l9 9"/></svg>', ICON_T = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="9" cy="12" r="1.6"/><path d="M15 12h6v5"/></svg>';
+  /* 痕跡畫在底下那個元素裡面的 SVG，所以捲動、移動都由瀏覽器處理，不會晃 */
+  function anchorAt(x, y){
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (el === cv || el.closest("#doodleBar")) continue;
+      if (el.closest("#pet")) return pet;
+      return el.closest(".card,.tile,.panel,.head") || null;
+    }
+    return null;
+  }
+  const toLocal = (a, x, y) => { if (!a) return [x + scrollX, y + scrollY]; const r = a.getBoundingClientRect(); return [x - r.left - a.clientLeft, y - r.top - a.clientTop]; };
+  const toScreen = (st, p, r) => st.a ? [r.left + st.a.clientLeft + p[0], r.top + st.a.clientTop + p[1]] : [p[0] - scrollX, p[1] - scrollY];
+  const rectFor = (st, cache) => { if (!st.a) return null; let r = cache.get(st.a); if (!r) { r = st.a.getBoundingClientRect(); cache.set(st.a, r); } return r; };
+  let docBox = null, seq = 0;
+  const ensureDoc = () => { if (!docBox) { docBox = document.createElement("div"); docBox.id = "inkDoc"; document.body.appendChild(docBox); } return docBox; };
+  function pathD(pts){
+    const f = n => n.toFixed(1); let d = "M" + f(pts[0][0]) + " " + f(pts[0][1]);
+    if (pts.length === 1) return d + "h.01";
+    for (let i = 1; i < pts.length - 1; i++) d += "Q" + f(pts[i][0]) + " " + f(pts[i][1]) + " " + f((pts[i][0]+pts[i+1][0])/2) + " " + f((pts[i][1]+pts[i+1][1])/2);
+    const l = pts[pts.length-1]; return d + "L" + f(l[0]) + " " + f(l[1]);
+  }
+  /* 每一筆都有自己的 SVG 和疊放順序，所以後畫的立可帶一定蓋在先畫的線上 */
+  function renderStroke(st){
+    if (st.a && !st.a.isConnected) return;
+    if (!st.svg || !st.svg.isConnected) {
+      const v = document.createElementNS(NS, "svg"); v.setAttribute("class", "inkvg"); v.style.zIndex = st.z;
+      if (st.a) { if (getComputedStyle(st.a).position === "static") st.a.style.position = "relative"; st.a.appendChild(v); } else ensureDoc().appendChild(v);
+      const mk = (w, al, color, dash) => { const e = document.createElementNS(NS, "path");
+        e.setAttribute("fill", "none"); e.setAttribute("stroke", color); e.setAttribute("stroke-width", w); e.setAttribute("stroke-linecap", "round"); e.setAttribute("stroke-linejoin", "round"); e.setAttribute("opacity", al);
+        if (dash) e.setAttribute("stroke-dasharray", dash); v.appendChild(e); return e; };
+      st.svg = v;
+      st.paths = st.mode === "pencil"
+        ? [mk(st.w*.95, .5, st.color), mk(st.w*.75, .7, "#2c2c33", "1.4 .9 .6 1.8 .9 1.1"), mk(st.w*.6, .45, "#3a3a42", "2.2 1.4 .8 2.4")]
+        : [mk(st.w, st.al, st.color)];
+      if (st.tape) st.paths[0].style.filter = "drop-shadow(0 0 1px rgba(0,0,0,.45))";
+    }
+    const d = pathD(st.pts); st.paths.forEach(e => e.setAttribute("d", d));
+    if (st.mode === "pencil") st.paths[2].setAttribute("d", pathD(st.pts.map((q, i) => [q[0] + Math.sin(i*12.9898 + st.z)*.5, q[1] + Math.cos(i*78.233 + st.z)*.5])));
+  }
+  function renderAll(){
+    document.querySelectorAll("svg.inkvg").forEach(e => e.remove());
+    strokes = strokes.filter(st => !st.a || st.a.isConnected);
+    strokes.forEach(st => { st.svg = null; renderStroke(st); });
+  }
+  const kick = renderAll;
+  /* 橡皮擦：把鉛筆的痕跡一小段一小段擦掉 */
+  function eraseAt(x, y){
+    const R = 9, cache = new Map(), out = []; let hit = false;
+    for (const st of strokes) {
+      if (st.mode !== "pencil" || (st.a && !st.a.isConnected)) { out.push(st); continue; }
+      const r = rectFor(st, cache), keep = st.pts.map(p => { const q = toScreen(st, p, r); return Math.hypot(q[0]-x, q[1]-y) > R; });
+      if (keep.every(Boolean)) { out.push(st); continue; }
+      hit = true; let seg = [];
+      st.pts.forEach((p, i) => { if (keep[i]) seg.push(p); else { if (seg.length > 1) out.push({...st, pts: seg, svg: null}); seg = []; } });
+      if (seg.length > 1) out.push({...st, pts: seg, svg: null});
+    }
+    if (hit) { strokes = out; renderAll(); }
+  }
+  function eraseTrail(x, y){
+    const d = Math.hypot(x - ex, y - ey), n = Math.max(1, Math.ceil(d / 3));
+    for (let i = 1; i <= n; i++) eraseAt(ex + (x - ex)*i/n, ey + (y - ey)*i/n);
+    ex = x; ey = y;
+  }
+  function addPoint(st, x, y){
+    const d = Math.hypot(x - st.lx, y - st.ly); if (d < .5) return;
+    const n = Math.ceil(d / 3);
+    for (let i = 1; i <= n; i++) st.pts.push(toLocal(st.a, st.lx + (x - st.lx)*i/n, st.ly + (y - st.ly)*i/n));
+    st.lx = x; st.ly = y; renderStroke(st);
+  }
+  /* 畫到小人臉上他會嚇到 */
+  function onFace(x, y){
+    if (!isOpen()) return false;
+    const r = pet.getBoundingClientRect();
+    return x > r.left + r.width*.36 && x < r.left + r.width*.69 && y > r.top + r.height*.08 && y < r.top + r.height*.42;
+  }
+  function scare(){
+    const t = performance.now(); if (t - scareT < 1400) return; scareT = t;
+    pet.classList.remove("sleep","yawn","petted","dizzy","startle"); pet.classList.add("awake"); void pet.offsetWidth; pet.classList.add("startle");
+    clearTimeout(stT); stT = setTimeout(() => pet.classList.remove("startle"), 520);
+    say(pick(SCARE), 2400); talk(1000);
+  }
+  function setMode(m){
+    mode = m; cv.style.cursor = m === "erase" ? "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='9' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3C/svg%3E\") 11 11, auto" : "crosshair";
+    document.getElementById("dbDraw").setAttribute("aria-pressed", m === "draw"); document.getElementById("dbAlt").setAttribute("aria-pressed", m === "erase" || m === "tape");
+  }
+  function steal(z){
+    if (doodling) return;
+    if (z === "tool" && lang === "ot") return wake();   /* 其他語言：手上沒有筆 */
+    tool = z === "tool" ? (lang === "en" ? "pen" : "pencil") : (lang === "en" ? "pencil" : "pen");
+    doodling = true; clearTimeout(idleT);
+    if (pet.classList.contains("sleep")) { pet.classList.remove("sleep"); pet.classList.add("awake"); }
+    pet.classList.add("stolen","gone-" + tool); say(pick(STEAL), 2600); talk(900);
+    document.getElementById("dbLabel").textContent = tool === "pen" ? "原子筆" : "鉛筆";
+    const alt = document.getElementById("dbAlt"); alt.innerHTML = tool === "pen" ? ICON_T : ICON_E; alt.setAttribute("aria-label", STYLE[tool].alt); alt.title = STYLE[tool].alt; setMode("draw");
+    cv.hidden = false; bar.hidden = false; kick();
+    document.getElementById("dbBack").focus();
+  }
+  function giveBack(){
+    if (!doodling) return;
+    doodling = false; cv.hidden = true; bar.hidden = true; cur = null; erasing = false;
+    pet.classList.remove("stolen","gone-pen","gone-pencil"); say(pick(BACK), 2600); talk(900); idle(); kick();
+  }
+  cv.addEventListener("pointerdown", e => {
+    try { cv.setPointerCapture(e.pointerId); } catch {}
+    if (onFace(e.clientX, e.clientY)) scare();
+    if (mode === "erase") { erasing = true; ex = e.clientX; ey = e.clientY; eraseAt(ex, ey); return; }
+    const a = anchorAt(e.clientX, e.clientY), S = mode === "tape" ? TAPE : STYLE[tool];
+    cur = {mode: tool === "pen" ? (mode === "tape" ? "tape" : "pen") : "pencil", tape: mode === "tape", color: S.color, w: S.w, al: S.a, a, z: 3 + Math.min(seq++, 10), pts: [toLocal(a, e.clientX, e.clientY)], lx: e.clientX, ly: e.clientY};
+    strokes.push(cur); renderStroke(cur);
+  });
+  cv.addEventListener("pointermove", e => {
+    if (cur) addPoint(cur, e.clientX, e.clientY);
+    else if (erasing) eraseTrail(e.clientX, e.clientY);
+    else return;
+    if (onFace(e.clientX, e.clientY)) scare();
+  });
+  const lift = () => { cur = null; erasing = false;
+    const t = performance.now(); if (strokes.length && strokes.length % 4 === 0 && t - drawSayT > 5000) { drawSayT = t; say(pick(DRAW), 2400); talk(900); } };
+  cv.addEventListener("pointerup", lift); cv.addEventListener("pointercancel", lift);
+  document.getElementById("dbDraw").addEventListener("click", () => setMode("draw"));
+  document.getElementById("dbAlt").addEventListener("click", () => setMode(tool === "pen" ? "tape" : "erase"));
+  document.getElementById("dbBack").addEventListener("click", giveBack);
+  document.getElementById("dbClear").addEventListener("click", () => { strokes = []; kick(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && doodling) giveBack(); });
+  pet.addEventListener("pointerdown", e => {
+    if (e.target.closest(".petx") || !e.target.closest(".hit")) return;
+    zone = zoneOf(e); moved = false; travel = 0; lastDir = 0; extremeX = e.clientX; flips = []; lx = e.clientX; ly = e.clientY; sx = e.clientX; sy = e.clientY;
+    const r0 = pet.getBoundingClientRect(); ox = r0.left; oy = r0.top;
+    try { pet.setPointerCapture(e.pointerId); } catch {}
+  });
+  pet.addEventListener("pointermove", e => {
+    if (!pet.hasPointerCapture(e.pointerId)) return;
+    if (zone === "head") { travel += Math.abs(e.clientX - lx) + Math.abs(e.clientY - ly); lx = e.clientX; ly = e.clientY; if (travel > 30) pat(); return; }
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.hypot(dx, dy) > 6) { moved = true; pet.classList.add("drag"); if (dock) { dock = ""; pet.classList.remove("closed", "dock-l", "dock-r"); } }
+    if (moved) { px = Math.max(-PW()*.75, Math.min(vw() - PW()*.25, ox + dx)); py = Math.max(0, Math.min(vh() - PH(), oy + dy)); place(); shake(e.clientX); }
+  });
+  const end = (e, cancel) => {
+    if (!pet.hasPointerCapture(e.pointerId)) return;
+    pet.releasePointerCapture(e.pointerId); pet.classList.remove("drag");
+    if (zone === "head") { if (travel < 8 && !cancel) wake(); return; }
+    if (moved) { setDock(px <= 24 ? "l" : px + PW() >= vw() - 24 ? "r" : ""); }   /* 拖進左右兩側就自動收起 */
+    else if (!cancel) { if (!isOpen()) openFromDock(); else if (zone === "lamp") toggleLamp(); else if (zone === "tool" || zone === "props") steal(zone); else wake(); }
+  };
+  pet.addEventListener("pointerup", e => end(e, false));
+  pet.addEventListener("pointercancel", e => end(e, true));
+  document.getElementById("petX").addEventListener("click", () => setDock(px + PW()/2 < vw()/2 ? "l" : "r"));
+  document.getElementById("petDesk").addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); isOpen() ? wake() : openFromDock(); }
+  });
+  if (cSel) cSel.addEventListener("change", () => applyLang(false));
+  pet.classList.remove("lang-zh"); pet.classList.add("lang-" + lang);
+  /* 眼睛和眼皮用同一個 class 一起眨，間隔隨機比較自然 */
+  (function blinkLoop(){
+    pet.classList.add("blink");
+    setTimeout(() => {
+      pet.classList.remove("blink");
+      setTimeout(blinkLoop, Math.random() < .2 ? 160 : 2200 + Math.random() * 3200);
+    }, 130);
+  })();
+  py = vh() - PH(); applyDock(); window.addEventListener("resize", applyDock); try { new ResizeObserver(applyDock).observe(document.documentElement); } catch {}
+  [800, 2000, 4000].forEach(t => setTimeout(applyDock, t));
+  paintLamp();
+})();
