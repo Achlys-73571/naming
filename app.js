@@ -1211,7 +1211,7 @@ $("radSearch").addEventListener("input",doSearch);
 ["radHomo","radTone"].forEach(id => $(id).addEventListener("change",doSearch));
 $("radForm").addEventListener("submit",e=>{ e.preventDefault(); doSearch(); if (narrow.matches) setCharSide(false); });
 paintRad(); showRadical();
-$("goUse").addEventListener("click",()=>{ go("name"); window.scrollTo(0,0); });
+$("goUse").addEventListener("click",()=>{ go("name"); window.scrollTo(0,0); $("nameForm").requestSubmit(); });
 $("clearUse").addEventListener("click",()=>{ useChars = []; paintUse(); refresh(); });
 $("useMode").addEventListener("change",()=>{ if ($("country").value === "jp") refresh(); });
 $("useHomo").addEventListener("change",()=>{ syncTone(); refresh(); });
