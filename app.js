@@ -318,15 +318,18 @@ function speak(text, lang, rate, note, backup, why){
 }
 /* list：[按鈕文字, 要唸的字, 語言, 速度]。不支援語音時按鈕照樣顯示，按下去說明原因 */
 const NO_TTS = "這個畫面不支援朗讀。手機請改用 Chrome 或 Safari 打開取名所，再按一次。";
+/* 小圖示（和調色盤同風格的線條圖示），取代內建 emoji */
+const ICONS = {"🔊": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M4 9.5h3.2L12 5.5v13l-4.8-4H4z\"/><path d=\"M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11\"/></svg>", "🐢": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M3 16.5h14\"/><path d=\"M4.5 16.5a6.5 6 0 0 1 13 0\"/><path d=\"M8 11.2 11 14l3-2.8M11 14v2.5\"/><path d=\"M17 15c.4-2.3 1.7-3.6 3.3-3.4.7 1.6-.3 3.4-2.3 3.9\"/><path d=\"M6.5 16.5 6 19M15 16.5l.5 2.5\"/></svg>", "🔤": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M3.5 17 7 7l3.5 10M4.8 13.5h4.4\"/><path d=\"M13.5 7v10h3.2a2.6 2.6 0 0 0 0-5.2h-3.2M13.5 11.8h2.7a2.4 2.4 0 0 0 0-4.8h-2.7\"/></svg>"};
+const icoLabel = t => { const k = Object.keys(ICONS).find(e => t.startsWith(e)); if (!k) return [t]; const w = document.createElement("span"); w.style.display = "contents"; w.innerHTML = ICONS[k]; return [w.firstChild, t.slice(k.length).trim()]; };
 function voiceRow(label, list, approx){
   const note = h("div",{className:"small",role:"status"});
   return h("div",{className:"voice"},
     h("div",{className:"row"},list.map(([t,text,lang,rate]) => h("button",{type:"button",title:t+"："+label,on:{click:()=>{
       if (TTS) speak(text,lang,rate,note,approx); else note.textContent = NO_TTS;
-    }}},t)),
+    }}},...icoLabel(t))),
       approx ? h("button",{type:"button",title:"用英文語音唸近似讀音："+label,on:{click:()=>{
         if (TTS) speak(approx,"en-US",.75,note,"","近似讀音（用英文語音唸，不是道地發音）："+approx); else note.textContent = NO_TTS;
-      }}},"🔤 近似發音") : null),
+      }}},...icoLabel("🔤 近似發音")) : null),
     note);
 }
 function nameVoice(n){
