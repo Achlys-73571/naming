@@ -1170,6 +1170,7 @@ const pickRad = r => {
 };
 $("radChips").append(...radList.map(r => { const b = h("button",{type:"button",title:r+"部",on:{click:()=>pickRad(r)}},r,h("span",{className:"zy"},String(radCount.get(r)))); b.dataset.r = r; return b; }));
 $("radAll").addEventListener("click",()=>{ radSel = ""; $("radSearch").value = ""; $("radMean").value = ""; $("radHomo").checked = false; $("radTone").checked = false; $("radToneBox").hidden = true; $("radInfo").textContent = ""; showRadical(); });
+$("randLib").addEventListener("click",()=>{ $("radAll").click(); if (narrow.matches) setCharSide(false); });
 /* 查詢：一個部首 → 該部首全部的字；其他 → 查字 */
 /* 想要的意思：字義或取名寓意有其中一個詞 */
 const meanWords = () => $("radMean").value.split(/[\s,，、；;]+/).map(x => x.trim()).filter(Boolean);
