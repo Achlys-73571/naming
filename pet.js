@@ -56,7 +56,7 @@
   }
   function wake(){
     if (pet.classList.contains("sleep")) {
-      pet.classList.remove("sleep"); pet.classList.add("awake","startle"); say(window.petMemory ? window.petMemory(pick(wakeLines())) : pick(wakeLines())); talk(1500); if (lang === "ot") puzzle();
+      pet.classList.remove("sleep"); pet.classList.add("awake","startle"); say(pick(wakeLines())); talk(1500); if (lang === "ot") puzzle();
       clearTimeout(stT); stT = setTimeout(() => pet.classList.remove("startle"), 520);
     } else {
       pet.classList.remove("yawn","poke"); void pet.offsetWidth; pet.classList.add("poke"); say(window.petMemory ? window.petMemory(pick(chatLines())) : pick(chatLines())); talk(1100); if (lang === "ot") puzzle();
@@ -260,9 +260,11 @@
     ["予",["…予。這是我名字的字。","予…（點頭）我會。"]],
     ["路",["路……一路順風的路。","…這是我的名字。"]],
     ["采",["…（盯著看了一下）…采。"]],["宇",["…宇。（眨眼）"]],["安",["…安。平安的安。"]],["愿",["…愿。（看了很久，沒說話）"]],
-    ["玟",["玟…小玟的玟！這個我寫最多次。","…是、是小玟的字。"]],["儒",["儒…小玟名字裡的字。"]]
   ];
-  /* 千分之一：偶爾說一點以前的事（只說小事） */
+  /* 小玟（薛玟儒）的字：像對家人那樣的喜歡，嘴上不太說，但會冒愛心 */
+  const WEN = [["玟",["玟…小玟的玟。","…小玟的字。（笑了一下）","玟。…晚點要幫他綁頭髮。"]],
+    ["儒",["儒…小玟名字裡的字。","…儒。嗯，我認得。"]],["薛",["薛…小玟的姓。","…薛。（點點頭）"]]];
+  /* 千分之一：只有醒著時戳他，才偶爾說一點以前的事（只說小事）；叫醒、給字小考都不會出現 */
   const MEMORY = ["…以前有人吃飯總是搶最後一塊，每次都被罵。","…以前有人教我寫字，寫錯了也不生氣。","…以前，有人會在我手心放一顆糖。所以我也帶著。",
     "以前住的地方冬天會漏風…很吵，可是很暖和。","…以前有人說自己是領袖。（笑了一下）","…以前也有人，會等我回家。"];
   window.petMemory = line => Math.random() < .001 ? pick(MEMORY) : line;
@@ -278,11 +280,13 @@
     } else if (q.kind === "en") line = "「" + q.text + "」" + pick(q.score ? Q.en1 : Q.en0);
     else line = pick(Q.ot);
     const fam = q.kind === "zh" && FAMILY.filter(([c]) => q.chars.includes(c));
-    const quiet = fam && fam.length;
-    if (quiet) { const f = pick(fam); line = pick(f[1]); }   /* 認得，但安靜下來：不冒愛心、也不慌張 */
-    line = window.petMemory(line);
+    const wen = q.kind === "zh" && WEN.filter(([c]) => q.chars.includes(c));
+    const quiet = !(wen && wen.length) && fam && fam.length;
+    if (wen && wen.length) { line = pick(pick(wen)[1]); }
+    else if (quiet) { const f = pick(fam); line = pick(f[1]); }   /* 認得，但安靜下來：不冒愛心、也不慌張 */
     say(line, 3600); talk(1400);
-    if (quiet) {}
+    if (wen && wen.length) { heart(); setTimeout(heart, 350); }
+    else if (quiet) {}
     else if (q.score >= 100) { heart(); setTimeout(heart, 250); }
     else { pet.classList.remove("puzzled"); void pet.offsetWidth; pet.classList.add("puzzled"); setTimeout(() => pet.classList.remove("puzzled"), 2800); }
     clearTimeout(quizT); quizT = setTimeout(idle, 3800);
