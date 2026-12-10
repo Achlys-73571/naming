@@ -17,7 +17,7 @@
   r.dataset.theme = t.mode || r.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <div id="peel"><div class="flap" id="flap" hidden></div>
@@ -62,7 +62,7 @@
       <div><label for="country">國家／語言</label><select id="country"></select></div>
       <div><label for="era">年代</label><select id="era"></select></div>
       <fieldset><legend>意義（可複選）</legend><div class="chips" id="tagChips"></div>
-        <input id="wish" maxlength="60" placeholder="其他意義，例如：海 月亮" aria-label="自己寫其他意義" style="margin-top:8px"></fieldset>
+        <input id="wish" maxlength="60" placeholder="其他意義，例如：海 月亮" aria-label="自己寫其他意義" style="margin-top:8px"><div class="mmode" role="radiogroup" aria-label="符合方式"><span>符合方式</span><label><input type="radio" name="nmMode" value="any" checked>任意符合</label><label><input type="radio" name="nmMode" value="all">完全符合</label></div><label class="check" title="例如打「聰明」也會找到慧、睿"><input type="checkbox" id="nmSyn" checked> 也找近義的字</label><label class="check" title="意義最符合的名字排前面"><input type="checkbox" id="nmRank" checked> 最符合的排前面</label><p class="small mmnote">任意符合：有其中一個意義就算。完全符合：選的意義全部都要有。</p></fieldset>
       <div><label for="surMode">姓名組合</label><select id="surMode"><option value="">只有名字</option><option value="own">自己填姓 ＋ 名字</option><option value="random">隨機姓 ＋ 名字</option><option value="random2">隨機複姓 ＋ 名字</option><option value="only">只要隨機姓氏</option></select></div>
       <div id="surWrap" hidden><input id="surname" maxlength="20" placeholder="例如：林" aria-label="姓氏"></div>
       <details class="zh" id="bjx"><summary>從百家姓選</summary>
@@ -115,11 +115,11 @@
           <label class="check" id="radToneBox" hidden><input type="checkbox" id="radTone"> 聲調可以不同</label>
           <p class="small" id="radInfo" style="margin-top:6px"></p></div>
         <div><label for="radMean">想要的意思</label>
-          <input id="radMean" maxlength="20" placeholder="例如：光、水、美好" autocomplete="off">
-          <p class="small" style="margin-top:6px">可以只填意思，會找字義或寓意有這個詞的字；也可以和上面的查字、同音、部首一起用。</p></div>
+          <input id="radMean" maxlength="20" placeholder="例如：光、水、美好" autocomplete="off"><label class="check" title="例如打「聰明」也會找到慧、睿"><input type="checkbox" id="radSyn" checked> 也找近義的字</label><label class="check" title="最符合的排前面，不建議取名的字排最後"><input type="checkbox" id="radRank" checked> 最符合的排前面</label><div class="mmode" role="radiogroup" aria-label="符合方式"><span>符合方式</span><label><input type="radio" name="rmMode" value="any" checked>任意符合</label><label><input type="radio" name="rmMode" value="all">完全符合</label></div>
+          <p class="small" style="margin-top:6px">可以只填意思，會找字義或寓意有這個詞的字（例如打「聰明」也會找到慧、睿；不建議取名的字排最後）；也可以和上面的查字、同音、部首一起用。</p></div>
         <div class="chips" id="radChips" aria-label="部首列表"></div>
         <button type="button" id="radAll">清除選擇</button>
-        <p class="small">字庫收了約 5,500 個常用字。字義節錄自教育部《重編國語辭典修訂本》，只取第一個意思；「取名寓意」只有精選字才有。</p>
+        <p class="small">字庫收了約 9,800 個字。字義節錄自教育部《重編國語辭典修訂本》，只取第一個意思；精選字以外的「取名寓意」是依字義自動整理的簡單說明。</p>
         <p class="small">正式使用前，請到 <a href="https://dict.revised.moe.edu.tw/" target="_blank" rel="noopener">教育部《重編國語辭典》</a>確認讀音與字義，筆畫可查 <a href="https://dict.variants.moe.edu.tw/" target="_blank" rel="noopener">教育部《異體字字典》</a>。</p>
       </form>
     </div>
@@ -138,17 +138,39 @@
   <section id="tab-flower" class="stack" hidden>
     <form class="panel" id="flowerForm">
       <label for="flowerInput">輸入花名或意思</label>
-      <div class="row"><input id="flowerInput" placeholder="例如：百合、希望、思念"><button type="button" class="primary" id="randFlower">隨機看一種花</button><button type="button" id="allFlower">全部</button></div>
+      <div class="row"><input id="flowerInput" placeholder="例如：百合、希望、思念（可打好幾個詞）"><button type="button" class="primary" id="randFlower">隨機看一種花</button><button type="button" id="allFlower">全部</button></div><div class="mmode" role="radiogroup" aria-label="符合方式"><span>符合方式</span><label><input type="radio" name="flMode" value="any" checked>任意符合</label><label><input type="radio" name="flMode" value="all">完全符合</label></div>
       <p class="small" style="margin-top:10px">打字時會先找內建花語。花語會因國家、顏色和資料來源而不同。</p>
     </form>
     <div class="status" id="flowerStatus" role="status"></div>
     <div class="grid" id="flowerResults"></div>
   </section>
 
-  <section id="tab-fav" class="stack" hidden>
-    <div class="row"><button type="button" id="copyFav">複製收藏清單</button><span class="small">收藏只存在這台裝置的瀏覽器裡。</span></div>
-    <div class="status" id="favStatus" role="status"></div>
-    <div class="grid" id="favResults"></div>
+  <section id="tab-fav" class="cols" hidden>
+    <div class="side">
+      <div class="sidebar"><button type="button" id="favToggle" aria-controls="favForm" aria-expanded="true">« 收起分類</button><button type="button" class="primary quick" id="favAll2">看全部收藏</button></div>
+      <div class="backdrop" id="favBackdrop"></div>
+      <form class="panel form" id="favForm">
+        <button type="button" class="drawer-close" id="favClose">✕ 收起分類</button>
+        <h2>收藏分類</h2>
+        <fieldset id="favKindBox" hidden><legend>顯示</legend><div class="chips" id="favKindChips"></div></fieldset>
+        <div id="favFilter" class="favfilter">
+          <fieldset><legend>意義標籤（可多選）</legend><div class="chips" id="favTagChips"></div><div class="mmode" role="radiogroup" aria-label="符合方式"><span>符合方式</span><label><input type="radio" name="fvMode" value="any">任意符合</label><label><input type="radio" name="fvMode" value="all" checked>完全符合</label></div></fieldset>
+          <fieldset><legend>地區</legend><div class="chips" id="favCountryChips"></div></fieldset>
+          <fieldset><legend>性別</legend><div class="chips" id="favGenderChips"></div></fieldset>
+        </div>
+        <p class="small" id="favEmpty" hidden>還沒有收藏。在名字卡片或字卡上按愛心，就會放到這裡。</p>
+        <button type="button" id="favAll">看全部收藏</button>
+        <button type="button" id="copyFav">複製收藏清單</button>
+        <p class="small">選了分類後複製，只會複製目前看到的名字。收藏只存在這台裝置的瀏覽器裡。</p>
+      </form>
+    </div>
+    <div class="stack">
+      <div class="status" id="favStatus" role="status"></div>
+      <h2 class="favhead" id="favNameHead" hidden>收藏的名字</h2>
+      <div class="grid" id="favResults"></div>
+      <h2 class="favhead" id="favCharHead" hidden>收藏的字</h2>
+      <div class="grid" id="favCharResults"></div>
+    </div>
   </section>
 
   <footer class="foot">
@@ -156,9 +178,9 @@
   </footer>
 </div>
 
-<script src="chars.js?v=4"></script>
-<script src="names.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="chars.js?v=16"></script>
+<script src="names.js?v=16"></script>
+<script src="app.js?v=16"></script>
 <canvas id="doodle" hidden aria-label="塗鴉畫布"></canvas>
 <div id="doodleBar" role="toolbar" aria-label="塗鴉工具" hidden><span id="dbLabel"></span><button type="button" class="ic" id="dbDraw" aria-pressed="true" aria-label="畫" title="畫"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button><button type="button" class="ic" id="dbAlt" aria-pressed="false" aria-label="橡皮擦" title="橡皮擦"></button><i class="sep" aria-hidden="true"></i><button type="button" class="ic" id="dbClear" aria-label="全部清除" title="全部清除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></svg></button><button type="button" class="primary back" id="dbBack">還給他</button></div>
 <div id="pet" class="closed sleep lang-zh" role="group" aria-label="彩蛋：在桌邊打盹的小人。拉出來看看，點一下可以叫醒他">
@@ -182,6 +204,6 @@
   <div class="hearts" id="petHearts" aria-hidden="true"></div>
   <button type="button" class="petx" id="petX" aria-label="把小人收回去">»</button>
 </div>
-<script src="pet.js?v=4"></script>
+<script src="pet.js?v=16"></script>
 </body>
 </html>

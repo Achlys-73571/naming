@@ -120,15 +120,30 @@ const FKEY = "huazi-fav";
 let favs = [];
 try { const s = JSON.parse(localStorage.getItem(FKEY)); if (Array.isArray(s)) favs = s; } catch {}
 const favKey = n => n.country + "|" + (n.surname||"") + n.name + (n.middle ? "|"+n.middle.name : "");
+/* 收藏的字 */
+const FCKEY = "huazi-fav-chars";
+let favChars = [];
+try { const s = JSON.parse(localStorage.getItem(FCKEY)); if (Array.isArray(s)) favChars = s.filter(x => typeof x === "string"); } catch {}
+const favTotal = () => favs.length + favChars.length;
+function toggleFavChar(c){
+  const i = favChars.indexOf(c);
+  if (i >= 0) favChars.splice(i,1); else favChars.push(c);
+  try { localStorage.setItem(FCKEY, JSON.stringify(favChars)); } catch {}
+  $("favCount").textContent = favTotal();
+  document.querySelectorAll("[data-favc]").forEach(paintFavChar);
+  renderFavs();
+}
+function paintFavChar(b){ const on = favChars.includes(b.dataset.favc); setBtn(b, on ? "heartOn" : "heart", "", on ? "已收藏「"+b.dataset.favc+"」（再按一下取消）" : "收藏「"+b.dataset.favc+"」"); b.classList.add("favbtn"); b.setAttribute("aria-pressed", on); }
+const favCharBtn = c => { const b = h("button",{type:"button",on:{click:()=>toggleFavChar(c)}}); b.dataset.favc = c; paintFavChar(b); return b; };
 function toggleFav(n){
   const i = favs.findIndex(f => favKey(f) === favKey(n));
   if (i >= 0) favs.splice(i,1); else favs.push(n);
   try { localStorage.setItem(FKEY, JSON.stringify(favs)); } catch {}
-  $("favCount").textContent = favs.length;
+  $("favCount").textContent = favTotal();
   document.querySelectorAll("[data-fav]").forEach(b => paintFav(b, b.dataset.fav));
   renderFavs();
 }
-function paintFav(b,key){ const on = favs.some(f => favKey(f) === key); b.textContent = on ? "♥ 已收藏" : "♡ 收藏"; b.setAttribute("aria-pressed", on); }
+function paintFav(b,key){ const on = favs.some(f => favKey(f) === key); setBtn(b, on ? "heartOn" : "heart", "", on ? "已收藏（再按一下取消）" : "收藏"); b.classList.add("favbtn"); b.setAttribute("aria-pressed", on); }
 
 const SUR_FIRST = ["jp","kr","vn"];
 function fullName(n){
@@ -318,16 +333,25 @@ function speak(text, lang, rate, note, backup, why){
 }
 /* list：[按鈕文字, 要唸的字, 語言, 速度]。不支援語音時按鈕照樣顯示，按下去說明原因 */
 const NO_TTS = "這個畫面不支援朗讀。手機請改用 Chrome 或 Safari 打開取名所，再按一次。";
+/* 按鈕圖示：圖示＋短字；只有圖示時用 label 當提示文字 */
+const IC = {"chevL": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M14.5 6 8.5 12l6 6\"/></svg>", "sliders": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg>", "x": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/></svg>", "dice": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3.5\"/><g fill=\"currentColor\" stroke=\"none\"><circle cx=\"8.5\" cy=\"8.5\" r=\"1.3\"/><circle cx=\"15.5\" cy=\"8.5\" r=\"1.3\"/><circle cx=\"12\" cy=\"12\" r=\"1.3\"/><circle cx=\"8.5\" cy=\"15.5\" r=\"1.3\"/><circle cx=\"15.5\" cy=\"15.5\" r=\"1.3\"/></g></svg>", "reset": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M4.5 12a7.5 7.5 0 1 0 2.2-5.3\"/><path d=\"M4.5 4.5v4h4\"/></svg>", "plus": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M12 5.5v13M5.5 12h13\"/></svg>", "more": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M6.5 9.5 12 15l5.5-5.5\"/></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"m15 15 4.5 4.5\"/></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M5 12.5l4.2 4.2L19 7\"/></svg>", "grid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/></svg>", "copy": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><rect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"M15 5.5V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h.5\"/></svg>", "arrowR": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M5 12h13M13 6.5l5.5 5.5-5.5 5.5\"/></svg>", "heart": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M12 19.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 6.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z\"/></svg>", "heartOn": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path fill=\"currentColor\" d=\"M12 19.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 6.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z\"/></svg>", "uncheck": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M6.5 6.5l11 11M17.5 6.5l-11 11\"/></svg>"};
+function icon(name, solo){ const w = document.createElement("span"); w.innerHTML = IC[name]; const s = w.firstChild; if (solo) s.classList.add("solo"); return s; }
+function setBtn(el, name, text, label){
+  if (!el) return;
+  el.replaceChildren(icon(name, !text), ...(text ? [text] : []));
+  if (label) { el.setAttribute("aria-label", label); el.title = label; } else { el.removeAttribute("aria-label"); }
+}
 /* 小圖示（和調色盤同風格的線條圖示），取代內建 emoji */
 const ICONS = {"🔊": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M4 9.5h3.2L12 5.5v13l-4.8-4H4z\"/><path d=\"M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11\"/></svg>", "🐢": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M3 16.5h14\"/><path d=\"M4.5 16.5a6.5 6 0 0 1 13 0\"/><path d=\"M8 11.2 11 14l3-2.8M11 14v2.5\"/><path d=\"M17 15c.4-2.3 1.7-3.6 3.3-3.4.7 1.6-.3 3.4-2.3 3.9\"/><path d=\"M6.5 16.5 6 19M15 16.5l.5 2.5\"/></svg>", "🔤": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" class=\"ico\"><path d=\"M3.5 17 7 7l3.5 10M4.8 13.5h4.4\"/><path d=\"M13.5 7v10h3.2a2.6 2.6 0 0 0 0-5.2h-3.2M13.5 11.8h2.7a2.4 2.4 0 0 0 0-4.8h-2.7\"/></svg>"};
-const icoLabel = t => { const k = Object.keys(ICONS).find(e => t.startsWith(e)); if (!k) return [t]; const w = document.createElement("span"); w.style.display = "contents"; w.innerHTML = ICONS[k]; return [w.firstChild, t.slice(k.length).trim()]; };
+const ICON_ONLY = new Set(["聽發音","慢慢唸","近似發音"]);
+const icoLabel = t => { const k = Object.keys(ICONS).find(e => t.startsWith(e)); if (!k) return [t]; const w = document.createElement("span"); w.style.display = "contents"; w.innerHTML = ICONS[k]; const rest = t.slice(k.length).trim(); if (ICON_ONLY.has(rest)) { w.firstChild.classList.add("solo"); return [w.firstChild]; } return [w.firstChild, rest]; };
 function voiceRow(label, list, approx){
   const note = h("div",{className:"small",role:"status"});
   return h("div",{className:"voice"},
-    h("div",{className:"row"},list.map(([t,text,lang,rate]) => h("button",{type:"button",title:t+"："+label,on:{click:()=>{
+    h("div",{className:"row"},list.map(([t,text,lang,rate]) => h("button",{type:"button",title:t.replace(/^\S+ /,"")+"："+label,"aria-label":t.replace(/^\S+ /,"")+"："+label,on:{click:()=>{
       if (TTS) speak(text,lang,rate,note,approx); else note.textContent = NO_TTS;
     }}},...icoLabel(t))),
-      approx ? h("button",{type:"button",title:"用英文語音唸近似讀音："+label,on:{click:()=>{
+      approx ? h("button",{type:"button",title:"近似發音（用英文語音唸）："+label,"aria-label":"近似發音："+label,on:{click:()=>{
         if (TTS) speak(approx,"en-US",.75,note,"","近似讀音（用英文語音唸，不是道地發音）："+approx); else note.textContent = NO_TTS;
       }}},...icoLabel("🔤 近似發音")) : null),
     note);
@@ -797,11 +821,13 @@ function tagCharSet(t){
   }
   return tagSets.get(t);
 }
+/* 符合方式：任意符合／完全符合 */
+const isAll = name => (document.querySelector('input[name="'+name+'"]:checked')||{}).value === "all";
 const pickedHit = cs => [...picked].some(t => cs.some(c => tagCharSet(t).has(c)));
 function parseWish(){
   const terms = $("wish").value.split(/[\s、，,；;\/]+/).filter(Boolean);
   return terms.map(t => {
-    const keys = SYN.filter(([k]) => t.includes(k));
+    const keys = $("nmSyn").checked ? SYN.filter(([k]) => t.includes(k)) : [];
     const bare = t.replace(/^(像|如|希望|想要|很)/,"").replace(/(一樣|般|的感覺|感)$/,"") || t;
     const chars = new Set(keys.flatMap(([,v]) => [...v]).filter(c => CHARS.has(c)));
     const ps = pieces(bare);   /* 放寬：詞的每一小段只要有一個字符合就算 */
@@ -810,6 +836,16 @@ function parseWish(){
   });
 }
 const wishHitsEntry = (n,wish) => !wish.length || wish.some(w => w.words.some(x => n.meaning.includes(x) || n.tags.some(t=>t.includes(x))) || (isZh(n.country)||n.country==="zh") && [...n.name].some(c => w.chars.has(c)));
+/* 取名頁「最符合的排前面」：分數越高越符合 */
+const nmRank = () => $("nmRank").checked;
+function entryScore(n,q){
+  let sc = 0;
+  for (const t of picked) { if (n.tags.includes(t)) sc += 3; else if (q.zh && [...n.name].some(c => tagCharSet(t).has(c))) sc += 1; }
+  for (const w of q.wish) { if (n.meaning.includes(w.term) || n.tags.some(t => t.includes(w.term))) sc += 4; else if (wishHitsEntry(n,[w])) sc += 2; }
+  return sc;
+}
+const comboScore = (cs,q) => wishScore(cs,q.wish) * 2 + [...picked].filter(t => cs.some(c => tagCharSet(t).has(c))).length;
+const rankBy = (arr, f) => arr.map((x,i) => [x,f(x),i]).sort((a,b) => b[1]-a[1] || a[2]-b[2]).map(x => x[0]);
 const wishScore = (cs,wish) => wish.filter(w => cs.some(c => w.chars.has(c))).length;
 
 /* 取名頁 */
@@ -831,7 +867,7 @@ function paintUse(){
   useOff = new Set([...useOff].filter(c => useChars.includes(c)));
   $("useConfirm").hidden = true; $("useTrash").disabled = !activeUse().length;
   try { localStorage.setItem(USE_KEY, JSON.stringify(useChars)); localStorage.setItem(USE_KEY + "-off", JSON.stringify([...useOff])); } catch {}
-  document.querySelectorAll("[data-use]").forEach(b => { const on = useChars.includes(b.dataset.use); b.setAttribute("aria-pressed", on); b.textContent = on ? "☑ 已加入取名" : "☐ 加入取名"; });
+  document.querySelectorAll("[data-use]").forEach(b => { const on = useChars.includes(b.dataset.use); b.setAttribute("aria-pressed", on); setBtn(b, on ? "check" : "plus", on ? "已加入" : "取名", on ? "已加入取名（再按一下拿掉）" : "加入取名"); });
   const chip = c => h("button",{type:"button",title:"從挑的字拿掉「"+c+"」",on:{click:()=>toggleUse(c)}},c+" ✕");
   const tick = c => h("button",{type:"button",className:"usebtn","aria-pressed":String(!useOff.has(c)),title:"勾選或取消「"+c+"」",on:{click:()=>{ useOff.has(c) ? useOff.delete(c) : useOff.add(c); paintUse(); refresh(); }}}, (useOff.has(c) ? "☐ " : "☑ ") + c);
   $("pickPanel").hidden = !useChars.length; $("pickChips").replaceChildren(...useChars.map(chip));
@@ -943,7 +979,8 @@ function filterLib(q){
     genderOK(n.g) &&
     (!q.era || n.eras.includes(q.era)) &&
     (!q.rarity || (q.rarity === "rare") === isRareEntry(n)) &&
-    ((!picked.size && !q.wish.length) || (picked.size && (n.tags.some(t => picked.has(t)) || (q.zh && pickedHit([...n.name])))) || (q.wish.length && wishHitsEntry(n,q.wish))) &&
+    (isAll("nmMode") ? [...picked].every(t => n.tags.includes(t) || (q.zh && [...n.name].some(c => tagCharSet(t).has(c)))) && q.wish.every(w => wishHitsEntry(n,[w]))
+      : ((!picked.size && !q.wish.length) || (picked.size && (n.tags.some(t => picked.has(t)) || (q.zh && pickedHit([...n.name])))) || (q.wish.length && wishHitsEntry(n,q.wish)))) &&
     (q.zh ? matchName(n.name,q) : q.ja ? matchJa(n,q) : q.inc.every(x => (n.name+" "+n.reading).toLowerCase().includes(x)))
   ).map(n => ({...n, country:q.c, surname:q.surname, middle:ownMiddle(q.c)}));
 }
@@ -973,7 +1010,8 @@ function combos(q, strict){
       if (q.rarity === "common" && !cs.every(c => COMMON.includes(c))) return;
       if (q.rarity === "rare" && !cs.some(c => RARE.includes(c))) return;
       /* 意義放寬：只要有任何一個字符合，不用整個名字連起來都有那個意義 */
-      if ((q.wish.length || picked.size) && !((q.wish.length && wishScore(cs,q.wish)) || (picked.size && pickedHit(cs)))) return;
+      if (isAll("nmMode")) { if (![...picked].every(t => cs.some(c => tagCharSet(t).has(c))) || wishScore(cs,q.wish) < q.wish.length) return; }
+      else if ((q.wish.length || picked.size) && !((q.wish.length && wishScore(cs,q.wish)) || (picked.size && pickedHit(cs)))) return;
     }
     out.push(cs);
   };
@@ -1023,6 +1061,7 @@ function generate(){
     return {list:only, msg: only.length ? [] : ["這個國家沒有內建姓氏。"]};
   }
   let list = shuffle(filterLib(q));
+  if (nmRank() && (picked.size || q.wish.length)) list = rankBy(list, n => entryScore(n,q));
   if (q.zh && (q.era !== "classic" || q.use.length)) {
     let found = combos(q, true);
     if (q.homo && !found.length && !list.length) { found = combos(q, false); if (found.length) msg.push("同音字有限，這次先不看「意義」和「常見程度」。"); }
@@ -1033,8 +1072,10 @@ function generate(){
     list = list.slice(0, found.length ? 2 : 6);
     if (q.use.length) list = [];
     const seen = new Set(list.map(n => n.name));
-    for (const cs of shuffle(found)) { if (list.length >= 6) break; const name = cs.join(""); if (!seen.has(name)) { seen.add(name); list.push(makeCombo(cs,q,note)); } }
-    list = shuffle(list);
+    let order = shuffle(found);
+    if (nmRank() && (picked.size || q.wish.length)) { order = rankBy(order, cs => comboScore(cs,q)); const top = comboScore(order[0]||[],q); const best = order.filter(cs => comboScore(cs,q) >= top); if (best.length >= 6) order = shuffle(best); }
+    for (const cs of order) { if (list.length >= 6) break; const name = cs.join(""); if (!seen.has(name)) { seen.add(name); list.push(makeCombo(cs,q,note)); } }
+    if (!(nmRank() && (picked.size || q.wish.length))) list = shuffle(list);
   } else list = list.slice(0,6);
   if ($("surMode").value.startsWith("random")) {
     if (!SURNAMES[q.c][0].length) msg.push("這個國家沒有內建姓氏，所以只顯示名字。");
@@ -1060,7 +1101,8 @@ function seededShuffle(arr, seed){
   return r;
 }
 function renderLib(){
-  const q = conditions(), list = seededShuffle(filterLib(q), libSeed);
+  const q = conditions(); let list = seededShuffle(filterLib(q), libSeed);
+  if (nmRank() && (picked.size || q.wish.length)) list = rankBy(list, n => entryScore(n,q));
   $("libCount").textContent = "（符合 " + list.length + " 個）";
   $("libResults").replaceChildren(...(list.length ? list.slice(0,limit).map(nameCard)
     : [h("div",{className:"card"},h("p",null,"名字庫沒有剛好符合的名字，可以按「隨機生成」或少選一個條件。"))]));
@@ -1108,21 +1150,28 @@ $("nameForm").addEventListener("submit", ev => {
 });
 
 /* 查字 */
-const dictLink = c => h("p",null,h("a",{href:"https://dict.revised.moe.edu.tw/search.jsp?md=1&word="+encodeURIComponent(c)+"&qMd=0&qCol=1",target:"_blank",rel:"noopener"},"到教育部辭典查「"+c+"」"));
+const dictLink = c => h("p",{className:"dictlink"},h("a",{href:"https://dict.revised.moe.edu.tw/search.jsp?md=1&word="+encodeURIComponent(c)+"&qMd=0&qCol=1",target:"_blank",rel:"noopener"},"到教育部辭典查「"+c+"」"));
 function charCard(c){
+  /* 標題列：字（左）＋注音、發音、部首（中）＋愛心（右） */
   return h("article",{className:"card"},
-    h("div",{className:"tiles"},h("div",{className:"tile surname"},h("span",null,c.char))),
+    h("div",{className:"top cardhead"},
+      h("div",{className:"tiles"},h("div",{className:"tile surname"},h("span",null,c.char))),
+      h("div",{className:"cmeta"},
+        h("div",{className:"zyrow"},h("span",{className:"zy"},c.zhuyin || ""),voiceRow(c.char,[["🔊 聽發音",c.char,"zh-TW",.8]])),
+        c.radical ? h("div",{className:"small"},"部首：" + c.radical) : null),
+      favCharBtn(c.char)),
     useBtn(c.char),
-    h("dl",null,[["注音",c.zhuyin],["部首",c.radical],["字義",c.meaning],["取名寓意",c.naming]].filter(x=>x[1]).map(([k,v])=>[h("dt",null,k),h("dd",null,v)])),
-    voiceRow(c.char,[["🔊 聽發音",c.char,"zh-TW",.8]]),
+    h("dl",null,[["字義",c.meaning],["取名寓意",c.naming]].filter(x=>x[1]).map(([k,v])=>[h("dt",null,k),h("dd",null,v)])),
     (c.zhuyin||"").includes("／") ? h("p",{className:"small"},"這是多音字，語音只會唸其中一個讀音，請以上面的注音為準。") : null,
     dictLink(c.char));
 }
 function unknownCard(c){
-  return h("article",{className:"card"},h("div",{className:"tiles"},h("div",{className:"tile surname"},h("span",null,c))),
-    h("p",null,"內建字庫還沒有這個字。"),
+  return h("article",{className:"card"},
+    h("div",{className:"top cardhead"},
+      h("div",{className:"tiles"},h("div",{className:"tile surname"},h("span",null,c))),
+      h("div",{className:"cmeta"},h("div",{className:"zyrow"},h("span",{className:"small"},"內建字庫還沒有這個字"),voiceRow(c,[["🔊 聽發音",c,"zh-TW",.8]]))),
+      favCharBtn(c)),
     useBtn(c),
-    voiceRow(c,[["🔊 聽發音",c,"zh-TW",.8]]),
     dictLink(c));
 }
 let curChars = [];
@@ -1155,7 +1204,7 @@ function showRadical(){
     $("charStatus").textContent = "內建字庫（隨機排列，共 " + radChars.length + " 個字）。可以按「看更多」，或在上面查字、選部首。";
     drawRad(); return;
   }
-  radChars = [...CHARS.values()].filter(v => v.radical === radSel && meanOK(v)).map(v => v.char);
+  radChars = meanSort([...CHARS.values()].filter(v => v.radical === radSel && meanOK(v)).map(v => v.char));
   curChars = radChars; $("charPickRow").hidden = !radChars.length;
   const kw = meanWords();
   $("charStatus").textContent = "「" + radSel + "」部" + (kw.length ? "，意思有「" + kw.join("、") + "」的有 " : "共有 ") + radChars.length + " 個字。";
@@ -1177,7 +1226,29 @@ $("randLib").addEventListener("click",()=>{ $("radAll").click(); if (narrow.matc
 /* 查詢：一個部首 → 該部首全部的字；其他 → 查字 */
 /* 想要的意思：字義或取名寓意有其中一個詞 */
 const meanWords = () => $("radMean").value.split(/[\s,，、；;]+/).map(x => x.trim()).filter(Boolean);
-const meanOK = v => { const kw = meanWords(); return !kw.length || kw.some(k => (v.meaning || "").includes(k) || (v.naming || "").includes(k) || v.char === k); };
+/* 每個詞的近義字（用取名頁同一份近義詞表） */
+const synCache = new Map();
+const synChars = k => { if (!synCache.has(k)) synCache.set(k, new Set(SYN.filter(([key]) => key.includes(k) || k.includes(key)).flatMap(([,v]) => [...v]))); return synCache.get(k); };
+/* 符合分數：0 = 不符合；分數越高排越前面 */
+function meanScore(v){
+  const kw = meanWords(); if (!kw.length) return 1;
+  const syn = $("radSyn").checked;
+  const has = (t,k) => (t || "").split(new RegExp("[不無非沒未]" + k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))).join("").includes(k);   /* 「不聰明」不算「聰明」 */
+  const one = k => v.char === k ? 6 : has(v.naming,k) ? 4 : has(v.meaning,k) ? 3 : syn && synChars(k).has(v.char) ? 2 : 0;
+  const ss = kw.map(one);
+  if (isAll("rmMode") ? ss.some(x => !x) : ss.every(x => !x)) return 0;
+  let sc = ss.reduce((a,b) => a + b, 0) + (v.ext ? 0 : 5);
+  if ((v.naming || "").includes("不建議")) sc = 0.5;
+  return sc;
+}
+const meanOK = v => meanScore(v) > 0;
+/* 排序：開「照符合程度排序」時依分數，關掉時精選字在前 */
+function meanSort(list){
+  if (!meanWords().length) return list;
+  const vs = list.map(c => CHARS.get(c) || {char:c, ext:true});
+  if (!$("radRank").checked) return vs.map((v,i) => [v,i]).sort((a,b) => (a[0].ext?1:0) - (b[0].ext?1:0) || a[1]-b[1]).map(x => x[0].char);
+  return vs.map((v,i) => [v,meanScore(v),i]).sort((a,b) => b[1]-a[1] || a[2]-b[2]).map(x => x[0].char);
+}
 function showList(chars, status){
   radSel = ""; paintRad(); radChars = chars; curChars = chars; radLimit = 24;
   $("charPickRow").hidden = !chars.length; $("charStatus").textContent = status;
@@ -1192,12 +1263,12 @@ function doSearch(){
     if (!sy.size) { $("radInfo").textContent = ""; return showList([], "內建字庫找不到「" + han.join("") + "」的讀音。"); }
     const same = [...CHARS.values()].filter(v => !han.includes(v.char) && readings(v.char).some(z => sy.has(normZ(z,any))) && meanOK(v)).map(v => v.char);
     $("radInfo").textContent = "";
-    return showList([...han.filter(c => CHARS.has(c)), ...same], "和「" + han.join("") + "」" + (any ? "同音（聲調可不同）" : "同音") + (kw.length ? "、意思有「" + kw.join("、") + "」" : "") + "的字有 " + same.length + " 個。");
+    return showList([...han.filter(c => CHARS.has(c)), ...meanSort(same)], "和「" + han.join("") + "」" + (any ? "同音（聲調可不同）" : "同音") + (kw.length ? "、意思有「" + kw.join("、") + "」" : "") + "的字有 " + same.length + " 個。");
   }
   if (!x && kw.length) {   /* 只填意思：找所有字義或寓意有這個詞的字（精選字排前面） */
-    const hit = [...CHARS.values()].filter(meanOK).sort((a,b) => (a.ext ? 1 : 0) - (b.ext ? 1 : 0));
+    const hit = meanSort([...CHARS.values()].filter(meanOK).map(v => v.char));
     $("radInfo").textContent = "";
-    return showList(hit.map(v => v.char), hit.length ? "意思有「" + kw.join("、") + "」的字共有 " + hit.length + " 個。" : "找不到意思有「" + kw.join("、") + "」的字，可以換個簡單一點的詞。");
+    return showList(hit, hit.length ? "意思有「" + kw.join("、") + "」的字共有 " + hit.length + " 個。" : "找不到意思有「" + kw.join("、") + "」的字，可以換個簡單一點的詞。");
   }
   if (!x) { radSel = ""; $("radInfo").textContent = ""; return showRadical(); }
   const one = [...x].length === 1;
@@ -1233,16 +1304,17 @@ paintUse();
 /* 花語 */
 function flowerCard(f){
   return h("article",{className:"card"},
-    h("h2",null,f.name),
+    h("div",{className:"top"},h("h3",{className:"fname"},f.name)),
     h("div",null,(f.tags||[]).map(t=>h("span",{className:"tag"},t))),
     h("dl",null,[["花語",f.language],["花期",f.season],["取名靈感",f.ideas],["留意",f.note]].filter(x=>x[1]).map(([k,v])=>[h("dt",null,k),h("dd",null,v)])),
     h("div",null,h("button",{type:"button",on:{click:()=>{
       $("country").value="tw"; picked.clear(); (f.tags||[]).forEach(t=>{ if (TAGS.includes(t)) picked.add(t); }); setupChips(); refresh(); go("name"); window.scrollTo(0,0);
-    }}},"用這個花語取名")));
+    }}},icon("arrowR"),"用這個花語取名")));
 }
 function renderFlowers(){
   const q = $("flowerInput").value.trim();
-  const list = FLOWERS.filter(f => !q || [f.name,f.language,f.ideas,...f.tags].some(v=>v.includes(q)));
+  const ws = q.split(/[\s、，,；;]+/).filter(Boolean);
+  const list = FLOWERS.filter(f => !ws.length || ws[isAll("flMode") ? "every" : "some"](w => [f.name,f.language,f.ideas,...f.tags].some(v=>v.includes(w))));
   $("flowerResults").replaceChildren(...list.map(flowerCard));
   $("flowerStatus").textContent = list.length ? "" : "內建資料找不到「"+q+"」，請換個詞試試。";
 }
@@ -1252,12 +1324,45 @@ $("allFlower").addEventListener("click",()=>{ $("flowerInput").value=""; renderF
 $("randFlower").addEventListener("click",()=>{ $("flowerInput").value=""; $("flowerStatus").textContent=""; $("flowerResults").replaceChildren(flowerCard(rand(FLOWERS))); });
 
 /* 收藏頁 */
+/* 收藏分類：可依意義標籤（多選、要全部符合）、地區、性別篩選 */
+const favSel = {tags:new Set(), country:"", g:"", kind:""};
+const favCountryName = c => c === "zh" ? "中文經典" : (COUNTRIES.find(x => x[0] === c) || [c,c])[1];
+const favShown = () => favs.filter(f => (!favSel.country || f.country === favSel.country) && (!favSel.g || f.g === favSel.g) && (!favSel.tags.size || [...favSel.tags][isAll("fvMode") ? "every" : "some"](t => (f.tags||[]).includes(t))));
+function favChips(box, items, isOn, onClick){
+  box.replaceChildren(...items.map(([v,label,n]) => { const b = h("button",{type:"button",on:{click:()=>{ onClick(v); renderFavs(); }}},label, n === undefined ? null : h("span",{className:"n"},String(n))); b.setAttribute("aria-pressed", isOn(v)); return b; }));
+}
+function renderFavFilter(){
+  const both = favs.length && favChars.length;
+  if (!both) favSel.kind = "";
+  $("favKindBox").hidden = !both;
+  if (both) favChips($("favKindChips"), [["","全部"],["names","名字",favs.length],["chars","字",favChars.length]], v => favSel.kind === v, v => { favSel.kind = v; });
+  $("favFilter").hidden = !favs.length || favSel.kind === "chars"; $("favEmpty").hidden = !!favTotal(); $("favAll").hidden = !favTotal();
+  if (!favs.length) { favSel.tags.clear(); favSel.country = ""; favSel.g = ""; return; }
+  const cnt = (arr) => arr.reduce((m,x) => m.set(x,(m.get(x)||0)+1), new Map());
+  const tagN = cnt(favs.flatMap(f => f.tags||[])), cN = cnt(favs.map(f => f.country)), gN = cnt(favs.map(f => f.g));
+  [...favSel.tags].forEach(t => { if (!tagN.has(t)) favSel.tags.delete(t); });
+  if (favSel.country && !cN.has(favSel.country)) favSel.country = "";
+  if (favSel.g && !gN.has(favSel.g)) favSel.g = "";
+  favChips($("favTagChips"), [["","全部"], ...TAGS.filter(t => tagN.has(t)).map(t => [t,t,tagN.get(t)])], v => v ? favSel.tags.has(v) : !favSel.tags.size, v => { if (!v) favSel.tags.clear(); else favSel.tags.has(v) ? favSel.tags.delete(v) : favSel.tags.add(v); });
+  favChips($("favCountryChips"), [["","全部"], ...[...cN.keys()].sort((a,b) => COUNTRIES.findIndex(x=>x[0]===a) - COUNTRIES.findIndex(x=>x[0]===b)).map(c => [c,favCountryName(c),cN.get(c)])], v => favSel.country === v, v => { favSel.country = v; });
+  favChips($("favGenderChips"), GENDERS.filter(([v]) => !v || gN.has(v)).map(([v,l]) => [v,l,v ? gN.get(v) : undefined]), v => favSel.g === v, v => { favSel.g = v; });
+}
 function renderFavs(){
-  $("favResults").replaceChildren(...(favs.length ? favs.map(nameCard) : [h("div",{className:"card"},h("p",null,"還沒有收藏。在名字卡片上按「♡ 收藏」就會放到這裡。"))]));
-  $("copyFav").disabled = !favs.length;
+  renderFavFilter();
+  const shown = favShown(), filtering = favSel.tags.size || favSel.country || favSel.g;
+  const showN = favs.length && favSel.kind !== "chars", showC = favChars.length && favSel.kind !== "names";
+  $("favStatus").textContent = filtering && showN ? "符合的名字有 " + shown.length + " 個（共 " + favs.length + " 個）。" : "";
+  $("favNameHead").hidden = !(showN && showC); $("favCharHead").hidden = !(showN && showC);
+  $("favResults").replaceChildren(...(!favTotal() ? [h("div",{className:"card"},h("p",null,"還沒有收藏。在名字卡片或字卡上按愛心，就會放到這裡。"))]
+    : !showN ? [] : shown.length ? shown.map(nameCard) : [h("div",{className:"card"},h("p",null,"沒有同時符合這些分類的名字，可以少選一個標籤。"))]));
+  $("favCharResults").replaceChildren(...(showC ? favChars.map(c => CHARS.has(c) ? charCard(CHARS.get(c)) : unknownCard(c)) : []));
+  if (showC) paintUse();
+  $("copyFav").disabled = !favTotal();
 }
 $("copyFav").addEventListener("click", async () => {
-  const text = favs.map(f => fullName(f) + "：" + f.meaning).join("\n");
+  const lines = favSel.kind === "chars" ? [] : favShown().map(f => fullName(f) + "：" + f.meaning);
+  if (favSel.kind !== "names" && favChars.length) { if (lines.length) lines.push(""); lines.push("收藏的字：" + favChars.join("、")); }
+  const text = lines.join("\n");
   try { await navigator.clipboard.writeText(text); $("favStatus").textContent = "已複製。"; }
   catch { $("favStatus").textContent = "無法自動複製，請手動選取：\n" + text; $("favStatus").style.whiteSpace = "pre-wrap"; }
 });
@@ -1267,12 +1372,24 @@ const narrow = window.matchMedia("(max-width:900px)");
 function setSide(open){
   $("tab-name").classList.toggle("closed",!open);
   const b = $("sideToggle"); b.setAttribute("aria-expanded",open);
-  b.textContent = open ? "« 收起條件" : "條件 »";
+  setBtn(b, open ? "chevL" : "sliders", open ? "收起" : "條件", open ? "收起條件" : "打開條件");
 }
+function setFavSide(open){
+  $("tab-fav").classList.toggle("closed",!open);
+  const b = $("favToggle"); b.setAttribute("aria-expanded",open);
+  setBtn(b, open ? "chevL" : "sliders", open ? "收起" : "分類", open ? "收起分類" : "打開分類");
+}
+$("favToggle").addEventListener("click",()=>setFavSide($("tab-fav").classList.contains("closed")));
+$("favClose").addEventListener("click",()=>setFavSide(false));
+$("favBackdrop").addEventListener("click",()=>setFavSide(false));
+$("favForm").addEventListener("submit",e=>e.preventDefault());
+const favReset = () => { favSel.tags.clear(); favSel.country = ""; favSel.g = ""; favSel.kind = ""; renderFavs(); };
+$("favAll").addEventListener("click",()=>{ favReset(); if (narrow.matches) setFavSide(false); });
+$("favAll2").addEventListener("click",favReset);
 function setCharSide(open){
   $("tab-char").classList.toggle("closed",!open);
   const b = $("radToggle"); b.setAttribute("aria-expanded",open);
-  b.textContent = open ? "« 收起部首" : "部首 »";
+  setBtn(b, open ? "chevL" : "sliders", open ? "收起" : "部首", open ? "收起部首" : "打開部首");
 }
 $("radToggle").addEventListener("click",()=>setCharSide($("tab-char").classList.contains("closed")));
 $("radClose").addEventListener("click",()=>setCharSide(false));
@@ -1280,12 +1397,12 @@ $("radBackdrop").addEventListener("click",()=>setCharSide(false));
 $("sideToggle").addEventListener("click",()=>setSide($("tab-name").classList.contains("closed")));
 $("drawerClose").addEventListener("click",()=>setSide(false));
 $("backdrop").addEventListener("click",()=>setSide(false));
-document.addEventListener("keydown",e=>{ if (e.key==="Escape" && narrow.matches) { setSide(false); setCharSide(false); } });
-narrow.addEventListener("change",()=>{ setSide(!narrow.matches); setCharSide(!narrow.matches); });
+document.addEventListener("keydown",e=>{ if (e.key==="Escape" && narrow.matches) { setSide(false); setCharSide(false); setFavSide(false); } });
+narrow.addEventListener("change",()=>{ setSide(!narrow.matches); setCharSide(!narrow.matches); setFavSide(!narrow.matches); });
 const navEl = document.querySelector(".head");
 const setNavH = () => document.documentElement.style.setProperty("--navh",navEl.offsetHeight+"px");
 new ResizeObserver(setNavH).observe(navEl); setNavH();
-setSide(!narrow.matches); setCharSide(!narrow.matches);
+setSide(!narrow.matches); setCharSide(!narrow.matches); setFavSide(!narrow.matches);
 
 /* 風格（調色盤）與亮暗切換 */
 const root = document.documentElement, TKEY = "huazi-theme";
@@ -1382,5 +1499,30 @@ document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click",
   if (scrollY > y) scrollTo(0,y);
 }));
 
-$("favCount").textContent = favs.length;
+$("favCount").textContent = favTotal();
 setupChips(); refresh(); renderFlowers(); renderFavs(); showRadical(); go("name");
+
+/* 符合方式切換後重新整理 */
+document.querySelectorAll('input[name="nmMode"]').forEach(r => r.addEventListener("change",refresh));
+document.querySelectorAll('input[name="rmMode"]').forEach(r => r.addEventListener("change",doSearch));
+document.querySelectorAll('input[name="flMode"]').forEach(r => r.addEventListener("change",renderFlowers));
+document.querySelectorAll('input[name="fvMode"]').forEach(r => r.addEventListener("change",renderFavs));
+
+/* 常用按鈕改成圖示＋短字 */
+(() => {
+  const q = sel => document.querySelector(sel);
+  [["drawerClose","x","收起","收起條件"],["radClose","x","收起","收起部首"],["favClose","x","收起","收起分類"],
+   ["resetBtn","reset","清除","清除所有條件"],["moreBtn","more","更多","看更多名字"],["charMore","more","更多","看更多字"],
+   ["randChar","dice","隨機一字","隨機看一個字"],["randChar2","dice","隨機一字","隨機看一個字"],["randLib","grid","字庫","回到隨機排列的字庫"],
+   ["radAll","reset","清除","清除選擇"],["clearUse","x","清空","全部取消"],["goUse","arrowR","去取名","拿去取名字"],
+   ["useAll","check","全選","全選"],["useNone","uncheck","全不選","全取消"],
+   ["pickAllCur","check","全選","全選這些字卡"],["pickNoneCur","uncheck","全不選","取消這些字卡"],
+   ["randFlower","dice","隨機","隨機看一種花"],["allFlower","grid","全部","看全部的花"],
+   ["favAll","grid","全部","看全部收藏"],["favAll2","grid","全部","看全部收藏"],["copyFav","copy","複製","複製收藏清單"]
+  ].forEach(([id,ic,t,l]) => setBtn($(id),ic,t,l));
+  setBtn(q("#tab-name .sidebar .quick"),"dice","隨機生成","");
+  setBtn(q("#nameForm .go"),"dice","隨機生成","隨機生成 6 個名字");
+  setBtn(q('#radForm button[type="submit"]'),"search","","查詢");
+})();
+["radSyn","radRank"].forEach(id => $(id).addEventListener("change",doSearch));
+["nmSyn","nmRank"].forEach(id => $(id).addEventListener("change",refresh));
