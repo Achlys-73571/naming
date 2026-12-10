@@ -1844,3 +1844,63 @@ function alignHeads(box){
   $("helpClose").addEventListener("click", () => d.close ? d.close() : d.removeAttribute("open"));
   d.addEventListener("click", e => { if (e.target === d) d.close(); });   /* 點外面關閉 */
 })();
+
+/* 作業本彩蛋：紅筆
+   第一次按「隨機生成」→ 紅筆從按鈕直直掉到畫面最底下，彈一下後躺在底邊，可以直接撿起來畫。
+   放下紅筆時 → 從滑鼠的位置飛回側欄，收在「清除」按鈕底下（之後也可以從那裡再拿出來）。 */
+(() => {
+  const SRC = "data:image/webp;base64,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";
+  let state = "", floor = null, spot = null, mx = innerWidth / 2, my = innerHeight / 2;
+  const isNb = () => root.dataset.style === "notebook";
+  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, {passive:true});
+  addEventListener("pointerdown", e => { mx = e.clientX; my = e.clientY; }, {passive:true});
+  const penImg = () => { const i = new Image(); i.src = SRC; i.alt = ""; i.draggable = false; return i; };
+  function pickUp(){
+    if (!(window.petRedPen && window.petRedPen())) return;
+    state = "held";
+    if (floor) { floor.remove(); floor = null; }
+    if (spot) spot.classList.add("taken");
+  }
+  function drop(btn){
+    state = "floor";
+    floor = h("button",{type:"button",className:"redFloor","aria-label":"撿起紅筆",title:"撿起紅筆",on:{click:pickUp}});
+    floor.append(penImg());
+    const r = btn.getBoundingClientRect(), x = Math.min(innerWidth - 60, Math.max(40, r.left + r.width/2 - 8)), y0 = r.bottom - 30;
+    Object.assign(floor.style,{left:x+"px",top:y0+"px"}); document.body.append(floor);
+    const dy = innerHeight - 57 - y0;   /* 落到底邊：轉 78 度後筆身剛好碰到畫面下緣 */
+    const anim = floor.animate([
+      {transform:"translateY(0) rotate(0deg)", easing:"cubic-bezier(.5,0,1,.6)"},
+      {transform:`translateY(${dy}px) rotate(70deg)`, offset:.62, easing:"ease-out"},
+      {transform:`translateY(${dy-18}px) rotate(80deg)`, offset:.76, easing:"ease-in"},
+      {transform:`translateY(${dy}px) rotate(76deg)`, offset:.88, easing:"ease-out"},
+      {transform:`translateY(${dy-5}px) rotate(79deg)`, offset:.94, easing:"ease-in"},
+      {transform:`translateY(${dy}px) rotate(78deg)`}
+    ], {duration: matchMedia("(prefers-reduced-motion:reduce)").matches ? 1 : 1100});
+    anim.onfinish = () => { if (!floor) return; floor.style.top = "auto"; floor.classList.add("rest"); };
+  }
+  /* 收回側欄：從滑鼠位置飛到「清除」底下；看不到的話就飛向側欄或「取名字」分頁 */
+  function stow(){
+    state = "stored";
+    if (!spot) {
+      spot = h("div",{className:"redSpot"});
+      const pen = h("button",{type:"button",className:"redPen","aria-label":"拿出紅筆",title:"拿出紅筆",on:{click:pickUp}});
+      pen.append(penImg()); spot.append(pen); $("resetBtn").after(spot);
+    }
+    spot.classList.add("taken"); spot.classList.remove("landed");
+    const vis = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.width && r.height && r.bottom > 0 && r.top < innerHeight ? r : null; };
+    const t = vis(spot) || vis($("nameForm")) || vis(document.querySelector("#tab-name .sidebar")) || vis(document.querySelector('[data-tab="name"]'));
+    const g = penImg(); g.className = "redGhost"; Object.assign(g.style,{left:(mx-8)+"px",top:(my-40)+"px"}); document.body.append(g);
+    const tx = t ? t.left + t.width/2 - mx : -mx, ty = t ? t.top + Math.min(t.height, 40)/2 - my : 0;
+    g.animate([{transform:"translate(0,0) rotate(-40deg) scale(1)",opacity:1},{transform:`translate(${tx*.5}px,${ty*.5 - 60}px) rotate(200deg) scale(.9)`,opacity:1,offset:.5},{transform:`translate(${tx}px,${ty}px) rotate(438deg) scale(.5)`,opacity:.2}],
+      {duration:700, easing:"ease-in-out", fill:"forwards"}).onfinish = () => { g.remove(); spot.classList.remove("taken"); spot.classList.add("landed"); };
+  }
+  document.querySelectorAll('#tab-name button[type="submit"]').forEach(b => b.addEventListener("click", () => { if (isNb() && !state) drop(b); }));
+  window.addEventListener("huazi-redpen-back", () => { if (state === "held") stow(); });
+  addEventListener("resize", () => { if (floor && floor.classList.contains("rest")) floor.style.left = Math.min(innerWidth - 60, parseFloat(floor.style.left)) + "px"; });
+  new MutationObserver(() => {
+    const nb = isNb();
+    if (floor) floor.hidden = !nb;
+    if (spot) spot.hidden = !nb;
+    if (!nb && state === "held") document.getElementById("dbBack").click();
+  }).observe(root,{attributes:true,attributeFilter:["data-style"]});
+})();
