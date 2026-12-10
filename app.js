@@ -1516,6 +1516,9 @@ $("pickNoneCur").addEventListener("click",()=>{ useChars = useChars.filter(c => 
 paintUse();
 
 /* 花語 */
+/* 維基百科：去掉括號裡的補充（例如「茉莉（白）」→ 茉莉），用搜尋網址，條目名稱不同也找得到 */
+const wikiLink = name => { const q = name.replace(/（.*?）/g,"").trim() || name;
+  return h("p",{className:"dictlink"},h("a",{href:"https://zh.wikipedia.org/w/index.php?variant=zh-tw&search="+encodeURIComponent(q),target:"_blank",rel:"noopener"},"到維基百科看「"+q+"」")); };
 function flowerCard(f){
   return h("article",{className:"card"},
     h("div",{className:"top"},h("h3",{className:"fname"},f.name)),
@@ -1523,7 +1526,8 @@ function flowerCard(f){
     h("dl",null,[["花語",f.language],["花期",f.season],["取名靈感",f.ideas],["留意",f.note]].filter(x=>x[1]).map(([k,v])=>[h("dt",null,k),h("dd",null,v)])),
     h("div",null,h("button",{type:"button",on:{click:()=>{
       $("country").value="tw"; picked.clear(); (f.tags||[]).forEach(t=>{ if (TAGS.includes(t)) picked.add(t); }); setupChips(); refresh(); go("name"); window.scrollTo(0,0);
-    }}},icon("arrowR"),"用這個花語取名")));
+    }}},icon("arrowR"),"用這個花語取名")),
+    wikiLink(f.name));
 }
 /* 月份：花期（從「季節」換算）或生日花 */
 let flMonth = 0;
