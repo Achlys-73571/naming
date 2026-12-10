@@ -471,3 +471,8 @@ button:has(>svg.ico.solo){padding-left:.7em;padding-right:.7em}
 @keyframes lockOpen{0%{transform:none}45%{transform:translateY(-3px)}100%{transform:translateY(-3px) rotate(-38deg)}}
 @keyframes lockGlow{0%{opacity:.9;scale:1}100%{opacity:0;scale:1.7}}
 @media (prefers-reduced-motion:reduce){#achv .shackle{transform:translateY(-3px) rotate(-38deg)}#achv.in .achvIco svg,#achv.in .shackle,#achv.in .achvIco::after{animation:none}}
+
+/* 花語月份按鈕：一排 4 個，比較整齊 */
+.chips.months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chips.months button{padding-left:0;padding-right:0;text-align:center}
+.chips.months button:first-child{grid-column:1/-1}

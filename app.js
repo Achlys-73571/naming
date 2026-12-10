@@ -1525,6 +1525,22 @@ function flowerCard(f){
       $("country").value="tw"; picked.clear(); (f.tags||[]).forEach(t=>{ if (TAGS.includes(t)) picked.add(t); }); setupChips(); refresh(); go("name"); window.scrollTo(0,0);
     }}},icon("arrowR"),"用這個花語取名")));
 }
+/* 月份：花期（從「季節」換算）或生日花 */
+let flMonth = 0;
+const SEASON_M = {春:[3,4,5],夏:[6,7,8],秋:[9,10,11],冬:[12,1,2]};
+function seasonMonths(t){
+  if (/全年|依品種/.test(t)) return [1,2,3,4,5,6,7,8,9,10,11,12];
+  if (t.includes("春末夏初")) return [5,6];
+  return [...new Set([...t].flatMap(c => SEASON_M[c] || []))];
+}
+/* [西方誕生花, 中國十二月花神] */
+const BIRTH = {1:[["康乃馨","雪花蓮"],["梅花"]],2:[["紫羅蘭","櫻草"],["杏花"]],3:[["水仙"],["桃花"]],4:[["雛菊"],["牡丹"]],5:[["鈴蘭"],["石榴花"]],6:[["紅玫瑰","白玫瑰","玫瑰（粉）","黃玫瑰","金銀花（忍冬）"],["蓮花（荷花）"]],
+  7:[["飛燕草","睡蓮"],["蜀葵"]],8:[["劍蘭（唐菖蒲）","罌粟花（紅）"],["桂花"]],9:[["紫苑","牽牛花"],["菊花"]],10:[["金盞花","波斯菊"],["芙蓉"]],11:[["菊花"],["山茶花"]],12:[["冬青","聖誕紅"],["蠟梅","水仙"]]};
+const isBirth = () => (document.querySelector('input[name="flMonthType"]:checked')||{}).value === "birth";
+const birthNames = m => new Set(BIRTH[m].flat());
+function paintMonths(){
+  $("monthChips").replaceChildren(...[0,1,2,3,4,5,6,7,8,9,10,11,12].map(m => { const b = h("button",{type:"button",on:{click:()=>{ flMonth = m; paintMonths(); newFlowerSeed(); renderFlowers(); if (narrow.matches && m) setFlSide(false); }}}, m ? m + "月" : "不限"); b.setAttribute("aria-pressed", flMonth === m); return b; }));
+}
 /* 花語：每次出現都隨機排列，一次先顯示 24 種，按「看更多」再多 24 種 */
 let flowerSeed = Math.random() * 2 ** 32 >>> 0, flowerLimit = 24;
 const newFlowerSeed = () => { flowerSeed = Math.random() * 2 ** 32 >>> 0; flowerLimit = 24; };
@@ -1532,16 +1548,32 @@ function renderFlowers(keep){
   if (!keep) flowerLimit = 24;
   const q = $("flowerInput").value.trim();
   const ws = q.split(/[\s、，,；;]+/).filter(Boolean);
-  const list = seededShuffle(FLOWERS.filter(f => !ws.length || ws[isAll("flMode") ? "every" : "some"](w => [f.name,f.language,f.ideas,...f.tags].some(v=>v.includes(w)))), flowerSeed);
+  const birth = flMonth && isBirth(), bn = birth ? birthNames(flMonth) : null;
+  let list = FLOWERS.filter(f => (!ws.length || ws[isAll("flMode") ? "every" : "some"](w => [f.name,f.language,f.ideas,...f.tags].some(v=>v.includes(w))))
+    && (!flMonth || (birth ? bn.has(f.name) : seasonMonths(f.season).includes(flMonth))));
+  list = birth ? BIRTH[flMonth].flat().map(n => list.find(f => f.name === n)).filter(Boolean) : seededShuffle(list, flowerSeed);
   $("flowerResults").replaceChildren(...list.slice(0, flowerLimit).map(flowerCard));
   $("flowerMoreWrap").hidden = list.length <= flowerLimit;
-  $("flowerStatus").textContent = !list.length ? "內建資料找不到「"+q+"」，請換個詞試試。" : q ? "找到 "+list.length+" 種花。" : "內建花語（隨機排列，共 "+list.length+" 種花）。";
+  const mt = !flMonth ? "" : birth ? flMonth + "月的生日花（西方：" + BIRTH[flMonth][0].join("、") + "；花神：" + BIRTH[flMonth][1].join("、") + "）" : flMonth + "月開的花";
+  $("flowerStatus").textContent = !list.length ? (q ? "找不到「"+q+"」" + (mt ? "，而且是" + mt : "") + "，請換個詞或月份試試。" : "找不到" + mt + "。")
+    : (mt ? mt + (q ? "，符合「"+q+"」的" : "") + "共 " + list.length + " 種。" : q ? "找到 "+list.length+" 種花。" : "內建花語（隨機排列，共 "+list.length+" 種花）。");
 }
 $("flowerMore").addEventListener("click",()=>{ flowerLimit += 24; renderFlowers(true); });
 $("flowerInput").addEventListener("input",renderFlowers);
 $("flowerForm").addEventListener("submit", e => { e.preventDefault(); renderFlowers(); });
-$("allFlower").addEventListener("click",()=>{ $("flowerInput").value=""; newFlowerSeed(); renderFlowers(); });
-$("randFlower").addEventListener("click",()=>{ $("flowerInput").value=""; $("flowerStatus").textContent=""; $("flowerMoreWrap").hidden = true; $("flowerResults").replaceChildren(flowerCard(rand(FLOWERS))); });
+$("allFlower").addEventListener("click",()=>{ $("flowerInput").value=""; flMonth = 0; paintMonths(); newFlowerSeed(); renderFlowers(); if (narrow.matches) setFlSide(false); });
+document.querySelectorAll('input[name="flMonthType"]').forEach(r => r.addEventListener("change",()=>{ newFlowerSeed(); renderFlowers(); }));
+function setFlSide(open){
+  $("tab-flower").classList.toggle("closed",!open);
+  const b = $("flToggle"); b.setAttribute("aria-expanded",open);
+  setBtn(b, open ? "chevL" : "sliders", open ? "收起" : "搜尋", open ? "收起搜尋" : "打開搜尋");
+}
+$("flToggle").addEventListener("click",()=>setFlSide($("tab-flower").classList.contains("closed")));
+$("flClose").addEventListener("click",()=>setFlSide(false));
+$("flBackdrop").addEventListener("click",()=>setFlSide(false));
+$("randFlower2").addEventListener("click",()=>$("randFlower").click());
+paintMonths();
+$("randFlower").addEventListener("click",()=>{ $("flowerInput").value=""; flMonth = 0; paintMonths(); $("flowerStatus").textContent=""; if (narrow.matches) setFlSide(false); $("flowerMoreWrap").hidden = true; $("flowerResults").replaceChildren(flowerCard(rand(FLOWERS))); });
 
 /* 收藏頁 */
 /* 收藏分類：可依意義標籤（多選、要全部符合）、地區、性別篩選 */
@@ -1617,12 +1649,12 @@ $("radBackdrop").addEventListener("click",()=>setCharSide(false));
 $("sideToggle").addEventListener("click",()=>setSide($("tab-name").classList.contains("closed")));
 $("drawerClose").addEventListener("click",()=>setSide(false));
 $("backdrop").addEventListener("click",()=>setSide(false));
-document.addEventListener("keydown",e=>{ if (e.key==="Escape" && narrow.matches) { setSide(false); setCharSide(false); setFavSide(false); } });
-narrow.addEventListener("change",()=>{ setSide(!narrow.matches); setCharSide(!narrow.matches); setFavSide(!narrow.matches); });
+document.addEventListener("keydown",e=>{ if (e.key==="Escape" && narrow.matches) { setSide(false); setCharSide(false); setFavSide(false); setFlSide(false); } });
+narrow.addEventListener("change",()=>{ setSide(!narrow.matches); setCharSide(!narrow.matches); setFavSide(!narrow.matches); setFlSide(!narrow.matches); });
 const navEl = document.querySelector(".head");
 const setNavH = () => document.documentElement.style.setProperty("--navh",navEl.offsetHeight+"px");
 new ResizeObserver(setNavH).observe(navEl); setNavH();
-setSide(!narrow.matches); setCharSide(!narrow.matches); setFavSide(!narrow.matches);
+setSide(!narrow.matches); setCharSide(!narrow.matches); setFavSide(!narrow.matches); setFlSide(!narrow.matches);
 
 /* 風格（調色盤）與亮暗切換 */
 const root = document.documentElement, TKEY = "huazi-theme";
@@ -1742,7 +1774,7 @@ const TABS = ["name","char","flower","fav"];
 function go(t){
   TABS.forEach(x => $("tab-"+x).hidden = x !== t);
   if (t === "name" && typeof renderLib === "function" && !$("libBlock").hidden) { limit = 12; newLibSeed(); renderLib(); }
-  if (t === "flower" && !$("flowerInput").value.trim()) { newFlowerSeed(); renderFlowers(); }
+  if (t === "flower" && !$("flowerInput").value.trim() && !flMonth) { newFlowerSeed(); renderFlowers(); }
   document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
 }
 document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click",()=>{
@@ -1769,7 +1801,7 @@ document.querySelectorAll('input[name="fvMode"]').forEach(r => r.addEventListene
    ["radAll","reset","清除","清除選擇"],["clearUse","x","清空","全部取消"],["goUse","arrowR","去取名","拿去取名字"],
    ["useAll","check","全選","全選"],["useNone","uncheck","全不選","全取消"],
    ["pickAllCur","check","全選","全選這些字卡"],["pickNoneCur","uncheck","全不選","取消這些字卡"],
-   ["randFlower","dice","隨機","隨機看一種花"],["allFlower","grid","全部","看全部的花"],
+   ["randFlower","dice","隨機一種","隨機看一種花"],["randFlower2","dice","隨機一種","隨機看一種花"],["allFlower","grid","全部","看全部的花"],["flClose","x","收起","收起搜尋"],["flowerMore","more","更多","看更多花"],
    ["favAll","grid","全部","看全部收藏"],["favAll2","grid","全部","看全部收藏"],["copyFav","copy","複製","複製收藏清單"]
   ].forEach(([id,ic,t,l]) => setBtn($(id),ic,t,l));
   setBtn(q("#tab-name .sidebar .quick"),"dice","隨機生成","");
