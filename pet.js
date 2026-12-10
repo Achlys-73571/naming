@@ -56,10 +56,10 @@
   }
   function wake(){
     if (pet.classList.contains("sleep")) {
-      pet.classList.remove("sleep"); pet.classList.add("awake","startle"); say(pick(wakeLines())); talk(1500); if (lang === "ot") puzzle();
+      pet.classList.remove("sleep"); pet.classList.add("awake","startle"); say(window.petMemory ? window.petMemory(pick(wakeLines())) : pick(wakeLines())); talk(1500); if (lang === "ot") puzzle();
       clearTimeout(stT); stT = setTimeout(() => pet.classList.remove("startle"), 520);
     } else {
-      pet.classList.remove("yawn","poke"); void pet.offsetWidth; pet.classList.add("poke"); say(pick(chatLines())); talk(1100); if (lang === "ot") puzzle();
+      pet.classList.remove("yawn","poke"); void pet.offsetWidth; pet.classList.add("poke"); say(window.petMemory ? window.petMemory(pick(chatLines())) : pick(chatLines())); talk(1100); if (lang === "ot") puzzle();
       clearTimeout(stT); stT = setTimeout(() => pet.classList.remove("poke"), 340);
     }
     idle();
@@ -209,8 +209,11 @@
     say(pick(SCARE), 2400); talk(1000);
   }
   function setMode(m){
-    mode = m; cv.style.cursor = m === "erase" ? "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='9' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3C/svg%3E\") 11 11, auto" : m === "draw" ? penCursor(tool) : "crosshair";
+    mode = m;
+    cv.style.pointerEvents = m === "hand" ? "none" : "";   /* 暫時放下筆：畫布不擋滑鼠，可以點頁面 */
+    cv.style.cursor = m === "erase" ? "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='9' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3C/svg%3E\") 11 11, auto" : m === "draw" ? penCursor(tool) : "crosshair";
     document.getElementById("dbDraw").setAttribute("aria-pressed", m === "draw"); document.getElementById("dbAlt").setAttribute("aria-pressed", m === "erase" || m === "tape");
+    document.getElementById("dbHand").setAttribute("aria-pressed", m === "hand");
   }
   function steal(z){
     if (doodling) return;
@@ -236,6 +239,54 @@
     document.getElementById("dbBack").focus();
     return true;
   };
+  /* 作業本彩蛋：小考。卡片拖過來，他會試著唸，會的開心、不會的慌張 */
+  const Q = {
+    all:["這、這個我會！","…簡單（小聲）","我、我念給你聽…"],
+    some:["有、有一個不會…","這個字…好像在哪看過…","…半對吧？"],
+    none:["全、全部不會…","…這、這是什麼字…","老師沒教過…QAQ","（偷偷看旁邊）…"],
+    en1:["…這個我知道！","…英、英文課有教…","念、念得出來！"],
+    en0:["…ㄜ…這怎麼念…","字、字母太多了…","…（裝死）","Sor…ry…？"],
+    ot:["…看不懂…","這、這是哪國的字…","…不是中文吧…？","不要考這個啦…"]
+  };
+  let quizT;
+  /* 跟「曾經的家人們」有關的字：只有一點點反應，不多說 */
+  const FAMILY = [
+    ["領",["…領。（停了一下）……我會唸。","……領。…嗯，這個我會。"]],
+    ["情",["…情。（看了很久）","情…這個字我會寫。"]],
+    ["約",["…約。","……約。（手指在桌上描了一下）"]],
+    ["滿",["…滿。（小聲）","滿……圓滿的滿。"]],
+    ["若",["…這個字…有人教過我。","……若。（摸了摸紙邊）"]],
+    ["水",["水…這個字，有人教過我寫。"]],
+    ["予",["…予。這是我名字的字。","予…（點頭）我會。"]],
+    ["路",["路……一路順風的路。","…這是我的名字。"]],
+    ["采",["…（盯著看了一下）…采。"]],["宇",["…宇。（眨眼）"]],["安",["…安。平安的安。"]],["愿",["…愿。（看了很久，沒說話）"]],
+    ["玟",["玟…小玟的玟！這個我寫最多次。","…是、是小玟的字。"]],["儒",["儒…小玟名字裡的字。"]]
+  ];
+  /* 千分之一：偶爾說一點以前的事（只說小事） */
+  const MEMORY = ["…以前有人吃飯總是搶最後一塊，每次都被罵。","…以前有人教我寫字，寫錯了也不生氣。","…以前，有人會在我手心放一顆糖。所以我也帶著。",
+    "以前住的地方冬天會漏風…很吵，可是很暖和。","…以前有人說自己是領袖。（笑了一下）","…以前也有人，會等我回家。"];
+  window.petMemory = line => Math.random() < .001 ? pick(MEMORY) : line;
+  window.petQuiz = q => {
+    if (!isOpen()) openFromDock();
+    clearTimeout(idleT); pet.classList.remove("sleep","yawn"); pet.classList.add("awake");
+    let line;
+    if (q.kind === "zh") {
+      const bad = q.chars.filter(c => !q.known.includes(c));
+      if (!bad.length) line = (q.chars.length === 1 ? "「" + q.text + "」…" + (q.reading || "") + "！" : pick(Q.all) + "「" + q.text + "」…" + q.reading);
+      else if (bad.length < q.chars.length) line = "「" + q.known.join("") + "」我會…「" + bad.join("") + "」" + pick(["…不、不會…","…看不懂…","是、是什麼…？"]);
+      else line = q.chars.length === 1 ? "「" + q.text + "」…" + pick(["這、這是什麼字…","沒看過…","…不會念…QAQ","（假裝在想）…"]) : pick(Q.none);
+    } else if (q.kind === "en") line = "「" + q.text + "」" + pick(q.score ? Q.en1 : Q.en0);
+    else line = pick(Q.ot);
+    const fam = q.kind === "zh" && FAMILY.filter(([c]) => q.chars.includes(c));
+    const quiet = fam && fam.length;
+    if (quiet) { const f = pick(fam); line = pick(f[1]); }   /* 認得，但安靜下來：不冒愛心、也不慌張 */
+    line = window.petMemory(line);
+    say(line, 3600); talk(1400);
+    if (quiet) {}
+    else if (q.score >= 100) { heart(); setTimeout(heart, 250); }
+    else { pet.classList.remove("puzzled"); void pet.offsetWidth; pet.classList.add("puzzled"); setTimeout(() => pet.classList.remove("puzzled"), 2800); }
+    clearTimeout(quizT); quizT = setTimeout(idle, 3800);
+  };
   function giveBack(){
     if (!doodling) return;
     if (tool === "red") { doodling = false; cv.hidden = true; bar.hidden = true; cur = null; erasing = false; kick(); window.dispatchEvent(new Event("huazi-redpen-back")); return; }
@@ -260,6 +311,7 @@
     const t = performance.now(); if (strokes.length && strokes.length % 4 === 0 && t - drawSayT > 5000) { drawSayT = t; say(pick(DRAW), 2400); talk(900); } };
   cv.addEventListener("pointerup", lift); cv.addEventListener("pointercancel", lift);
   document.getElementById("dbDraw").addEventListener("click", () => setMode("draw"));
+  document.getElementById("dbHand").addEventListener("click", () => setMode(mode === "hand" ? "draw" : "hand"));
   document.getElementById("dbAlt").addEventListener("click", () => setMode(tool !== "pencil" ? "tape" : "erase"));
   document.getElementById("dbBack").addEventListener("click", giveBack);
   document.getElementById("dbClear").addEventListener("click", () => { strokes = []; kick(); });

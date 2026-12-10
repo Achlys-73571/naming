@@ -827,6 +827,8 @@ function surInfoBlock(n){
     info.people ? h("p",null,h("b",null,"歷史上姓「"+x+"」的人："),info.people) : null,
     h("p",{className:"small"},"簡短整理，來源說法不一，正式使用前請再查證。",link)];
 }
+/* 作業本彩蛋：卡片記下要拿去給小人小考的字 */
+const quizTag = (el, country, text) => { el.dataset.quiz = country + "|" + text; return el; };
 function nameCard(n){
   const zh = isZh(n.country);
   const head = zh
@@ -839,7 +841,7 @@ function nameCard(n){
   const chars = zh ? (n.chars && n.chars.length ? n.chars : [...n.name].map(c => CHARS.get(c)).filter(Boolean)) : [];
   let reading = n.reading || (zh ? [...n.name].map(c => CHARS.get(c)?.zhuyin || "（查不到）").join("　") : "");
   if (zh && n.surname) reading = (surReading(n.surname) || "（姓的注音查不到）") + (n.name ? "　｜　" + reading : "");
-  return h("article",{className:"card"},
+  return quizTag(h("article",{className:"card"},
     h("div",{className:"top"},head,fb),
     zh ? (reading ? h("div",{className:"small"},reading) : null) : foreignLines(n,reading),
     nameVoice(n),
@@ -848,7 +850,7 @@ function nameCard(n){
     chars.length ? h("details",null,h("summary",null,"看每個字的意思"),
       h("dl",null,chars.map(c=>[h("dt",null,c.char+(c.zhuyin?" "+c.zhuyin:"")),h("dd",null,[c.meaning,c.naming?"寓意："+c.naming:""].filter(Boolean).join("。"))]))) : null,
     n.flower ? h("p",{className:"small"},"花語靈感："+n.flower) : null,
-    n.note ? h("p",{className:"small"},"留意："+n.note) : null);
+    n.note ? h("p",{className:"small"},"留意："+n.note) : null), n.country, (n.surname||"") + (n.name||""));
 }
 
 /* 百家姓 */
@@ -1367,7 +1369,7 @@ $("nameForm").addEventListener("submit", ev => {
 const dictLink = c => h("p",{className:"dictlink"},h("a",{href:"https://dict.revised.moe.edu.tw/search.jsp?md=1&word="+encodeURIComponent(c)+"&qMd=0&qCol=1",target:"_blank",rel:"noopener"},"到教育部辭典查「"+c+"」"));
 function charCard(c){
   /* 標題列：字（左）＋注音、發音、部首（中）＋愛心（右） */
-  return h("article",{className:"card"},
+  return quizTag(h("article",{className:"card"},
     h("div",{className:"top cardhead"},
       h("div",{className:"tiles"},h("div",{className:"tile surname"},h("span",null,c.char))),
       h("div",{className:"cmeta"},
@@ -1377,16 +1379,16 @@ function charCard(c){
     useBtn(c.char),
     h("dl",null,[["字義",c.meaning],["取名寓意",c.naming]].filter(x=>x[1]).map(([k,v])=>[h("dt",null,k),h("dd",null,v)])),
     (c.zhuyin||"").includes("／") ? h("p",{className:"small"},"這是多音字，語音只會唸其中一個讀音，請以上面的注音為準。") : null,
-    dictLink(c.char));
+    dictLink(c.char)), "tw", c.char);
 }
 function unknownCard(c){
-  return h("article",{className:"card"},
+  return quizTag(h("article",{className:"card"},
     h("div",{className:"top cardhead"},
       h("div",{className:"tiles"},h("div",{className:"tile surname"},h("span",null,c))),
       h("div",{className:"cmeta"},h("div",{className:"zyrow"},h("span",{className:"small"},"內建字庫還沒有這個字"),voiceRow(c,[["🔊 聽發音",c,"zh-TW",.8]]))),
       favCharBtn(c)),
     useBtn(c),
-    dictLink(c));
+    dictLink(c)), "tw", c);
 }
 let curChars = [];
 function showChars(text){
@@ -1903,4 +1905,66 @@ function alignHeads(box){
     if (spot) spot.hidden = !nb;
     if (!nb && state === "held") document.getElementById("dbBack").click();
   }).observe(root,{attributes:true,attributeFilter:["data-style"]});
+})();
+
+/* 作業本彩蛋：把卡片拖給小人做小考（他大概是小六、國一的程度） */
+const KNOWN_ZH = new Set("一丁七万丈三上下不丑且世丘丙丞丟並丨丫中丰串丶丸丹主乃久么之乍乎乏乖乘乙乜九乞也乳乾亂了予事二于云互五井些亞亡交亥亦亨享京亭亮人什仁仆仇今介仍仔仕他仗付仙代令以仨仰仲件价任份仿企伊伍伏伐休优伙伯估伴伶伸似伽但佈位低住佐佑佔何余佛作佟你佣佩佬佳併使侄來例侍侖供依侯侵侶侷便係促俄俊俏俗俘保俞俠信修俱俸俺倆倉個倍們倒倖候倚借倡倪倫倭值假偉偏偕做停健側偵偶偷偽傅傑傘備傢傣催傭傲傳債傷傻傾僅僉像僑僕僧僭僱僵價儀儁儂億儒儘償優儲儿兀允元兄充兆兇先光克兌免兒兔党兜入內全兩八公六兮共兵其具典兼冀冉冊再冒冠冢冤冥冪冬冰冶冷准凌凍凛凜凝几凡凱凶凸凹出函刀刁刃分切刈刊刑划列初判別刨利刪刮到制刷券刺刻剁剃則削剋剌前剛剝剩剪剮副割創剷剿劃劇劈劉劍劑力功加劣助努劫勁勃勇勒動勘務勛勝勞勢勤勳勵勸勺勻勾勿包匈化北匙匠匡匣匪匯匹匾匿區十千升午半卑卒卓協南博卜卞占卡卦卯印危即卵卷卸卹卻卿厂厄厚原厤厥厭厲去参參又叉及友反叔取受叛叢口古句另叨叩只叫召叭叮可台史右叶司叼吁吃各合吉吊吋同名后吏吐向君吞吟吠否吧含听吳吵吶吸吹吻吼吾呀呂呃呆呈告呎呢呦周味呵呷呸呼命咀咋和咒咕咖咚咦咧咨咩咪咬咯咱咳咸咽哀品哄哆哇哈哉哎員哥哦哨哩哪哭哲哺哼唄唇唉唐唔唬售唯唱唷唸啃啄商啊問啞啟啤啥啦啪啵啾喀喂善喇喉喊喔喘喙喚喜喝喪喫喬單喲喵喻嗅嗆嗎嗑嗒嗚嗜嗣嗨嗯嗶嗷嘆嘉嘍嘎嘔嘖嘗嘛嘟嘩嘰嘴嘶嘻嘿噁噓噗噠噢器噪噴噶噸噹嚇嚎嚐嚕嚥嚮嚴嚶嚷嚼囉囊囌囚四回因囧困固圈國圍園圓圖團圜土在圩圭地圳址坂均坊坎坏坐坑坡坤坦坨坪垂型垛垣垮埃埋城埔域埠執培基堂堅堆堡堤堪堯報場堵塊塌塑塔塗塘塚塞塢填塵境墊墓墜增墟墨墩墮墳壁壇壓壕壘壞壟壤壩士壬壯壹壺壽复夏夔夕外多夜夠夢夥大天太夫央夯失夷夸夾奇奈奉奎奏契奔奕套奚奧奪奮女奴奶奸她好如妃妄妍妓妖妙妝妞妥妮妲妳妹妻妾姆姊始姐姑姓委姚姜姝姦姨姬姿威娃娑娘娛娜娟娥娶娼婁婆婊婚婦婭婷媒媚媽嫁嫂嫌嫖嫡嫩嫻嬌嬪嬰嬴嬸孃子孔孕孖字存孛孜孝孟季孤学孩孫孰學孽宁它宅宇守安宋完宏宗官定宜客宣室宥宮宰害宴宵家容宿寀寄密寇富寒寓察寡寢實寧寨審寫寬寮寰寵寶寸寺寿封射将將專尉尊尋對導小少尖尚尤就尸尹尺尻尼尾尿局屁屄居屆屈屋屌屍屎屏屑展屠屢層履屬屯山岡岩岬岱岳岸峙峪峰峴島峻峽崇崎崑崔崖崗崙崩崽嵌嵐嶄嶺嶼嶽巖川州巡巢工左巧巨巫差己已巳巴巷巾巿市布帆希帕帖帘帛帝帥師席帳帶常帽幀幅幌幕幡幢幣幫干平年并幸幹幺幻幼幽幾广広庇床序底店庚府度座庫庭庵庶康庸廁廂廄廈廉廊廕廖廚廟廠廡廢廣廳延廷建廿弁弄弊式弒弓弔引弗弘弟弥弦弧弩弱張強彆彈彌彎彔彙彝形彥彦彩彪彫彬彭彰影彷役彼彿往征待很律後徐徑徒得徙從御復循微徳徵德徹徽心必忌忍忒志忘忙忠快念忽怎怒怕怜思怡急性怨怪恁恆恋恐恕恢恤恥恨恩恪恭息恰悅悉悍悔悖悟悠患您悲悶情惑惜惟惠惡想惹愁愈愉意愚愛感愣愷愿慄慈態慌慎慕慘慢慣慧慫慮慰慶慾憂憋憐憑憨憲憶懂應懞懟懲懵懶懷懸懼懿戀戈戎成我戒或戟截戮戰戲戳戴戶房所扁扇手才扎扑扒打扔托扛扣扭扮扯扳扶批找承技抄把抑抓投抖抗折披抬抱抵抹押抽拆拉拋拌拍拎拐拒拓拔拖拘拚招拜括拱拳拴拷拼拽拾拿持挂指按挑挖挨挪挫振挺挽捂捅捆捉捌捎捏捐捕捧捨据捱捲捶捷捻掀掃掄授掉掌掏掐排掘掙掛掠採探掣接控推掩措掰揀揉揍描提插揚換握揣揩揪揭揮援損搏搓搔搖搗搜搞搬搭搶搽摁摑摔摘摟摩摳摸摺摻撅撇撈撐撒撓撕撞撣撤撥撩撫撬播撮撰撲撾撿擁擄擅擇擊擋操擒擔據擠擢擣擦擬擰擱擲擴擺擾攀攆攏攔攜攝攢攤攥攪攬支收攸改攻放政故效敏救敕敖敗敘教敝敞敢散敦敬敲整敵敷數斃文斌斐斑斕斗料斜斡斤斥斧斬斯新斷方於施旁旂旅旋族旗无既日旦旨早旬旭旱旺旻昂昆昇昌明昏易昔星映春昨昭是時晃晉晏晒晚晦晨普景晴晶智晾暈暖暗暢暨暫暮暱暴曆曇曉曏曙曝曰曲更書曹曼曾替最會月有朋服朔朕朗望朝期木未末本札朮朱朴朵机杆杉李杏材村杖杜束杠来杭杯杰東杵松板枉析枕林枚果枝枯枰枴架柄柏某柑染柔柜查柬柯柱柳柴柵栓栖栗校株核根格栽桂桃框案桌桑桓桔桶桿梁梅梓梗條梟梢梨梭梯械梳梵棄棉棋棍棒棕棗棘棚棟棠棣棧森棱棲棵棺椅植椎椒椿楊楓楚楞楠業極楽概榛榜榦榨榭榮榴構槌槍槓槭槳槽樁樂樊樑樓標模樣樵樸樹樺樽橋橘橙機橡橫檀檔檢檯櫃櫓櫟櫻欄權欖欠次欣欲欸欺欽款歇歉歌歎歐歡止正此步武歧歩歪歲歳歷歸死歿殊殖殘殤殭殲段殷殺殼殿毀毅毆母每毒比毗毛毫毯氈氏氐民气氖気氟氣氦氧氨氪氫氮氯水永氾汀汁求汎汗汙汝汞江池汪汰決汽沃沅沈沉沐沒沖沙沫沮河油治沼沽沾沿況泄泉泊法泛泝泡波泣泥注泰泳泵洋洒洗洛洞津洩洪洲活派流浙浣浦浩浪浮浴海浸涂涅涇消涉涌涓涮液涵涼淇淋淌淑淖淘淚淡淨淩淪淫淮深淳混淹淺添淼清渚減渝渠渡渣渤渥渦測渭港渴游渾湊湖湘湧湯満源準溜溝溪溫溯溴溶溺溼滄滅滇滋滑滕滬滯滲滴滷滾滿漁漂漆漏演漠漢漩漫漲漸漿潁潑潔潘潛潤潭潮潰澀澄澆澗澡澤澱澳激濁濂濃濕濛濟濠濡濤濫濱濺濾瀋瀕瀛瀨瀬瀰瀾灃灌灑灘灝灣火灯灰灶灸灼災炎炒炕炙炫炭炮炳炸為烈烏烘烤烯烴焉焊焚無焦焰然煉煌煎煙煞煤照煩煮煲熄熊熏熔熙熟熬熱燃燈燉燒燕燙燜營燦燬燴燻爆爐爛爪爬爭爵父爸爹爺爽爾牆片版牌牙牛牟牠牡牢牧物牲特牽犁犬犯狀狂狄狐狗狠狩狹狼猛猜猴猶猿獃獄獅獎獨獲獵獸獺獻獾玄率玉王玖玩玫玲玻珀珂珊珍珠珪班珮現球琅理琉琊琛琦琪琱琳琴琿瑋瑕瑙瑛瑜瑞瑟瑤瑪璇璐璘璜璟璣璧環璽瓊瓜瓣瓦瓮瓶瓷甄甕甘甚甜生產甦用甩甫甭甯田由甲申男甸町界畏畔留畜畝畢略番畫異當疆疇疊疏疑疣疤疲疼疾病症痒痕痘痛痠痣痰痴瘀瘋瘤瘦瘸療癌癒癖癟癢癥癩癮癱癸登發白百皁皂的皆皇皓皖皮皺盂盃盆盈益盒盔盛盜盞盟盡監盤盧盪目盯盲直相盼盾省眉看真眠眨眯眶眼眾睇睏睜睡督睦睪睹睿瞄瞅瞎瞞瞧瞪瞭瞳矇矗矛矢矣知矩短矮矯石砂砌砍研砰砲破砷砸硃硅硌硒硫硬确硼碌碎碑碗碘碟碧碩碰碳確碼碾磁磅磐磕磚磨磯磷礁礎礙礦示礼社祀祂祇祈祐祕祖祝神祠祥票祭祺祿禁禍福禕禦禪禮禰禹禽禾禿秀私秋种科秒秘租秤秦秩移稀稅稈程稍稜稟種稱稻稽稿穀穆積穎穗穢穩穫穴究空穿突窄窖窗窟窩窮窯窺竄竇竊立站竜竟章童竭端競竹竿笑笙笛笠符笨第筆等筋筐筑筒答策箇箍箐箕算管箭箱節範篇築篤篩簇簡簧簽簾簿籃籌籍籠籤籲米籽粉粑粒粗粘粥粵粽精粿糊糕糖糗糞糟糠糧糯糰糶系糾紀約紅紈紋納紐紓純紗紙級紛素紡索紫紮累細紹終絃組絆結絕絞絡給絨統絲絳絹綁綏綑經綜綠維綱網綴綵綺綾綿緊緋緒緗線緣編緩緬緯練緹緻縛縣縫縮縱縷總績繁繃繆繐織繞繡繩繪繫繭繳繼纂續纍纏纔缸缺缽罈罐网罕罩罪置罰署罵罷羅羊羋羌美羞群羥義羯羶羹羽翁翅習翔翟翠翰翹翻翼耀老考者而耍耐耕耗耙耳耶耽耿聆聊聖聘聚聞聯聰聲聶職聽聾肅肆肇肉肋肌肏肖肘肚肛肝股肢肥肩肮肯育肺肽胃背胎胖胚胜胞胡胤胯胸胺能脂脅脆脈脊脖脣脩脫脹脾腊腌腎腐腔腕腦腫腰腳腸腹腺腿膏膚膛膜膝膠膨膩膳膻膽臀臂臉臘臚臟臣臥臨自臭至致臺臻與興舉舊舌舍舐舒舔舜舞舟航般舵舶舷船艇艘艙艦良艱色艾芒芙芝芥芬芭芮芯花芳芸芽苑苔苗苞苟若苦苯英苷苹苻茂范茄茅茗茜茨茲茵茶荃草荊荐荒荷莉莊莎莖莢莫菇菊菌菜華菱菲菴菸萊萌萍萬萱落葉著葛葡董葦葬葯葵葷蒂蒐蒙蒜蒞蒲蒸蒼蒿蓄蓆蓉蓋蓬蓮蔓蔔蔘蔚蔡蔣蔥蔭蕃蕉蕊蕓蕩蕭蕾薄薇薊薑薛薦薩薪薰薹藉藍藏藕藝藤藥藩藹藻蘇蘋蘚蘭蘸蘿虎虐處虛虜虞號虧虫虹虻蚊蚌蛆蛇蛋蛙蛛蛤蛹蛾蜀蜂蜆蜜蜡蝎蝕蝦蝶融螺蟒蟲蟹蟻蟾蠅蠍蠟蠢蠱蠶蠻血行衍術衕街衚衛衝衡衣表衫衰袁袋袍袖袜被裁裂裔裕裘裙補裝裡裴裸裹製複褐褒褪褲襄襠襪襬襯襲西要覆覈見規覓視親覺覽觀角解觸言訂計訊討訓託記訛訟訣訥訪設許訴訶診註証詐詔評詞詠詢試詩詭詰話該詳詹誅誇誌認誒誓誕誘語誠誡誤誥誦說誰課誼調談請諒論諡諤諦諧諫諭諮諱諷諸諾謀謁謂謊謎謙謚講謝謠謨謹譁證識譙譚譜譟警譯議譴護譽讀變讓讖讚讞谷豆豈豎豐豔象豪豫豬豹貂貌貓貝貞負財貢貧貨販貪貫責貯貳貴貶買貸費貼貿賀資賈賊賓賜賞賠賢賣賤賦質賬賭賴賺購賽贈贊贍贏贖贛赤赦赫走赴赶起趁超越趕趙趟趣趨足趴趾跋跌跑距跟跡跤跨跪路跳跺踊踏踐踞踢踩踰踴踹蹄蹈蹟蹤蹦蹬蹭蹲躉躍身躲躺車軋軌軍軒軟軸較載輓輔輕輛輝輥輩輪輯輸輻輿轄轉轎轟辛辟辣辦辨辭辮辯辰辱農迄迅迎近返迦迪迫迭述迴迷追退送适逃逆逍透逐途逕逗這通逛逝逞速造逢連逮週進逸逼逾遁遂遇遊運遍過道達違遙遛遜遞遠遣遥適遭遮遲遵遷選遺遼避邀邁還邊邏邑邢那邦邪邱邵邸郁郊郎郝郡郢部郭郵都鄂鄉鄒鄧鄭鄰鄴酉配酒酚酥酬酮酯酶酷酸醃醇醉醋醒醚醛醜醣醫醬醯釀釁采釉釋里重野量釐金釘釜針釣釦釩釷鈀鈉鈍鈔鈕鈞鈣鈦鈴鈷鈹鈾鉀鉅鉑鉗鉛鉤鉬鉻銀銅銖銘銜銫銬銳銷銻鋁鋅鋇鋒鋤鋪鋰鋸鋼錄錐錘錠錢錦錨錫錯錳錶鍊鍋鍍鍛鍰鍵鍼鍾鎂鎊鎔鎖鎘鎚鎢鎧鎬鎮鎳鏈鏐鏗鏟鏡鏢鏽鐘鐮鐳鐵鐸鑄鑑鑒鑫鑰鑲鑼鑽鑿長門閃閆閉開閏閑閒間閔閘閣閤閥閩閭閱閹閻闆闇闊闌闍闔闕闖關闡闢阮防阻阿陀附降限陝陞陡院陣除陪陰陳陵陶陷陸陽隅隆隊隋階隔隕隙際障隨險隱隴隶隸隻隼雀雁雄雅集雇雌雍雕雖雙雛雜雞離難雨雪雲零雷電需震霉霍霏霓霜霞霧露霸霾靈青靖静靚靜非靠靡面革靴靶鞋鞍鞏鞘鞠鞦鞭韆韋韓韜音韻響頁頂頃項順須頌預頑頒頓頗領頜頤頭頰頸頻顆題額顎顏顔願顛類顧顫顯風颱颳飄飆飛食飢飯飲飼飽飾餅養餌餐餓餘餡館餵饋饑饒饞首香馨馬馮馱馳駁駐駒駕駛駝駭駱駿騎騙騰騷驅驕驗驚驛驟驢骨骯骸髒體高髮鬆鬍鬚鬥鬧鬨鬱鬼魁魂魅魏魔魚魯鮑鮠鮪鮫鮮鯉鯊鯨鰓鰭鰻鱉鱗鱷鱸鳥鳩鳳鳴鴞鴨鴻鴿鵝鵬鵰鵲鶯鶴鷗鷲鷹鸞鹵鹹鹼鹽鹿麒麓麗麟麥麴麵麻麼黃黎黏黑黔默黛點黨黴鼎鼓鼕鼠鼻齊齋齒齡齣齲龍龐龔龕龜");
+const KNOWN_EN = new Set(["april", "august", "david", "george", "hope", "james", "john", "june", "justice", "mark", "michael", "miles", "paul", "river", "summer", "true"]);
+(() => {
+  const isNb = () => root.dataset.style === "notebook";
+  /* 拖一個格子 → 只考那個字；拖上面那一條（有顏色的地方）→ 整條拿去考 */
+  const BAR = ".card[data-quiz] > .top";
+  let drag = null;
+  document.addEventListener("pointerdown", e => {
+    if (!isNb() || e.button > 0) return;
+    const bar = e.target.closest(BAR); if (!bar || e.target.closest("button:not(.tile)")) return;
+    const tile = e.target.closest(".tile"), card = bar.closest(".card");
+    const [country, all] = card.dataset.quiz.split("|");
+    drag = {card, src: tile || bar, text: tile ? tile.textContent.trim() : all, country, x:e.clientX, y:e.clientY, on:false, ghost:null, id:e.pointerId};
+    if (!tile) e.preventDefault();   /* 拖那一條時不要反白到頁面文字 */
+  });
+  document.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.on) {
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+      drag.on = true; document.body.classList.add("quizDragging"); getSelection()?.removeAllRanges();
+      const r = drag.src.getBoundingClientRect(), g = drag.src.cloneNode(true);
+      g.querySelectorAll("button:not(.tile)").forEach(x => x.remove());
+      const box = document.createElement("div"); box.className = "quizGhost " + (drag.src.classList.contains("tile") ? "one" : "bar");
+      box.append(g); Object.assign(box.style,{width:r.width+"px",left:"0px",top:"0px"});
+      drag.k = drag.src.classList.contains("tile") ? 1.15 : .8;
+      drag.ox = (e.clientX - r.left) * drag.k; drag.oy = (e.clientY - r.top) * drag.k;
+      document.body.append(box); drag.ghost = box; drag.src.classList.add("quizFrom");
+      document.getElementById("pet")?.classList.add("quiz-wait");
+    }
+    e.preventDefault();
+    drag.ghost.style.transform = `translate(${e.clientX - drag.ox}px,${e.clientY - drag.oy}px) scale(${drag.k}) rotate(-4deg)`;
+    const p = document.getElementById("pet").getBoundingClientRect();
+    drag.over = e.clientX > p.left && e.clientX < p.right && e.clientY > p.top && e.clientY < p.bottom;
+    drag.ghost.classList.toggle("over", drag.over);
+  }, {passive:false});
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag; drag = null;
+    document.getElementById("pet")?.classList.remove("quiz-wait"); document.body.classList.remove("quizDragging");
+    if (!d.on) return;
+    d.src.classList.remove("quizFrom");
+    /* 拖動後不要觸發點字查詢 */
+    const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; addEventListener("click", stop, {capture:true, once:true}); setTimeout(() => removeEventListener("click", stop, {capture:true}), 50);
+    if (d.over && e.type === "pointerup" && window.petQuiz) {
+      d.ghost.classList.add("eaten"); setTimeout(() => d.ghost.remove(), 400);
+      window.petQuiz(gradeQuiz(d.country, d.text));
+    } else { d.ghost.classList.add("drop"); setTimeout(() => d.ghost.remove(), 300); }
+  };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end);
+  /* 批改：中文、日文漢字一個字一個字看；英文只會很常見的；其他語言都看不懂 */
+  window.gradeQuiz = (country, text) => {
+    const han = [...text].filter(isHan);
+    if (["tw","cn","hk","zh","jp"].includes(country) && han.length && han.length === [...text].length) {
+      const known = han.filter(c => KNOWN_ZH.has(c));
+      return {kind:"zh", text, chars:han, known, score: Math.round(known.length / han.length * 100), reading: han.map(c => CHARS.get(c)?.zhuyin?.split("／")[0] || "").join(" ")};
+    }
+    if (country === "en") { const ok = KNOWN_EN.has(text.toLowerCase()); return {kind:"en", text, score: ok ? 100 : 0}; }
+    return {kind:"other", text, score:0};
+  };
 })();

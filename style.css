@@ -525,3 +525,19 @@ button:has(>svg.ico.solo){padding-left:.7em;padding-right:.7em}
 .redFloor img{width:17px;height:80px;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.25))}
 .redFloor.rest{bottom:-22px;transform:rotate(78deg)}
 .redFloor:hover img,.redFloor:focus-visible img{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent))}
+
+/* 作業本彩蛋：卡片拖給小人小考（拖一個格子＝考那個字；拖上面那一條＝整條） */
+:root[data-style="notebook"] .card[data-quiz] > .top{cursor:grab;touch-action:none}
+:root[data-style="notebook"] .card[data-quiz] > .top button:not(.tile){cursor:pointer}
+.quizGhost{position:fixed;z-index:90;pointer-events:none;transform-origin:0 0;opacity:.96;transition:opacity .25s}
+.quizGhost.bar>.top{margin:0;padding:12px 16px;background:var(--tint);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.quizGhost.one>.tile{margin:0;background:var(--panel);box-shadow:0 12px 24px rgba(0,0,0,.3)}
+.quizGhost.over{filter:drop-shadow(0 0 8px var(--accent))}
+.quizGhost.eaten{opacity:0;transition:opacity .35s}
+.quizGhost.drop{opacity:0}
+.quizFrom{opacity:.4}
+#pet.quiz-wait::after{content:"";position:absolute;inset:-6px;border:3px dashed var(--accent);border-radius:18px;pointer-events:none;animation:quizPulse 1s ease-in-out infinite}
+@keyframes quizPulse{50%{opacity:.35}}
+
+:root[data-style="notebook"] .card[data-quiz] > .top{user-select:none;-webkit-user-select:none}
+body.quizDragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
