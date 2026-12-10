@@ -14,19 +14,22 @@
   const r = document.documentElement; let t = {};
   try { t = JSON.parse(localStorage.getItem("huazi-theme")) || {}; } catch {}
   r.dataset.style = t.style || "celadon";
+  r.dataset.nb = t.nb || "zh";
   r.dataset.theme = t.mode || r.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <div id="peel"><div class="flap" id="flap" hidden></div>
 <div class="cover" id="cover" role="button" tabindex="0" aria-label="取名所封面。點一下進入">
   <div class="sheet">
     <p class="book">取 名 練 習 簿</p>
+    <p class="nbtitle" aria-hidden="true">取名作業簿</p><p class="nbsize" aria-hidden="true">4×8</p>
     <div class="big" aria-hidden="true"><span>取</span><span>名</span><span>所</span></div>
     <div class="big trace" aria-hidden="true"><span>取</span><span>名</span><span>所</span></div>
     <p class="tag2">幫角色取名字、查字義、找花語靈感</p>
+    <div class="nbform" aria-hidden="true"><p><i></i>國民小學</p><p><i class="s"></i>年級<i class="s"></i>班<i class="s"></i>號</p><p>學生<i></i></p><p>教師<i></i></p></div>
     <p class="enter" id="enterText">點一下畫面開始</p>
   </div>
 </div></div>
@@ -178,9 +181,9 @@
   </footer>
 </div>
 
-<script src="chars.js?v=16"></script>
-<script src="names.js?v=16"></script>
-<script src="app.js?v=16"></script>
+<script src="chars.js?v=22"></script>
+<script src="names.js?v=22"></script>
+<script src="app.js?v=22"></script>
 <canvas id="doodle" hidden aria-label="塗鴉畫布"></canvas>
 <div id="doodleBar" role="toolbar" aria-label="塗鴉工具" hidden><span id="dbLabel"></span><button type="button" class="ic" id="dbDraw" aria-pressed="true" aria-label="畫" title="畫"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button><button type="button" class="ic" id="dbAlt" aria-pressed="false" aria-label="橡皮擦" title="橡皮擦"></button><i class="sep" aria-hidden="true"></i><button type="button" class="ic" id="dbClear" aria-label="全部清除" title="全部清除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></svg></button><button type="button" class="primary back" id="dbBack">還給他</button></div>
 <div id="pet" class="closed sleep lang-zh" role="group" aria-label="彩蛋：在桌邊打盹的小人。拉出來看看，點一下可以叫醒他">
@@ -200,10 +203,11 @@
   <div class="hit tool" title="拿走他的筆"></div>
   <div class="hit hlamp" title="開關夜燈"></div>
   <div class="hit hhead" title="摸摸頭"></div>
+  <div class="hit hbook" title="他的書"></div>
   <div class="lampglow" aria-hidden="true"></div>
   <div class="hearts" id="petHearts" aria-hidden="true"></div>
   <button type="button" class="petx" id="petX" aria-label="把小人收回去">»</button>
 </div>
-<script src="pet.js?v=16"></script>
+<script src="pet.js?v=22"></script>
 </body>
 </html>

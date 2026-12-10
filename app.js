@@ -1418,6 +1418,14 @@ const STYLES = [
   ["wisteria","紫藤","柔和紫色",["#e8e1f7","#2e2150","#6738ab"]],
   ["scroll","古卷","楷書復古",["#ebdfc0","#382816","#1d5c47"]]
 ];
+/* 彩蛋風格：要先解鎖（把小人的書拖到畫面正中央） */
+const SECRET_STYLES = [["notebook","作業本","依國家換成國語作業簿、橫線筆記本或韓文練習格",["#e3f1e4","#1f8a4c","#2c4a9c"]]];
+const UKEY = "huazi-unlock";
+let unlocked = {};
+try { unlocked = JSON.parse(localStorage.getItem(UKEY)) || {}; } catch {}
+/* 作業本的樣子跟著國家：中文、日文＝國語作業簿；韓文＝韓文練習格；其他用字母的語言＝橫線筆記本 */
+const nbOf = c => c === "kr" ? "kr" : ["en","fr","de","es","it","ru","nd"].includes(c) ? "en" : "zh";
+function syncNb(){ theme.nb = root.dataset.nb = nbOf($("country").value); saveTheme(); }
 const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>';
 const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4a8.5 8.5 0 1 0 10.500 10.500Z"/></svg>';
 function paintMode(){
@@ -1430,12 +1438,35 @@ $("modeBtn").addEventListener("click",()=>{ theme.mode = root.dataset.theme === 
 new MutationObserver(paintMode).observe(root,{attributes:true,attributeFilter:["data-theme"]});
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",e=>{ if (!theme.mode) root.dataset.theme = e.matches ? "dark" : "light"; });
 function paintStyles(){ document.querySelectorAll("#styleList button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === root.dataset.style)); }
-$("styleList").append(...STYLES.map(([id,name,desc,colors]) => {
+const styleBtnOf = ([id,name,desc,colors]) => {
   const b = h("button",{type:"button",on:{click:()=>{ theme.style = root.dataset.style = id; saveTheme(); paintStyles(); }}},
     h("span",{className:"dots","aria-hidden":"true"},colors.map(c => { const i = document.createElement("i"); i.style.background = c; return i; })),
     h("b",null,name), h("span",{className:"small"},desc));
   b.dataset.s = id; return b;
-}));
+};
+const secretSep = () => { if (!document.getElementById("secretSep")) $("styleList").append(h("div",{id:"secretSep",className:"secretsep",role:"separator"},h("span",null,"彩蛋"))); };
+$("styleList").append(...STYLES.map(styleBtnOf));
+if (SECRET_STYLES.some(x => unlocked[x[0]])) { secretSep(); $("styleList").append(...SECRET_STYLES.filter(x => unlocked[x[0]]).map(styleBtnOf)); }
+if (root.dataset.style === "notebook" && !unlocked.notebook) { root.dataset.style = theme.style = "celadon"; saveTheme(); }
+syncNb(); $("country").addEventListener("change", syncNb);
+/* 成就通知（右下角） */
+function achieve(title, sub){
+  const old = document.getElementById("achv"); if (old) old.remove();
+  const box = h("div",{id:"achv",role:"status"},
+    h("span",{className:"achvIco","aria-hidden":"true"}),
+    h("div",null,h("small",null,"解鎖彩蛋"),h("b",null,title),h("span",null,sub)));
+  box.querySelector(".achvIco").innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="shackle" d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/><rect x="5" y="11" width="14" height="10" rx="2" fill="#f3c34f"/><path d="M12 14.6v2.6"/></svg>';
+  document.body.appendChild(box);
+  requestAnimationFrame(() => box.classList.add("in"));
+  setTimeout(() => { box.classList.remove("in"); setTimeout(() => box.remove(), 600); }, 5200);
+}
+window.addEventListener("huazi-unlock", e => {
+  const id = e.detail, info = SECRET_STYLES.find(x => x[0] === id); if (!info) return;
+  const first = !unlocked[id];
+  if (first) { unlocked[id] = true; try { localStorage.setItem(UKEY, JSON.stringify(unlocked)); } catch {} secretSep(); $("styleList").append(styleBtnOf(info)); }
+  syncNb(); theme.style = root.dataset.style = id; saveTheme(); paintStyles();
+  if (first) achieve("作業本風格", "已經套用了，以後可以在調色盤裡換。");
+});
 const showPop = open => { $("stylePop").hidden = !open; $("styleBtn").setAttribute("aria-expanded",open); };
 $("styleBtn").addEventListener("click",()=>showPop($("stylePop").hidden));
 document.addEventListener("click",e=>{ if (!e.target.closest(".tools")) showPop(false); });

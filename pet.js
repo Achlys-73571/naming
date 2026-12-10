@@ -246,7 +246,49 @@
   document.getElementById("dbBack").addEventListener("click", giveBack);
   document.getElementById("dbClear").addEventListener("click", () => { strokes = []; kick(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && doodling) giveBack(); });
+  /* 彩蛋：把他手上的書拖到畫面正中央 → 解鎖「作業本」風格 */
+  const BOOK_PICK = ["啊、我的書…！","還、還我…","…那是我的","不要拿走…"];
+  const BOOK_BACK = ["…呼","還好…","…謝謝"];
+  const BOOK_OK = ["…被、被看到了","那、那是作業…","…不要看裡面！"];
+  let ghost = null, ring = null, gdx = 0, gdy = 0, home = null;
+  const nearCenter = (x, y) => Math.hypot(x - vw()/2, y - vh()/2) < Math.min(vw(), vh()) * .16;
+  function bookDown(e){
+    const img = pet.querySelector(lang === "ot" ? ".book" : ".notebook"); if (!img) return;
+    const r = img.getBoundingClientRect(); home = r;
+    ghost = img.cloneNode(false); ghost.className = "bookGhost"; ghost.removeAttribute("style");
+    Object.assign(ghost.style, {left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px"});
+    document.body.appendChild(ghost); gdx = e.clientX - r.left - r.width/2; gdy = e.clientY - r.top - r.height/2;
+    if (!ring) { ring = document.createElement("div"); ring.id = "bookRing"; ring.setAttribute("aria-hidden","true"); ring.innerHTML = "<span>放到這裡</span>"; document.body.appendChild(ring); }
+    ring.classList.remove("hot"); ring.classList.add("on");
+    pet.classList.add("book-out");
+    if (pet.classList.contains("sleep")) { pet.classList.remove("sleep"); pet.classList.add("awake"); }
+    say(pick(BOOK_PICK), 2200); talk(900); clearTimeout(idleT);
+    try { e.target.setPointerCapture(e.pointerId); } catch {}
+    e.target.addEventListener("pointermove", bookMove); e.target.addEventListener("pointerup", bookUp); e.target.addEventListener("pointercancel", bookUp);
+  }
+  function bookMove(e){
+    if (!ghost) return;
+    const cx = e.clientX - gdx, cy = e.clientY - gdy;
+    ghost.style.left = (cx - home.width/2) + "px"; ghost.style.top = (cy - home.height/2) + "px";
+    ghost.classList.add("lift"); ring.classList.toggle("hot", nearCenter(cx, cy));
+  }
+  function bookUp(e){
+    const t = e.currentTarget; t.removeEventListener("pointermove", bookMove); t.removeEventListener("pointerup", bookUp); t.removeEventListener("pointercancel", bookUp);
+    if (!ghost) return;
+    const g = ghost; ghost = null; ring.classList.remove("on","hot");
+    const cx = e.clientX - gdx, cy = e.clientY - gdy;
+    if (e.type === "pointerup" && nearCenter(cx, cy)) {
+      g.classList.add("win"); g.style.left = (vw()/2 - home.width/2) + "px"; g.style.top = (vh()/2 - home.height/2) + "px";
+      say(pick(BOOK_OK), 2600); talk(1000);
+      window.dispatchEvent(new CustomEvent("huazi-unlock", {detail: "notebook"}));
+    } else {
+      g.classList.add("back"); g.style.left = home.left + "px"; g.style.top = home.top + "px";
+      say(pick(BOOK_BACK), 1800); talk(700);
+    }
+    setTimeout(() => { g.remove(); pet.classList.remove("book-out"); idle(); }, 650);
+  }
   pet.addEventListener("pointerdown", e => {
+    if (e.target.closest(".hbook") && isOpen() && !doodling) { e.preventDefault(); return bookDown(e); }
     if (e.target.closest(".petx") || !e.target.closest(".hit")) return;
     zone = zoneOf(e); moved = false; travel = 0; lastDir = 0; extremeX = e.clientX; flips = []; lx = e.clientX; ly = e.clientY; sx = e.clientX; sy = e.clientY;
     const r0 = pet.getBoundingClientRect(); ox = r0.left; oy = r0.top;
