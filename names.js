@@ -3320,4 +3320,753 @@ jp|大記|だいき Daiki|m|80,90|成就|偉大與記錄
 jp|大毅|だいき Daiki|m|80,90|成就|偉大與堅毅
 jp|大剛|だいごう Daigō|m|70,80|成就|偉大與剛強
 jp|大造|だいぞう Daizō|m|old|成就|偉大
+en|Adam|亞當|m|old,70,80|品德|希伯來語「人、大地」；聖經第一個人
+en|Aaron|亞倫|m|70,80,90|品德|希伯來名，常解為「崇高的」；摩西的哥哥
+en|Abel|亞伯|m|old,style|品德|希伯來語「氣息」；聖經人物
+en|Abraham|亞伯拉罕|m|old|成就|希伯來語「眾人之父」
+en|Adrianne|艾德麗安|f|70,80|美麗優雅|Adrian 的女性形式，「來自亞德里亞」
+en|Agatha|阿嘉莎|f|old|品德|希臘語「善良的」
+en|Agnes|艾格妮絲|f|old|品德|希臘語「純潔的」
+en|Aidan|艾登|m|90,00|光明希望|愛爾蘭語「小火焰」
+en|Alan|艾倫|m|old,50,60|成就|語源可能為凱爾特語「岩石、英俊」
+en|Alana|艾拉娜|f|80,90|美麗優雅|可能源自愛爾蘭語「孩子、寶貝」
+en|Alastair|亞拉斯泰爾|m|style|勇敢堅毅|Alexander 的蘇格蘭形式，「人類的守護者」
+en|Alberta|艾柏塔|f|old|成就|Albert 的女性形式，「高貴而光明」
+en|Alden|奧爾登|m|style|智慧|古英語「老朋友、智者」
+en|Alexa|亞莉莎|f|00,10|勇敢堅毅|Alexandra 的簡稱，「守護者」
+en|Alexandra|亞歷山德拉|f|80,90|勇敢堅毅|希臘語「人類的守護者」
+en|Alfie|阿爾菲|m|00,10|智慧|Alfred 的暱稱，「精靈的智慧」
+en|Alison|艾莉森|f|70,80|品德|源自 Alice，「高貴」
+en|Allegra|艾莉格拉|f|style|快樂|義大利語「快樂、輕快」
+en|Alma|阿爾瑪|f|old|珍愛祝福|拉丁語「滋養的」；西班牙語「靈魂」
+en|Alyssa|艾莉莎|f|90,00|花草|也是一種小白花（香雪球）的名字
+en|Amara|阿瑪拉|f|10|珍愛祝福|語源多種，常解為「恩典、不朽」
+en|Andrea|安德莉亞|f|70,80|勇敢堅毅|源自希臘語「男子氣概、勇敢」
+en|Angela|安琪拉|f|60,70|珍愛祝福|希臘語「信使、天使」
+en|Angelica|安潔莉卡|f|80,90|珍愛祝福|拉丁語「天使般的」
+en|Annabel|安娜貝爾|f|style|美麗優雅|可能源自 Amabel「可愛的」
+en|Annie|安妮|f|old|珍愛祝福|Anna 的暱稱，希伯來語「恩典」
+en|Anthony|安東尼|m|50,60,70,80|成就|羅馬氏族名 Antonius
+en|Antonia|安東妮亞|f|style|美麗優雅|Anthony 的女性形式
+en|Ariel|艾瑞兒|f|90|自然|希伯來語「神的獅子」
+en|Arlo|阿洛|m|10|自然|可能源自古英語「要塞的山丘」
+en|Arthuria|亞瑟莉亞|f|style|氣勢霸氣|奇幻創作常見的亞瑟王女性化名字
+en|Asher|亞瑟|m|00,10|快樂|希伯來語「幸福、有福的」
+en|Aubrey|奧布里|u|90,00|智慧|古法語，源自「精靈之王」
+en|Audrey|奧黛麗|f|old,10|成就|古英語「高貴的力量」
+en|August|奧古斯特|m|style|成就|拉丁語「崇高、可敬」
+en|Austin|奧斯汀|m|90,00|成就|Augustine 的簡化，「可敬的」
+en|Axel|艾克索|m|00,10|勇敢堅毅|斯堪地那維亞形式，源自希伯來語「和平之父」
+en|Bailey|貝莉|u|90,00|品德|古英語「管家、執事」
+en|Beau|博|m|10|美麗優雅|法語「英俊的」
+en|Bella|貝拉|f|00,10|美麗優雅|義大利語「美麗的」
+en|Bennett|班奈特|m|10|珍愛祝福|源自 Benedict「被祝福的」
+en|Bernard|伯納德|m|old|勇敢堅毅|日耳曼語「勇敢如熊」
+en|Bethany|貝瑟妮|f|80,90|自然|聖經地名，「無花果之家」
+en|Betty|貝蒂|f|old,50|珍愛祝福|Elizabeth 的暱稱
+en|Beverly|貝芙莉|f|old,50|自然|古英語「海狸溪」
+en|Bianca|碧安卡|f|90|品德|義大利語「白色、純潔」
+en|Blake|布萊克|u|90,00|清冷神秘|古英語，可指「黑」或「白」
+en|Blair|布萊爾|u|80,90|自然|蘇格蘭語「平原、田野」
+en|Bonnie|邦妮|f|old,50|美麗優雅|蘇格蘭語「漂亮的」
+en|Bradley|布萊德利|m|80,90|自然|古英語「寬闊的草地」
+en|Brenda|布蘭達|f|60,70|勇敢堅毅|可能源自古諾斯語「劍」
+en|Brianna|布莉安娜|f|90,00|成就|Brian 的女性形式，「高貴、崇高」
+en|Bridget|布莉姬|f|old|勇敢堅毅|愛爾蘭語「力量、崇高」
+en|Brittany|布列塔妮|f|80,90|自然|法國地區名
+en|Brooklyn|布魯克林|f|00,10|自然|紐約地名，「小溪」
+en|Bruce|布魯斯|m|50,60|勇敢堅毅|蘇格蘭姓氏
+en|Caitlin|凱特琳|f|80,90|品德|Catherine 的愛爾蘭形式，「純潔」
+en|Callum|卡勒姆|m|90,00|平安健康|蘇格蘭語，源自拉丁語「鴿子」
+en|Cameron|卡麥隆|u|80,90|勇敢堅毅|蘇格蘭姓氏，「彎曲的鼻子」
+en|Camila|卡蜜拉|f|10|品德|拉丁語「祭司助手」
+en|Candice|坎蒂絲|f|70,80|品德|古代衣索比亞女王稱號
+en|Carl|卡爾|m|old,50|勇敢堅毅|日耳曼語「自由人」
+en|Carmen|卡門|f|old|快樂|西班牙語，源自「歌曲、詩」
+en|Carol|卡蘿|f|old,50|快樂|「頌歌」；Caroline 的簡稱
+en|Caroline|卡洛琳|f|old,80|勇敢堅毅|Charles 的女性形式，「自由人」
+en|Carter|卡特|m|00,10|成就|職業姓氏「趕車的人」
+en|Catherine|凱瑟琳|f|old,50,60|品德|常解為希臘語「純潔」
+en|Chad|查德|m|70,80|勇敢堅毅|古英語名 Ceadda
+en|Chelsea|雀兒喜|f|80,90|自然|倫敦地名「白堊港口」
+en|Cheryl|雪莉|f|50,60|珍愛祝福|可能源自法語「親愛的」
+en|Christian|克里斯欽|m|80,90|品德|拉丁語「基督徒」
+en|Christina|克莉絲汀娜|f|70,80|品德|「基督的追隨者」
+en|Cindy|辛蒂|f|60,70|美麗優雅|Cynthia 的暱稱，月神
+en|Claire|克萊兒|f|old,90|光明希望|法語「明亮、清楚」
+en|Claudia|克勞蒂亞|f|old|品德|羅馬氏族名
+en|Clementine|克萊曼婷|f|style|品德|拉丁語「仁慈、溫和」
+en|Colin|柯林|m|70,80|成就|Nicholas 的簡稱，「人民的勝利」
+en|Colton|柯爾頓|m|00,10|自然|古英語「煤炭小鎮」
+en|Courtney|寇特妮|f|80,90|品德|諾曼姓氏
+en|Craig|克雷格|m|60,70|自然|蘇格蘭語「岩石」
+en|Crystal|克莉絲朵|f|70,80|美麗優雅|英語「水晶」
+en|Cynthia|辛西亞|f|50,60|清冷神秘|希臘月神阿提米絲的別名
+en|Dakota|達科塔|u|90,00|品德|美洲原住民語「朋友、同盟」
+en|Dale|戴爾|m|50,60|自然|古英語「山谷」
+en|Dana|黛娜|u|60,70|智慧|可能源自希伯來語「審判」
+en|Danielle|丹妮爾|f|80,90|品德|Daniel 的女性形式，「神是我的審判者」
+en|Darcy|達西|u|style|氣勢霸氣|諾曼姓氏；《傲慢與偏見》男主角
+en|Darren|達倫|m|60,70|成就|語源不明，可能來自愛爾蘭語
+en|Dawn|唐恩|f|60,70|光明希望|英語「黎明」
+en|Dean|迪恩|m|50,60|自然|古英語「山谷」
+en|Deborah|黛博拉|f|50,60|成就|希伯來語「蜜蜂」；聖經女先知
+en|Delilah|黛莉拉|f|10|美麗優雅|希伯來語「纖細、柔弱」
+en|Denise|丹妮絲|f|50,60|快樂|源自酒神 Dionysus
+en|Dennis|丹尼斯|m|50,60|快樂|源自酒神 Dionysus
+en|Derek|德瑞克|m|60,70|氣勢霸氣|日耳曼語「人民的統治者」
+en|Destiny|黛絲緹妮|f|90,00|光明希望|英語「命運」
+en|Diane|黛安|f|50,60|清冷神秘|源自月神 Diana
+en|Dominic|多明尼克|m|80,90|品德|拉丁語「屬於主的」
+en|Donald|唐納|m|old,50|氣勢霸氣|蓋爾語「世界的統治者」
+en|Donna|唐娜|f|50,60|品德|義大利語「女士」
+en|Douglas|道格拉斯|m|old,50|清冷神秘|蓋爾語「黑色的河」
+en|Drew|德魯|u|80,90|勇敢堅毅|Andrew 的簡稱，「勇敢」
+en|Easton|伊斯頓|m|10|自然|古英語「東邊的小鎮」
+en|Edwin|艾德溫|m|old|珍愛祝福|古英語「富足的朋友」
+en|Eileen|艾琳|f|old|光明希望|愛爾蘭名，可能與 Helen「光」有關
+en|Elaina|伊蓮娜|f|style|光明希望|Helen 的變體，「光」
+en|Eli|伊萊|m|00,10|成就|希伯來語「升高的」
+en|Elise|伊莉絲|f|90,00|珍愛祝福|Elizabeth 的法語簡稱
+en|Ellie|艾莉|f|00,10|光明希望|Eleanor 等名的暱稱
+en|Elsie|艾爾希|f|old,10|珍愛祝福|Elizabeth 的蘇格蘭暱稱
+en|Emery|艾莫瑞|u|10|勇敢堅毅|日耳曼語「勤勞、強大」
+en|Emilia|艾米莉亞|f|10|勇敢堅毅|羅馬氏族名，「努力的」
+en|Enzo|恩佐|m|10|氣勢霸氣|義大利名，可能源自「家的統治者」
+en|Erica|艾瑞卡|f|70,80|氣勢霸氣|Eric 的女性形式；也是石楠花的學名
+en|Erin|艾琳|f|70,80|自然|愛爾蘭的古稱
+en|Ernestine|厄妮絲汀|f|old|品德|「認真、誠懇」
+en|Estelle|艾絲黛兒|f|old,style|光明希望|古法語「星星」
+en|Eugene|尤金|m|old|成就|希臘語「出身高貴」
+en|Eva|伊娃|f|old,10|平安健康|Eve 的變體，「生命」
+en|Evan|伊凡|m|90,00|珍愛祝福|John 的威爾斯形式，「神是仁慈的」
+en|Everett|艾佛瑞|m|10|勇敢堅毅|日耳曼語「勇敢的野豬」
+en|Ezra|以斯拉|m|10|品德|希伯來語「幫助」
+en|Faye|菲伊|f|old|清冷神秘|古英語「仙子」
+en|Fiona|菲奧娜|f|80,90|美麗優雅|蘇格蘭蓋爾語「白皙、美麗」
+en|Flora|芙蘿拉|f|old,style|花草|羅馬花神
+en|Frances|法蘭西絲|f|old|自然|「來自法蘭克的；自由的」
+en|Gabriella|嘉布里艾拉|f|90,00|勇敢堅毅|Gabriel 的女性形式，「神是我的力量」
+en|Gail|蓋兒|f|50,60|快樂|Abigail 的簡稱，「父親的喜悅」
+en|Gemma|潔瑪|f|80,90|美麗優雅|義大利語「寶石」
+en|Georgia|喬治亞|f|old,10|自然|George 的女性形式，「農夫」
+en|Gerald|傑拉德|m|old,50|氣勢霸氣|日耳曼語「長矛之力」
+en|Gilbert|吉爾伯特|m|old|光明希望|日耳曼語「光輝的誓言」
+en|Gloria|葛洛莉亞|f|old,50|成就|拉丁語「榮耀」
+en|Gordon|戈登|m|old,50|自然|蘇格蘭姓氏
+en|Graham|格雷姆|m|60,70|自然|古英語地名「礫石之家」
+en|Grayson|格雷森|m|00,10|清冷神秘|「灰髮管家之子」
+en|Greta|葛麗塔|f|old,10|美麗優雅|Margaret 的簡稱，「珍珠」
+en|Gregory|格雷戈里|m|50,60|智慧|希臘語「警醒的」
+en|Gwyneth|葛妮絲|f|style|快樂|威爾斯語「幸福、福氣」
+en|Harold|哈洛德|m|old|氣勢霸氣|古英語「軍隊的統治者」
+en|Harriet|哈莉葉特|f|old|氣勢霸氣|Henry 的女性形式，「家的統治者」
+en|Harrison|哈里森|m|00,10|氣勢霸氣|「Harry 之子」
+en|Heidi|海蒂|f|70,80|品德|Adelheid 的暱稱，「高貴」
+en|Holden|霍爾登|m|style|自然|古英語「深谷」；《麥田捕手》主角
+en|Howard|霍華|m|old|品德|英國貴族姓氏
+en|Hudson|哈德森|m|10|自然|「Hugh 之子」；紐約的哈德遜河
+en|Ian|伊恩|m|70,80|珍愛祝福|John 的蘇格蘭形式，「神是仁慈的」
+en|Ingrid|英格麗|f|old|美麗優雅|古諾斯語「美麗的神 Ing」
+en|Irene|艾琳|f|old|平安健康|希臘和平女神
+en|Ivan|伊凡|m|old|珍愛祝福|John 的斯拉夫形式
+en|Jacqueline|賈桂琳|f|50,60|品德|Jacques 的女性形式
+en|Janet|珍妮特|f|50,60|珍愛祝福|Jane 的暱稱，「神是仁慈的」
+en|Janice|珍妮絲|f|50|珍愛祝福|Jane 的變體
+en|Jared|傑瑞德|m|80,90|成就|希伯來語「降臨」
+en|Jean|琴|f|old,50|珍愛祝福|Jane 的蘇格蘭形式
+en|Jeffrey|傑佛瑞|m|60,70|平安健康|日耳曼語「和平」
+en|Jeremy|傑瑞米|m|70,80|成就|希伯來語「神所高舉的」
+en|Jillian|吉莉安|f|70,80|快樂|源自 Julian，「年輕的」
+en|Joan|瓊|f|old,50|珍愛祝福|John 的女性形式；聖女貞德 Joan of Arc
+en|Jocelyn|喬瑟琳|f|90,00|快樂|源自日耳曼部族名
+en|Joel|喬爾|m|70,80|品德|希伯來語「耶和華是神」
+en|Josiah|約西亞|m|00,10|勇敢堅毅|希伯來語「神支持」
+en|Joyce|喬伊絲|f|old,50|快樂|古法語「主」，常聯想到 joy
+en|Judith|茱蒂絲|f|50|成就|希伯來語「受讚美的」
+en|Julia|茱莉亞|f|old,90|快樂|羅馬氏族名，「年輕的」
+en|Juliet|茱麗葉|f|style|珍愛祝福|《羅密歐與茱麗葉》女主角
+en|Kai|凱|u|00,10|自然|夏威夷語「海」
+en|Kara|卡拉|f|80,90|珍愛祝福|可能源自義大利語「親愛的」
+en|Katherine|凱瑟琳|f|old,80|品德|常解為「純潔」
+en|Kathleen|凱瑟琳|f|old,50|品德|Catherine 的愛爾蘭形式
+en|Kayla|凱拉|f|90,00|美麗優雅|現代名，可能源自 Kayleigh
+en|Keira|琦拉|f|00|清冷神秘|愛爾蘭語「黑髮的」
+en|Kelly|凱莉|u|70,80|勇敢堅毅|愛爾蘭姓氏，「戰士」
+en|Kenneth|肯尼斯|m|old,50|美麗優雅|蓋爾語「英俊的」
+en|Kimberly|金柏莉|f|70,80|自然|古英語地名
+en|Kyle|凱爾|m|80,90|自然|蘇格蘭語「海峽」
+en|Lance|蘭斯|m|60,70|勇敢堅毅|日耳曼語「土地」；騎士 Lancelot
+en|Lauren|蘿倫|f|80,90|成就|源自月桂 laurel，「勝利」
+en|Leah|莉亞|f|90,00|品德|希伯來名，常解為「疲倦」或「野牛」
+en|Leila|蕾拉|f|style|清冷神秘|阿拉伯語「夜晚」
+en|Leonard|李奧納德|m|old|勇敢堅毅|日耳曼語「勇敢如獅」
+en|Leslie|萊絲莉|u|50,60|自然|蘇格蘭地名「冬青園」
+en|Lillian|莉莉安|f|old,10|花草|可能源自 lily「百合」
+en|Lincoln|林肯|m|10|自然|英格蘭地名「湖邊的聚落」
+en|Lindsay|琳賽|f|80|自然|蘇格蘭姓氏「椴樹島」
+en|Lorraine|羅琳|f|old,50|自然|法國地區名
+en|Louis|路易|m|old|成就|日耳曼語「著名的戰士」
+en|Louisa|露意莎|f|old|成就|Louis 的女性形式
+en|Lucille|露西兒|f|old|光明希望|源自拉丁語 lux「光」
+en|Mabel|梅柏|f|old|珍愛祝福|拉丁語「可愛的」
+en|Mackenzie|麥肯琪|u|90,00|美麗優雅|蘇格蘭姓氏「英俊者之子」
+en|Madeline|瑪德琳|f|old,90|品德|源自抹大拉的瑪利亞
+en|Madison|麥迪遜|f|90,00|品德|英語姓氏「Maud 之子」
+en|Malcolm|麥爾坎|m|old|品德|蓋爾語「聖哥倫巴的門徒」
+en|Mallory|瑪洛莉|f|80|清冷神秘|古法語「不幸的」
+en|Marcus|馬可斯|m|80,90|勇敢堅毅|源自戰神 Mars
+en|Marie|瑪莉|f|old|珍愛祝福|Mary 的法語形式
+en|Marilyn|瑪麗蓮|f|old,50|珍愛祝福|Mary 加 Lynn 的組合
+en|Marjorie|瑪喬麗|f|old|美麗優雅|Margaret 的變體，「珍珠」
+en|Martha|瑪莎|f|old|品德|亞蘭語「女主人」
+en|Martin|馬丁|m|old,50|勇敢堅毅|源自戰神 Mars
+en|Megan|梅根|f|80,90|美麗優雅|Margaret 的威爾斯暱稱，「珍珠」
+en|Melanie|梅蘭妮|f|70,80|清冷神秘|希臘語「黑色」
+en|Meredith|梅瑞迪絲|f|70,80|氣勢霸氣|威爾斯語「偉大的統治者」
+en|Micah|麥卡|m|00,10|品德|希伯來語「誰像神」
+en|Mildred|米爾德瑞|f|old|品德|古英語「溫和的力量」
+en|Miranda|米蘭達|f|80,90|美麗優雅|拉丁語「值得欽佩的」；莎士比亞筆下人物
+en|Molly|茉莉|f|old,00|珍愛祝福|Mary 的暱稱
+en|Monica|莫妮卡|f|60,70|智慧|語源不確定；聖奧古斯丁的母親
+en|Muriel|繆麗兒|f|old|光明希望|蓋爾語「明亮的海」
+en|Natalie|娜塔莉|f|80,90|珍愛祝福|拉丁語「聖誕節出生」
+en|Neil|尼爾|m|50,60|成就|愛爾蘭語「冠軍」
+en|Nicholas|尼可拉斯|m|80,90|成就|希臘語「人民的勝利」
+en|Noel|諾爾|u|old|快樂|法語「聖誕節」
+en|Norman|諾曼|m|old|勇敢堅毅|「北方的人」
+en|Olive|奧莉芙|f|old,10|平安健康|英語「橄欖」，和平的象徵
+en|Pamela|潘蜜拉|f|50,60|快樂|十六世紀詩人創造，「全是甜蜜」
+en|Paige|佩姬|f|90,00|品德|英語「侍從」
+en|Paisley|佩斯莉|f|10|自然|蘇格蘭地名；也是一種花紋
+en|Paula|寶拉|f|50,60|品德|Paul 的女性形式，「小、謙遜」
+en|Paul|保羅|m|old,50,60|品德|拉丁語「小、謙遜」
+en|Peggy|佩姬|f|old|美麗優雅|Margaret 的暱稱，「珍珠」
+en|Peter|彼得|m|old,50|勇敢堅毅|希臘語「岩石」
+en|Philip|菲利普|m|old,50|自然|希臘語「愛馬的人」
+en|Piper|派珀|f|00,10|快樂|英語「吹笛手」
+en|Priscilla|普莉希拉|f|old|品德|拉丁語「古老、可敬」
+en|Rachel|瑞秋|f|70,80|平安健康|希伯來語「母羊」，溫柔
+en|Ralph|拉爾夫|m|old|勇敢堅毅|古諾斯語「狼的忠告」
+en|Rebecca|蕾貝卡|f|70,80|品德|希伯來名，可能是「結合、束縛」
+en|Regina|蕾吉娜|f|old|氣勢霸氣|拉丁語「女王」
+en|Rhys|里斯|m|90|勇敢堅毅|威爾斯語「熱情、勇猛」
+en|Rita|麗塔|f|old|美麗優雅|Margarita 的簡稱，「珍珠」
+en|Roger|羅傑|m|old,50|成就|日耳曼語「著名的長矛」
+en|Roman|羅曼|m|10|氣勢霸氣|拉丁語「羅馬人」
+en|Rosemary|羅絲瑪莉|f|old|花草|英語「迷迭香」，回憶
+en|Ross|羅斯|m|60,70|自然|蘇格蘭語「海角」
+en|Roxanne|蘿珊|f|70|光明希望|波斯語「明亮、黎明」
+en|Russell|羅素|m|old,50|勇敢堅毅|古法語「紅髮的」
+en|Sabrina|莎賓娜|f|80,90|清冷神秘|英國塞文河的女神名
+en|Sadie|莎蒂|f|old,10|氣勢霸氣|Sarah 的暱稱，「公主」
+en|Sandra|珊卓|f|50,60|勇敢堅毅|Alexandra 的簡稱
+en|Savannah|莎凡娜|f|90,00|自然|「熱帶草原」
+en|Scott|史考特|m|60,70|自然|「蘇格蘭人」
+en|Sean|尚恩|m|70,80|珍愛祝福|John 的愛爾蘭形式
+en|Shannon|香農|f|70,80|智慧|愛爾蘭河名，「古老智者」
+en|Sharon|雪倫|f|50,60|花草|聖經中的平原，「沙崙的玫瑰」
+en|Sheila|希拉|f|50,60|品德|Cecilia 的愛爾蘭形式
+en|Shirley|雪莉|f|old,50|自然|古英語「明亮的草地」
+en|Sienna|希耶娜|f|00,10|美麗優雅|義大利城市，也是一種紅褐色
+en|Sophie|蘇菲|f|90,00|智慧|Sophia 的法語形式，「智慧」
+en|Spencer|史賓賽|m|80,90|品德|英語「管家」
+en|Stanley|史丹利|m|old|自然|古英語「石頭草地」
+en|Stuart|史都華|m|60,70|品德|「管家」；蘇格蘭王室姓氏
+en|Sydney|雪梨|u|90,00|自然|英語地名，「寬闊的島」
+en|Tabitha|塔比莎|f|style|美麗優雅|亞蘭語「羚羊」
+en|Tamara|塔瑪拉|f|70|自然|希伯來語「棗椰樹」
+en|Tara|塔拉|f|70,80|自然|愛爾蘭古王的山丘
+en|Teresa|泰瑞莎|f|50,60|自然|語源不確定，可能是「收穫」
+en|Terry|泰瑞|u|50,60|成就|Terence 或 Theresa 的暱稱
+en|Timothy|提摩西|m|60,70|品德|希臘語「敬畏神」
+en|Tiffany|蒂芬妮|f|80|珍愛祝福|源自希臘語「神顯現」
+en|Todd|陶德|m|60,70|自然|古英語「狐狸」
+en|Tracy|崔西|f|60,70|勇敢堅毅|諾曼地名
+en|Travis|崔維斯|m|70,80|自然|古法語「收過路費的人」
+en|Trinity|崔妮蒂|f|90,00|品德|英語「三位一體」
+en|Troy|特洛伊|m|70,80|勇敢堅毅|古希臘城市
+en|Valerie|瓦萊莉|f|50,60|勇敢堅毅|拉丁語「強壯、健康」
+en|Vanessa|凡妮莎|f|80,90|自然|作家斯威夫特創造的名字；也是一種蝴蝶
+en|Veronica|維若妮卡|f|60,70|成就|拉丁語「真實的形象」
+en|Virginia|維吉妮亞|f|old|品德|羅馬氏族名，常連結「少女、純潔」
+en|Wade|韋德|m|70|自然|古英語「渡口」
+en|Wanda|萬達|f|old|自然|語源不確定，可能是斯拉夫部族名
+en|Warren|華倫|m|old|自然|古法語「獵場」
+en|Wayne|韋恩|m|50,60|品德|古英語「趕車的人」
+en|Wendy|溫蒂|f|60,70|珍愛祝福|《小飛俠》作者創造，取自「朋友」
+en|Whitney|惠特妮|f|80|自然|古英語「白色的島」
+en|Wyatt|懷亞特|m|10|勇敢堅毅|古英語「戰鬥的勇氣」
+en|Xavier|賽維爾|m|90,00|光明希望|巴斯克語「新房子」
+en|Yvonne|伊鳳|f|old,50|自然|法語，源自「紫杉木」
+en|Zara|莎拉|f|00,10|光明希望|阿拉伯語「花開、明亮」
+en|Zion|錫安|m|10|品德|耶路撒冷的山
+en|Zoey|柔伊|f|00,10|平安健康|希臘語「生命」
+en|Aria|艾莉亞|f|10|快樂|義大利語「詠嘆調、空氣」
+en|Aspen|雅斯本|u|style|自然|英語「白楊樹」
+en|Bramble|布朗布|u|style|自然|英語「荊棘、黑莓叢」
+en|Cove|柯夫|u|style|自然|英語「小海灣」
+en|Dusk|達斯克|u|style|清冷神秘|英語「黃昏」
+en|Elm|艾姆|u|style|自然|英語「榆樹」
+en|Ether|伊瑟|u|style|清冷神秘|「蒼穹、上層的空氣」
+en|Galaxy|蓋拉希|u|style|清冷神秘|英語「銀河」
+en|Gale|蓋爾|u|style|勇敢堅毅|英語「強風」
+en|Halcyon|海爾希恩|u|style|平安健康|「太平、寧靜的日子」
+en|Isle|艾爾|u|style|自然|英語「小島」
+en|Jubilee|朱比莉|f|style|快樂|英語「歡慶」
+en|Kestrel|凱斯楚|u|style|自然|英語「紅隼」
+en|Lumen|盧門|u|style|光明希望|拉丁語「光」
+en|Meadow|梅朵|f|style|自然|英語「草地」
+en|Nocturne|諾克頓|u|style|清冷神秘|英語「夜曲」
+en|Oak|奧克|m|style|勇敢堅毅|英語「橡樹」
+en|Pax|帕克斯|u|style|平安健康|拉丁語「和平」
+en|Quill|奎爾|u|style|智慧|英語「羽毛筆」
+en|Rune|盧恩|u|style|清冷神秘|古北歐文字「祕密」
+en|Sterling|史特林|m|style|成就|英語「純銀、優秀的」
+en|Tempest|坦佩斯特|u|style|氣勢霸氣|英語「暴風雨」
+en|Umber|安柏|u|style|自然|一種棕色顏料
+en|Velvet|薇薇特|f|style|美麗優雅|英語「天鵝絨」
+en|Wilder|懷爾德|m|style|自然|英語「更狂野的」
+en|Zinnia|辛妮亞|f|style|花草|英語「百日草」
+en|Azure|艾茱兒|u|style|清冷神秘|英語「天藍色」
+en|Blythe|布萊絲|f|style|快樂|古英語「快樂的」
+en|Caelum|凱倫|m|style|清冷神秘|拉丁語「天空」；也是一個星座
+en|Fable|費博|u|style|智慧|英語「寓言」
+en|Lorelei|蘿蕾萊|f|style|清冷神秘|德國傳說中在萊茵河岩石上唱歌的女妖
+en|Marlowe|馬洛|u|style|自然|古英語「湖邊的丘陵」
+en|Sorrel|索瑞爾|u|style|自然|英語「酢漿草」，也指紅褐色
+en|Thorne|索恩|m|style|勇敢堅毅|英語「荊棘」
+en|Vale|維爾|u|style|自然|英語「山谷」
+en|Wynter|溫特|f|style|清冷神秘|Winter 的變體拼法
+jp|碧斗|あおと Aoto|m|10|自然|碧綠的天空與北斗
+jp|碧人|あおと Aoto|m|10|自然|碧綠清澈的人
+jp|碧生|あおい Aoi|m|10|自然|碧綠中生長
+jp|蒼空|そら Sora|m|10|自然|蒼藍的天空
+jp|蒼斗|あおと Aoto|m|10|自然|蒼天與北斗
+jp|蒼生|あおい Aoi|m|10|自然|蒼翠生長
+jp|蒼汰|そうた Sōta|m|00,10|自然|蒼藍、寬大
+jp|蒼介|そうすけ Sōsuke|m|00,10|自然|蒼藍、幫助他人
+jp|湊斗|みなと Minato|m|10|自然|港口與北斗
+jp|湊太|そうた Sōta|m|10|自然|聚集人群的港口
+jp|陽輝|はるき Haruki|m|10|光明希望|陽光閃耀
+jp|陽大|はると Haruto|m|10|光明希望|陽光、遠大
+jp|陽仁|はると Haruto|m|10|品德|溫暖仁慈
+jp|陽生|はるき Haruki|m|10|光明希望|在陽光下生長
+jp|陽介|ようすけ Yōsuke|m|80,90|光明希望|陽光、幫助
+jp|陽一|よういち Yōichi|m|60,70|光明希望|第一道陽光
+jp|陽平|ようへい Yōhei|m|70,80|平安健康|陽光、平安
+jp|陽愛|ひより Hiyori|f|10|珍愛祝福|陽光與愛
+jp|陽依|ひより Hiyori|f|10|光明希望|依靠陽光
+jp|陽毬|ひまり Himari|f|10|快樂|陽光下的小球，活潑可愛
+jp|日葵|ひまり Himari|f|10|花草|向日葵
+jp|日和|ひより Hiyori|f|10|平安健康|好天氣、平和的日子
+jp|日菜|ひな Hina|f|00,10|花草|陽光與菜花
+jp|日菜子|ひなこ Hinako|f|90,00|花草|陽光與菜花
+jp|芽生|めい Mei|f|00,10|自然|新芽萌生
+jp|芽衣|めい Mei|f|00,10|自然|新芽與衣
+jp|芽唯|めい Mei|f|10|自然|唯一的新芽
+jp|凪紗|なぎさ Nagisa|f|10|平安健康|風平浪靜的薄紗
+jp|凪咲|なぎさ Nagisa|f|10|平安健康|平靜中綻放
+jp|凪斗|なぎと Nagito|m|10|平安健康|平靜與北斗
+jp|凪人|なぎと Nagito|m|10|平安健康|平靜的人
+jp|紬希|つむぎ Tsumugi|f|10|珍愛祝福|紡織希望
+jp|紬葵|つむぎ Tsumugi|f|10|花草|紡織與葵花
+jp|紬生|つむぎ Tsumugi|f|10|珍愛祝福|紡織生命
+jp|澪奈|みおな Miona|f|10|自然|水路、清澈
+jp|澪央|みお Mio|f|10|自然|水路中央
+jp|美澪|みれい Mirei|f|10|美麗優雅|美麗的水路
+jp|杏奈|あんな Anna|f|80,90|花草|杏花
+jp|杏子|きょうこ Kyōko|f|old,60|花草|杏花
+jp|杏樹|あんじゅ Anju|f|90,00|花草|杏樹
+jp|杏珠|あんじゅ Anju|f|00,10|美麗優雅|杏花與珍珠
+jp|杏莉|あんり Anri|f|00,10|花草|杏花與茉莉
+jp|莉愛|りあ Ria|f|10|珍愛祝福|茉莉與愛
+jp|莉音|りおん Rion|f|00,10|美麗優雅|茉莉與聲音
+jp|莉帆|りほ Riho|f|00|自然|茉莉與船帆
+jp|莉菜|りな Rina|f|90,00|花草|茉莉與菜花
+jp|紗月|さつき Satsuki|f|90,00|清冷神秘|薄紗與月
+jp|紗彩|さあや Saaya|f|00,10|美麗優雅|薄紗與色彩
+jp|彩葉|いろは Iroha|f|10|美麗優雅|色彩與葉
+jp|彩芽|あやめ Ayame|f|00,10|花草|色彩與新芽；音同菖蒲
+jp|彩奈|あやな Ayana|f|90,00|美麗優雅|色彩豐富
+jp|彩音|あやね Ayane|f|90,00|美麗優雅|色彩與聲音
+jp|彩夏|あやか Ayaka|f|90,00|快樂|多彩的夏天
+jp|綾音|あやね Ayane|f|90,00|美麗優雅|綾羅與聲音
+jp|綾瀬|あやせ Ayase|f|style|美麗優雅|綾羅與淺灘
+jp|心葉|このは Konoha|f|10|自然|心與葉
+jp|此葉|このは Konoha|f|style|自然|這片葉子
+jp|木葉|このは Konoha|u|style|自然|樹葉
+jp|言葉|ことは Kotoha|f|style|智慧|言語
+jp|乃愛|のあ Noa|f|10|珍愛祝福|愛
+jp|希空|のあ Noa|f|10|光明希望|希望的天空
+jp|希実|のぞみ Nozomi|f|80,90|光明希望|希望結果
+jp|望美|のぞみ Nozomi|f|80,90|光明希望|希望美好
+jp|希美|のぞみ Nozomi|f|80,90|光明希望|希望美好
+jp|未来|みらい Mirai|u|90,00|光明希望|未來
+jp|美来|みく Miku|f|00|光明希望|美好的未來
+jp|未來|みく Miku|f|00|光明希望|未來
+jp|美空|みそら Misora|f|90,00|自然|美麗的天空
+jp|心晴|こはる Koharu|f|10|快樂|心情晴朗
+jp|小晴|こはる Koharu|f|10|快樂|小小的晴天
+jp|心菜|ここな Kokona|f|00,10|花草|心與菜花
+jp|心那|ここな Kokona|f|10|珍愛祝福|心
+jp|心寧|ここね Kokone|f|10|平安健康|安寧的心
+jp|心々|ここ Koko|f|10|珍愛祝福|心
+jp|和奏|わかな Wakana|f|10|快樂|和諧的樂音
+jp|和花|のどか Nodoka|f|00,10|平安健康|平和的花
+jp|和香|わか Waka|f|00|平安健康|平和的香氣
+jp|和葉|かずは Kazuha|f|00,10|平安健康|平和的葉
+jp|和佳奈|わかな Wakana|f|90|美麗優雅|和美、佳
+jp|若菜|わかな Wakana|f|80,90|自然|春天的嫩菜
+jp|若葉|わかば Wakaba|f|old,10|自然|嫩葉
+jp|葉奈|はな Hana|f|00|自然|葉
+jp|葉菜|はな Hana|f|00|自然|葉與菜花
+jp|花菜|はな Hana|f|90,00|花草|花與菜花
+jp|華|はな Hana|f|90,00|美麗優雅|華麗
+jp|華子|はなこ Hanako|f|old|美麗優雅|華麗
+jp|華菜|かな Kana|f|90|美麗優雅|華麗與菜花
+jp|華帆|かほ Kaho|f|00|美麗優雅|華麗的船帆
+jp|果歩|かほ Kaho|f|90,00|成就|結果與腳步
+jp|果穂|かほ Kaho|f|90|成就|果實與稻穗
+jp|花帆|かほ Kaho|f|00|花草|花與船帆
+jp|花凛|かりん Karin|f|00,10|美麗優雅|花與凜然
+jp|花梨|かりん Karin|f|90,00|花草|花梨木
+jp|夏鈴|かりん Karin|f|00|快樂|夏天的鈴聲
+jp|花恋|かれん Karen|f|00,10|珍愛祝福|如花的戀
+jp|花蓮|かれん Karen|f|00|花草|花與蓮
+jp|花奈|はな Hana|f|00|花草|花
+jp|花鈴|かりん Karin|f|10|花草|花與鈴
+jp|花穂|かほ Kaho|f|90|花草|花穗
+jp|一華|いちか Ichika|f|10|美麗優雅|一朵花
+jp|一颯|いぶき Ibuki|m|10|勇敢堅毅|一陣清風
+jp|一翔|いっと Itto|m|10|成就|一飛沖天
+jp|一輝|かずき Kazuki|m|80,90|光明希望|一道光輝
+jp|一真|かずま Kazuma|m|90,00|品德|真誠
+jp|一成|かずなり Kazunari|m|80|成就|一事有成
+jp|一平|いっぺい Ippei|m|70,80|平安健康|平穩
+jp|一馬|かずま Kazuma|m|80,90|勇敢堅毅|駿馬
+jp|颯斗|はやと Hayato|m|00,10|勇敢堅毅|颯爽與北斗
+jp|颯人|はやと Hayato|m|00,10|勇敢堅毅|颯爽的人
+jp|颯汰|そうた Sōta|m|10|勇敢堅毅|颯爽、寬大
+jp|颯介|そうすけ Sōsuke|m|00,10|勇敢堅毅|颯爽、助人
+jp|颯馬|そうま Sōma|m|10|勇敢堅毅|颯爽的駿馬
+jp|颯希|さつき Satsuki|f|10|勇敢堅毅|颯爽的希望
+jp|悠翔|はると Haruto|m|10|成就|悠遠飛翔
+jp|悠生|ゆうせい Yūsei|m|10|平安健康|悠然生活
+jp|悠太|ゆうた Yūta|m|80,90|平安健康|悠然、寬大
+jp|悠介|ゆうすけ Yūsuke|m|80,90|品德|悠然、助人
+jp|悠馬|ゆうま Yūma|m|00,10|自然|悠然的馬
+jp|悠衣|ゆい Yui|f|00|平安健康|悠然的衣
+jp|悠愛|ゆあ Yua|f|10|珍愛祝福|悠長的愛
+jp|優翔|ゆうと Yūto|m|10|品德|溫柔地飛翔
+jp|優真|ゆうま Yūma|m|00,10|品德|溫柔真誠
+jp|優心|ゆうしん Yūshin|m|10|品德|溫柔的心
+jp|優人|ゆうと Yūto|m|00|品德|溫柔的人
+jp|優作|ゆうさく Yūsaku|m|70,80|品德|優秀的作品
+jp|優里|ゆり Yuri|f|90|品德|溫柔的故鄉
+jp|優菜|ゆうな Yūna|f|00|品德|溫柔與菜花
+jp|結人|ゆいと Yuito|m|10|珍愛祝福|與人結緣
+jp|結斗|ゆいと Yuito|m|10|珍愛祝福|結緣與北斗
+jp|結大|ゆいと Yuito|m|10|珍愛祝福|廣結善緣
+jp|結真|ゆうま Yūma|m|10|珍愛祝福|真誠結緣
+jp|結心|ゆいな Yuina|f|10|珍愛祝福|心心相連
+jp|結花|ゆいか Yuika|f|00,10|花草|結出花朵
+jp|結那|ゆいな Yuina|f|10|珍愛祝福|結緣
+jp|結乃|ゆの Yuno|f|10|珍愛祝福|結緣
+jp|結羽|ゆう Yū|f|10|珍愛祝福|結緣與羽翼
+jp|唯人|ゆいと Yuito|m|10|品德|獨一無二的人
+jp|唯花|ゆいか Yuika|f|00,10|花草|唯一的花
+jp|唯奈|ゆいな Yuina|f|00|美麗優雅|唯一
+jp|唯愛|ゆあ Yua|f|10|珍愛祝福|唯一的愛
+jp|柚希|ゆずき Yuzuki|f|00,10|自然|柚子與希望
+jp|柚月|ゆづき Yuzuki|f|00|自然|柚子與月
+jp|柚葉|ゆずは Yuzuha|f|10|自然|柚子葉
+jp|柚花|ゆずか Yuzuka|f|10|花草|柚子花
+jp|柚香|ゆずか Yuzuka|f|00|自然|柚子香
+jp|柚奈|ゆずな Yuzuna|f|10|自然|柚子
+jp|柚稀|ゆずき Yuzuki|f|10|自然|柚子
+jp|柚人|ゆずと Yuzuto|m|10|自然|柚子
+jp|樹奈|じゅな Juna|f|10|自然|樹木
+jp|樹生|いつき Itsuki|m|10|自然|樹木生長
+jp|樹人|いつき Itsuki|m|10|自然|如樹的人
+jp|伊之助|いのすけ Inosuke|m|style|勇敢堅毅|古風男名
+jp|朔也|さくや Sakuya|m|00|清冷神秘|新月
+jp|咲夜|さくや Sakuya|f|style|清冷神秘|夜晚綻放
+jp|咲耶|さくや Sakuya|f|style|花草|源自木花咲耶姬
+jp|咲来|さくら Sakura|f|10|花草|綻放到來
+jp|咲衣|さえ Sae|f|10|花草|綻放
+jp|冴子|さえこ Saeko|f|70|智慧|清晰、冴澈
+jp|紗英|さえ Sae|f|90|美麗優雅|薄紗與英華
+jp|早苗|さなえ Sanae|f|old,70|自然|早春的秧苗
+jp|早紀|さき Saki|f|80,90|成就|早早記下
+jp|早希|さき Saki|f|90|光明希望|早日實現希望
+jp|早織|さおり Saori|f|80|美麗優雅|早早織成
+jp|小夜子|さよこ Sayoko|f|old|清冷神秘|小小的夜
+jp|小梅|こうめ Koume|f|old|花草|小梅花
+jp|小菊|こぎく Kogiku|f|old|花草|小菊花
+jp|小鈴|こすず Kosuzu|f|style|快樂|小鈴鐺
+jp|乙葉|おとは Otoha|f|10|美麗優雅|乙與葉
+jp|音和|おとわ Otowa|f|10|平安健康|和諧的聲音
+jp|乙女|おとめ Otome|f|old|美麗優雅|少女
+jp|桃音|もね Mone|f|10|花草|桃花與聲音
+jp|百音|もね Mone|f|10|美麗優雅|百種聲音
+jp|萌音|もね Mone|f|00,10|自然|萌芽的聲音
+jp|萌香|もか Moka|f|00|自然|萌芽的香氣
+jp|萌花|もえか Moeka|f|00|花草|萌芽的花
+jp|萌子|もえこ Moeko|f|80|自然|萌芽
+jp|百華|ももか Momoka|f|00|美麗優雅|百花
+jp|桃華|ももか Momoka|f|00|花草|桃花
+jp|桃奈|ももな Momona|f|10|花草|桃花
+jp|桃寧|ももね Momone|f|10|花草|桃花與安寧
+jp|穂花|ほのか Honoka|f|00,10|花草|稻穗與花
+jp|帆花|ほのか Honoka|f|10|花草|船帆與花
+jp|仄香|ほのか Honoka|f|style|清冷神秘|淡淡的香氣
+jp|帆夏|ほのか Honoka|f|10|自然|夏天的船帆
+jp|帆奈|はんな Hanna|f|10|自然|船帆
+jp|七実|ななみ Nanami|f|90|成就|七個果實
+jp|奈那|なな Nana|f|90|美麗優雅|奈與那
+jp|菜々|なな Nana|f|80,90|花草|菜花
+jp|菜摘|なつみ Natsumi|f|90|自然|摘菜
+jp|菜月|なつき Natsuki|f|90,00|自然|菜花與月
+jp|夏織|かおり Kaori|f|90|美麗優雅|夏天織成
+jp|香凛|かりん Karin|f|00|美麗優雅|香氣凜然
+jp|香穂|かほ Kaho|f|90|自然|稻穗香
+jp|香乃|かの Kano|f|00|美麗優雅|香氣
+jp|佳乃|よしの Yoshino|f|90|美麗優雅|美好
+jp|吉乃|よしの Yoshino|f|old|珍愛祝福|吉祥
+jp|芳乃|よしの Yoshino|f|style|美麗優雅|芳香
+jp|佳穂|かほ Kaho|f|90|美麗優雅|美好的稻穗
+jp|実桜|みお Mio|f|10|花草|結實的櫻花
+jp|美織|みおり Miori|f|00|美麗優雅|美麗地織成
+jp|美里|みさと Misato|f|70,80|自然|美麗的鄉里
+jp|美幸|みゆき Miyuki|f|60,70|珍愛祝福|美好幸福
+jp|美由紀|みゆき Miyuki|f|60,70|美麗優雅|美麗的由來
+jp|深雪|みゆき Miyuki|f|old,60|清冷神秘|深深的雪
+jp|美冬|みふゆ Mifuyu|f|90|清冷神秘|美麗的冬天
+jp|美晴|みはる Miharu|f|80|快樂|美麗的晴天
+jp|美春|みはる Miharu|f|80|自然|美麗的春天
+jp|美夏|みか Mika|f|80|自然|美麗的夏天
+jp|美加|みか Mika|f|80|美麗優雅|美麗增加
+jp|美佳|みか Mika|f|80|美麗優雅|美好
+jp|未央|みお Mio|f|90|清冷神秘|未盡
+jp|実央|みお Mio|f|00|成就|果實
+jp|美玲|みれい Mirei|f|00|美麗優雅|玉聲清脆
+jp|美怜|みれい Mirei|f|00|美麗優雅|美麗憐愛
+jp|美麗|みれい Mirei|f|00|美麗優雅|美麗
+jp|麗奈|れいな Reina|f|90,00|美麗優雅|美麗
+jp|麗華|れいか Reika|f|80,90|美麗優雅|美麗華貴
+jp|玲香|れいか Reika|f|90|美麗優雅|玉聲與香氣
+jp|玲子|れいこ Reiko|f|old,60|美麗優雅|玉聲清脆
+jp|怜奈|れいな Reina|f|00|美麗優雅|聰慧憐愛
+jp|伶奈|れいな Reina|f|00|美麗優雅|伶俐
+jp|零奈|れいな Reina|f|style|清冷神秘|零
+jp|麗|れい Rei|f|style|美麗優雅|美麗
+jp|蓮音|れおん Reon|m|10|花草|蓮花與聲音
+jp|怜央|れお Reo|m|10|智慧|聰慧的中心
+jp|礼央|れお Reo|m|10|品德|禮儀的中心
+jp|玲音|れおん Reon|m|10|美麗優雅|玉聲
+jp|蓮翔|れんと Rento|m|10|花草|蓮花飛翔
+jp|蓮人|れんと Rento|m|10|花草|蓮花般的人
+jp|恋|れん Ren|f|10|珍愛祝福|戀
+jp|錬|れん Ren|m|style|勇敢堅毅|鍛鍊
+jp|煉|れん Ren|m|style|勇敢堅毅|鍛煉
+jp|瑛|えい Ei|m|10|美麗優雅|玉的光彩
+jp|瑛二|えいじ Eiji|m|80|美麗優雅|玉的光彩
+jp|栄一|えいいち Eiichi|m|old|成就|繁榮第一
+jp|英太|えいた Eita|m|00|成就|英明
+jp|十和|とわ Towa|u|10|平安健康|十分和諧
+jp|永久|とわ Towa|u|10|珍愛祝福|永久
+jp|斗和|とわ Towa|m|10|平安健康|北斗與和
+jp|叶翔|かなと Kanato|m|10|光明希望|實現夢想而飛翔
+jp|叶多|かなた Kanata|m|10|光明希望|實現許多
+jp|叶大|かなた Kanata|m|10|光明希望|實現遠大
+jp|叶夢|かなめ Kaname|u|10|光明希望|實現夢想
+jp|要|かなめ Kaname|m|90,00|品德|關鍵
+jp|奏花|そよか Soyoka|f|10|快樂|演奏與花
+jp|そよ風|そよかぜ Soyokaze|u|style|自然|微風
+jp|風音|かざね Kazane|f|00|自然|風聲
+jp|風雅|ふうが Fūga|m|10|美麗優雅|風雅
+jp|風太|ふうた Fūta|m|00,10|自然|風
+jp|風真|ふうま Fūma|m|10|自然|風
+jp|楓花|ふうか Fūka|f|00|自然|楓與花
+jp|風夏|ふうか Fūka|f|00|自然|風與夏
+jp|楓香|ふうか Fūka|f|00|自然|楓香
+jp|楓斗|ふうと Fūto|m|10|自然|楓與北斗
+jp|楓雅|ふうが Fūga|m|10|美麗優雅|楓
+jp|椛|もみじ Momiji|f|style|自然|紅葉
+jp|朱里|あかり Akari|f|90,00|美麗優雅|朱紅的鄉里
+jp|朱音|あかね Akane|f|90,00|美麗優雅|朱紅的聲音
+jp|茜音|あかね Akane|f|00|自然|茜草紅
+jp|明莉|あかり Akari|f|00,10|光明希望|明亮的茉莉
+jp|光貴|こうき Kōki|m|90,00|光明希望|光彩高貴
+jp|昂|こう Kō|m|10|成就|昂揚
+jp|虹心|こころ Kokoro|f|10|自然|彩虹般的心
+jp|虹華|にじか Nijika|f|style|美麗優雅|彩虹與花
+jp|天花|てんか Tenka|f|style|美麗優雅|天上的花；也指雪
+jp|天満|てんま Tenma|m|style|成就|充滿天
+jp|空良|そら Sora|u|10|自然|美好的天空
+jp|天空|そら Sora|u|10|自然|天空
+jp|星凪|せな Sena|f|10|清冷神秘|星光與平靜
+jp|瀬奈|せな Sena|f|00|自然|淺灘
+jp|聖斗|せいと Seito|m|10|品德|神聖與北斗
+jp|誠也|せいや Seiya|m|80,90|品德|誠實
+jp|晴也|せいや Seiya|m|90|快樂|晴朗
+jp|星也|せいや Seiya|m|90|清冷神秘|星
+jp|静也|しずや Shizuya|m|style|平安健康|安靜
+jp|志津|しづ Shizu|f|old|品德|志向
+jp|滴|しずく Shizuku|f|style|自然|水滴
+jp|露|つゆ Tsuyu|f|style|清冷神秘|露水
+jp|梅雨|つゆ Tsuyu|f|style|自然|梅雨
+jp|霧|きり Kiri|u|style|清冷神秘|霧
+jp|霧香|きりか Kirika|f|style|清冷神秘|霧中香
+jp|霧子|きりこ Kiriko|f|style|清冷神秘|霧
+jp|佳純|かすみ Kasumi|f|90|品德|美好純潔
+jp|純|じゅん Jun|u|70,80|品德|純潔
+jp|純平|じゅんぺい Junpei|m|70,80|品德|純潔平穩
+jp|純一|じゅんいち Jun'ichi|m|60,70|品德|純粹
+jp|純子|じゅんこ Junko|f|60,70|品德|純潔
+jp|淳子|じゅんこ Junko|f|60|品德|淳厚
+jp|順子|じゅんこ Junko|f|old,60|品德|和順
+jp|恭子|きょうこ Kyōko|f|60,70|品德|恭敬
+jp|恭平|きょうへい Kyōhei|m|80,90|品德|恭敬平和
+jp|恭介|きょうすけ Kyōsuke|m|80,90|品德|恭敬
+jp|京香|きょうか Kyōka|f|90|美麗優雅|京城的香氣
+jp|鏡花|きょうか Kyōka|f|style|清冷神秘|鏡中花；作家泉鏡花
+jp|今日子|きょうこ Kyōko|f|60|光明希望|今天
+jp|響希|ひびき Hibiki|u|10|快樂|迴響的希望
+jp|響介|きょうすけ Kyōsuke|m|90|快樂|迴響
+jp|鈴蘭|すずらん Suzuran|f|style|花草|鈴蘭
+jp|涼音|すずね Suzune|f|10|清冷神秘|清涼的聲音
+jp|涼花|すずか Suzuka|f|00|清冷神秘|清涼的花
+jp|涼香|すずか Suzuka|f|00|清冷神秘|清涼的香氣
+jp|涼子|りょうこ Ryōko|f|70,80|清冷神秘|清涼
+jp|涼平|りょうへい Ryōhei|m|80,90|平安健康|清涼平和
+jp|涼真|りょうま Ryōma|m|00|品德|清涼真誠
+jp|龍馬|りょうま Ryōma|m|style|勇敢堅毅|龍與馬；幕末志士坂本龍馬
+jp|竜馬|りょうま Ryōma|m|style|勇敢堅毅|龍與馬
+jp|遼|りょう Ryō|m|80|自然|遼闊
+jp|遼太郎|りょうたろう Ryōtarō|m|style|自然|遼闊
+jp|亮介|りょうすけ Ryōsuke|m|80,90|光明希望|明亮
+jp|亮太|りょうた Ryōta|m|80,90|光明希望|明亮
+jp|良太|りょうた Ryōta|m|80,90|品德|善良
+jp|諒|りょう Ryō|m|90|品德|體諒
+jp|陸人|りくと Rikuto|m|10|自然|大地之人
+jp|陸翔|りくと Rikuto|m|10|自然|大地與飛翔
+jp|理人|りひと Rihito|m|10|智慧|有道理的人
+jp|理玖|りく Riku|m|10|智慧|道理與玉
+jp|璃久|りく Riku|m|10|美麗優雅|琉璃
+jp|璃子|りこ Riko|f|10|美麗優雅|琉璃
+jp|璃音|りおん Rion|f|10|美麗優雅|琉璃之聲
+jp|琉生|るい Rui|m|10|美麗優雅|琉璃
+jp|琉花|るか Ruka|f|10|美麗優雅|琉璃花
+jp|瑠花|るか Ruka|f|00|美麗優雅|琉璃花
+jp|流華|るか Ruka|f|style|美麗優雅|流動的華彩
+jp|瑠美|るみ Rumi|f|80|美麗優雅|琉璃之美
+jp|留美|るみ Rumi|f|70|美麗優雅|留下美麗
+jp|累|るい Rui|u|style|清冷神秘|累積
+jp|塁|るい Rui|m|00|勇敢堅毅|堡壘
+jp|類|るい Rui|m|style|智慧|類
+jp|泰我|たいが Taiga|m|10|平安健康|泰然
+jp|泰成|たいせい Taisei|m|90|成就|安泰成就
+jp|泰介|たいすけ Taisuke|m|80|平安健康|安泰
+jp|太一|たいち Taichi|m|80,90|成就|第一
+jp|拓斗|たくと Takuto|m|00,10|成就|開拓
+jp|匠|たくみ Takumi|m|00|成就|工匠
+jp|巧|たくみ Takumi|m|90|智慧|靈巧
+jp|拓実|たくみ Takumi|m|90,00|成就|開拓結果
+jp|尊|たける Takeru|m|90,00|氣勢霸氣|尊貴
+jp|武|たけし Takeshi|m|old,60|勇敢堅毅|勇武
+jp|猛|たける Takeru|m|old|勇敢堅毅|勇猛
+jp|丈|じょう Jō|m|90|勇敢堅毅|堅強
+jp|丈瑠|たける Takeru|m|00|勇敢堅毅|堅強
+jp|翔琉|かける Kakeru|m|00,10|成就|飛翔
+jp|駆|かける Kakeru|m|00|勇敢堅毅|奔馳
+jp|翔真|しょうま Shōma|m|00,10|成就|飛翔與真誠
+jp|翔吾|しょうご Shōgo|m|90|成就|飛翔的我
+jp|翔平|しょうへい Shōhei|m|90|成就|飛翔與平和
+jp|翔一|しょういち Shōichi|m|80|成就|飛翔第一
+jp|将|しょう Shō|m|90|氣勢霸氣|將
+jp|将太|しょうた Shōta|m|80,90|氣勢霸氣|將領
+jp|将大|しょうた Shōta|m|90|氣勢霸氣|大將
+jp|章|あきら Akira|m|60|智慧|文章
+jp|彰|あきら Akira|m|60|成就|彰顯
+jp|昭|あきら Akira|m|old|光明希望|昭明
+jp|秋良|あきら Akira|m|style|自然|秋天美好
+jp|暁斗|あきと Akito|m|10|光明希望|拂曉
+jp|暁人|あきと Akito|m|10|光明希望|拂曉的人
+jp|明斗|あきと Akito|m|10|光明希望|明亮
+jp|彰人|あきと Akito|m|00|成就|彰顯
+jp|朝日|あさひ Asahi|u|10|光明希望|朝陽
+jp|旭陽|あさひ Asahi|m|10|光明希望|旭日
+jp|朝飛|あさひ Asahi|m|10|成就|清晨飛翔
+jp|朝香|あさか Asaka|f|90|美麗優雅|晨香
+jp|麻友|まゆ Mayu|f|90|品德|朋友
+jp|真由|まゆ Mayu|f|80,90|品德|真
+jp|繭|まゆ Mayu|f|style|清冷神秘|繭
+jp|眉|まゆ Mayu|f|style|美麗優雅|眉
+jp|真綾|まあや Maaya|f|90|美麗優雅|真與綾
+jp|麻耶|まや Maya|f|90|美麗優雅|麻與耶
+jp|摩耶|まや Maya|f|style|清冷神秘|摩耶，佛母之名
+jp|茉耶|まや Maya|f|00|花草|茉莉
+jp|茉央|まお Mao|f|10|花草|茉莉中央
+jp|真生|まお Mao|u|00|平安健康|真實的生命
+jp|舞桜|まお Mao|f|10|花草|舞動的櫻花
+jp|万桜|まお Mao|f|10|花草|萬株櫻花
+jp|麻央|まお Mao|f|90|美麗優雅|麻與央
+jp|真緒|まお Mao|f|90,00|品德|真與緒
+jp|舞花|まいか Maika|f|00|花草|舞動的花
+jp|舞子|まいこ Maiko|f|80|快樂|舞
+jp|舞香|まいか Maika|f|90|美麗優雅|舞動的香氣
+jp|真白|ましろ Mashiro|f|10|品德|純白
+jp|真雪|まゆき Mayuki|f|style|清冷神秘|真雪
+jp|真冬|まふゆ Mafuyu|u|style|清冷神秘|嚴冬
+jp|真夏|まなつ Manatsu|f|style|快樂|盛夏
+jp|愛奈|あいな Aina|f|00|珍愛祝福|愛
+jp|愛衣|あい Ai|f|00|珍愛祝福|愛與衣
+jp|藍|あい Ai|f|90,00|自然|藍色
+jp|藍子|あいこ Aiko|f|style|自然|藍
+jp|藍斗|あいと Aito|m|10|自然|藍與北斗
+jp|愛翔|あいと Aito|m|10|珍愛祝福|愛與飛翔
+jp|藍人|あいと Aito|m|10|自然|藍色的人
+jp|葵生|あおい Aoi|u|10|花草|葵
+jp|葵衣|あおい Aoi|f|10|花草|葵
+jp|蒼衣|あおい Aoi|f|10|自然|蒼藍的衣
+jp|碧衣|あおい Aoi|f|10|自然|碧綠的衣
+jp|藍生|あおい Aoi|m|10|自然|藍
+jp|青葉|あおば Aoba|u|style|自然|綠葉
+jp|青空|あおぞら Aozora|u|style|自然|藍天
+jp|青|あお Ao|u|style|自然|青
+jp|白雪|しらゆき Shirayuki|f|style|清冷神秘|白雪
+jp|白羽|しらは Shiraha|f|style|清冷神秘|白色羽翼
+jp|白菊|しらぎく Shiragiku|f|style|花草|白菊
+jp|白蓮|びゃくれん Byakuren|f|style|花草|白蓮
+jp|白露|はくろ Hakuro|u|style|清冷神秘|二十四節氣之一
+jp|銀河|ぎんが Ginga|m|style|清冷神秘|銀河
+jp|銀次|ぎんじ Ginji|m|style|勇敢堅毅|古風男名
+jp|金太郎|きんたろう Kintarō|m|style|勇敢堅毅|民間故事中的力士童子
+jp|桃太郎|ももたろう Momotarō|m|style|勇敢堅毅|民間故事英雄
+jp|織姫|おりひめ Orihime|f|style|珍愛祝福|七夕織女
+jp|彦星|ひこぼし Hikoboshi|m|style|珍愛祝福|七夕牛郎
+jp|月読|つくよみ Tsukuyomi|u|style|清冷神秘|日本神話的月神
+jp|八雲|やくも Yakumo|m|style|清冷神秘|重重雲彩
+jp|出雲|いずも Izumo|u|style|清冷神秘|日本古國名
+jp|千早|ちはや Chihaya|f|style|勇敢堅毅|迅猛；也是神樂服飾
+jp|千陽|ちはる Chiharu|f|10|光明希望|千道陽光
+jp|千遥|ちはる Chiharu|f|00|自然|千里之遙
+jp|千波|ちなみ Chinami|f|80|自然|千重波
+jp|千奈|ちな China|f|00|美麗優雅|千
+jp|千瑛|ちあき Chiaki|f|00|美麗優雅|千道玉光
+jp|千明|ちあき Chiaki|u|80|光明希望|千般明亮
+jp|知里|ちさと Chisato|f|80|智慧|知鄉里
+jp|千影|ちかげ Chikage|f|style|清冷神秘|千道影子
+jp|千夜|ちよ Chiyo|f|style|清冷神秘|千夜
+jp|知世|ともよ Tomoyo|f|style|智慧|知世事
+jp|朋美|ともみ Tomomi|f|80|快樂|朋友
+jp|智花|ともか Tomoka|f|00|智慧|智慧之花
+jp|友花|ともか Tomoka|f|00|快樂|友誼之花
+jp|朋|とも Tomo|u|style|快樂|朋友
+jp|灯真|とうま Tōma|m|10|光明希望|燈火與真誠
+jp|透真|とうま Tōma|m|10|品德|透明真誠
+jp|徹|とおる Tōru|m|60,70|勇敢堅毅|貫徹
+jp|亨|とおる Tōru|m|60|成就|亨通
 `;
