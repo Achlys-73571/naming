@@ -18,7 +18,7 @@
   r.dataset.theme = t.mode || r.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
 })();
 </script>
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 <div id="peel"><div class="flap" id="flap" hidden></div>
@@ -48,6 +48,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 1.8-.9 1.8-1.7 0-1.2-1-1.5-1-2.5 0-.8.7-1.5 1.6-1.5H17a4 4 0 0 0 4-4C21 6.700 17 3 12 3Z"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="11.5" r="1.4"/><circle cx="10" cy="7.5" r="1.4"/><circle cx="15" cy="7.8" r="1.4"/></g></svg>
       <span class="lbl">風格</span></button>
     <button type="button" id="modeBtn"><span id="modeIcon" aria-hidden="true" style="display:flex"></span><span class="lbl" id="modeText"></span></button>
+    <button type="button" id="helpBtn" aria-haspopup="dialog" aria-label="說明" title="說明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg></button>
     <div class="pop" id="stylePop" hidden><strong>選一種風格</strong><div class="list" id="styleList"></div></div>
   </div>
   </header>
@@ -196,9 +197,94 @@
   </footer>
 </div>
 
-<script src="chars.js?v=26"></script>
-<script src="names.js?v=26"></script>
-<script src="app.js?v=26"></script>
+<dialog id="helpDlg" aria-labelledby="helpTitle">
+  <div class="helpHead"><h2 id="helpTitle">使用說明</h2><button type="button" id="helpClose" aria-label="關閉說明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+  <div id="helpNormal" class="helpBody">
+    <section><h3>取名字</h3><ul>
+      <li>在左邊選性別、國家、年代、意義，按「隨機生成」就會出現 6 個名字。</li>
+      <li>沒有按生成時，會顯示符合條件的「內建名字庫」，順序每次都隨機。</li>
+      <li>「其他意義」可以自己打詞，例如：海 月亮。「完全符合」會要求每個意義都有。</li>
+      <li>「更多條件」裡可以指定用字、同音字、姓氏、字數等。</li>
+      <li>點名字裡的字，可以直接看那個字的意思。</li></ul></section>
+    <section><h3>查字義</h3><ul>
+      <li>一次最多查 6 個字，也可以輸入部首，或在側欄點部首。</li>
+      <li>勾「同音」會一起列出同音的字；「想要的意思」可以找有某種意思的字。</li>
+      <li>按「＋ 取名」把字挑起來，再按「去取名」，就會用這些字組名字。</li></ul></section>
+    <section><h3>查花語</h3><ul>
+      <li>可以用花名或意思搜尋，也可以按月份看「花期」或「生日花」。</li>
+      <li>「用這個花語取名」會把花語的意義帶到取名字。</li></ul></section>
+    <section><h3>我的收藏</h3><ul>
+      <li>在名字卡或字卡上按愛心就能收藏，可以用標籤、地區、性別分類。</li>
+      <li>收藏只存在這台裝置的瀏覽器裡，清除瀏覽資料會不見，重要的名字記得按「複製」另外存。</li></ul></section>
+    <section><h3>其他</h3><ul>
+      <li>右上角可以換風格和亮色／暗色。</li>
+</ul></section>
+  </div>
+  <div id="helpNb" class="helpBody" hidden>
+    <p class="helpLead">學寫字要注意的 3P：坐姿、紙張、握筆。</p>
+    <section class="helpFig"><h3>1. Posture　坐姿</h3>
+      <svg viewBox="0 0 230 170" role="img" aria-label="坐姿示意圖：雙腳平放、膝蓋九十度、背靠椅背、身體微微前傾">
+        <line x1="112" y1="92" x2="222" y2="92" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        <line x1="212" y1="92" x2="212" y2="160" stroke="currentColor" stroke-width="4"/>
+        <rect x="160" y="86" width="34" height="5" fill="var(--accent)"/>
+        <path d="M28 52 L28 160 M28 112 L84 112 L84 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        <circle cx="62" cy="30" r="14" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M58 46 L40 110 L96 110 L96 158 L112 158" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M52 64 L86 86 L150 90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M88 110 v-8 h8" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="100" y="128" font-size="11" fill="var(--accent)">膝 90°</text>
+        <path d="M44 110 v-8 h8" fill="none" stroke="var(--accent)" stroke-width="2"/><text x="2" y="128" font-size="11" fill="var(--accent)">髖 90°</text>
+        <text x="64" y="60" font-size="11" fill="currentColor">微微前傾</text>
+        <text x="104" y="150" font-size="11" fill="currentColor">腳踩平</text>
+        <text x="128" y="80" font-size="11" fill="var(--accent)">桌比手肘高約 5 公分</text>
+      </svg>
+      <ol>
+        <li>雙腳平放在地上。</li>
+        <li>膝蓋和髖關節（大腿根部）大約彎成 90 度。</li>
+        <li>桌面比手肘高大約 5 公分。</li>
+        <li>屁股往後坐，靠到椅背。</li>
+        <li>手肘不要掛在桌子邊緣外，前臂放在桌面上。</li>
+        <li>椅子拉近桌子。</li>
+        <li>身體稍微往前傾，不要趴在桌上。</li>
+      </ol></section>
+    <section class="helpFig"><h3>2. Paper　紙張位置</h3>
+      <svg viewBox="0 0 230 120" role="img" aria-label="紙張位置示意圖：左手寫字時紙張左上角略高，右手寫字時紙張右上角略高">
+        <line x1="57" y1="8" x2="57" y2="112" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="173" y1="8" x2="173" y2="112" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <rect x="22" y="30" width="56" height="70" rx="2" fill="var(--panel)" stroke="currentColor" stroke-width="2.5" transform="rotate(20 50 65)"/>
+        <rect x="152" y="30" width="56" height="70" rx="2" fill="var(--panel)" stroke="currentColor" stroke-width="2.5" transform="rotate(-20 180 65)"/>
+        <text x="20" y="14" font-size="11" fill="currentColor">左手寫字</text>
+        <text x="150" y="14" font-size="11" fill="currentColor">右手寫字</text>
+        <text x="62" y="116" font-size="10" fill="var(--accent)">身體中線</text>
+        <text x="120" y="116" font-size="10" fill="var(--accent)">身體中線</text>
+      </svg>
+      <ol>
+        <li>用右手寫字：紙張稍微斜放，<b>右上角略高</b>，放在身體中線偏右。</li>
+        <li>用左手寫字：反過來，<b>左上角略高</b>，放在身體中線偏左。</li>
+        <li>沒有拿筆的那隻手，輕輕壓住紙張。</li>
+      </ol></section>
+    <section class="helpFig"><h3>3. Pencil　握筆</h3>
+      <svg viewBox="0 0 220 150" role="img" aria-label="握筆示意圖：筆靠在大拇指和中指之間，食指放在筆上，筆桿靠在食指根部的關節">
+        <line x1="40" y1="140" x2="190" y2="14" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        <path d="M40 140 l-10 7 l3 -12z" fill="currentColor"/>
+        <circle cx="66" cy="102" r="10" fill="none" stroke="var(--accent)" stroke-width="2.5"/><text x="14" y="94" font-size="11" fill="currentColor">大拇指</text>
+        <circle cx="80" cy="96" r="10" fill="var(--panel)" fill-opacity=".6" stroke="var(--accent)" stroke-width="2.5"/><text x="100" y="124" font-size="11" fill="currentColor">食指放在筆上</text>
+        <circle cx="62" cy="124" r="9" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="3 3"/><text x="80" y="146" font-size="11" fill="currentColor">中指撐住</text>
+        <circle cx="124" cy="69" r="6" fill="var(--accent)"/><text x="134" y="84" font-size="11" fill="var(--accent)">食指根部的關節</text>
+      </svg>
+      <ol>
+        <li>筆夾在<b>大拇指和中指</b>之間，由這兩指撐住。</li>
+        <li><b>食指</b>輕輕放在筆上，不要用力壓。</li>
+        <li>筆桿斜靠在<b>食指根部的關節</b>附近。</li>
+      </ol></section>
+    <section><h3>小提醒</h3><ul>
+      <li>眼睛和紙張保持大約 30 公分。</li>
+      <li>用右手寫字時，燈光從左前方照過來，才不會被手的影子擋住；用左手寫字則相反。</li>
+      <li>寫一陣子就抬頭看看遠方，讓手和眼睛休息一下。</li></ul></section>
+  </div>
+</dialog>
+<script src="chars.js?v=30"></script>
+<script src="names.js?v=30"></script>
+<script src="app.js?v=30"></script>
 <canvas id="doodle" hidden aria-label="塗鴉畫布"></canvas>
 <div id="doodleBar" role="toolbar" aria-label="塗鴉工具" hidden><span id="dbLabel"></span><button type="button" class="ic" id="dbDraw" aria-pressed="true" aria-label="畫" title="畫"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg></button><button type="button" class="ic" id="dbAlt" aria-pressed="false" aria-label="橡皮擦" title="橡皮擦"></button><i class="sep" aria-hidden="true"></i><button type="button" class="ic" id="dbClear" aria-label="全部清除" title="全部清除"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></svg></button><button type="button" class="primary back" id="dbBack">還給他</button></div>
 <div id="pet" class="closed sleep lang-zh" role="group" aria-label="彩蛋：在桌邊打盹的小人。拉出來看看，點一下可以叫醒他">
@@ -223,6 +309,6 @@
   <div class="hearts" id="petHearts" aria-hidden="true"></div>
   <button type="button" class="petx" id="petX" aria-label="把小人收回去">»</button>
 </div>
-<script src="pet.js?v=26"></script>
+<script src="pet.js?v=30"></script>
 </body>
 </html>

@@ -1371,8 +1371,8 @@ function charCard(c){
     h("div",{className:"top cardhead"},
       h("div",{className:"tiles"},h("div",{className:"tile surname"},h("span",null,c.char))),
       h("div",{className:"cmeta"},
-        h("div",{className:"zyrow"},h("span",{className:"zy"},c.zhuyin || ""),voiceRow(c.char,[["🔊 聽發音",c.char,"zh-TW",.8]])),
-        c.radical ? h("div",{className:"small"},"部首：" + c.radical) : null),
+        h("div",{className:"zy"},c.zhuyin || ""),
+        h("div",{className:"zyrow"},c.radical ? h("span",{className:"small"},"部首：" + c.radical) : null,voiceRow(c.char,[["🔊 聽發音",c.char,"zh-TW",.8]]))),
       favCharBtn(c.char)),
     useBtn(c.char),
     h("dl",null,[["字義",c.meaning],["取名寓意",c.naming]].filter(x=>x[1]).map(([k,v])=>[h("dt",null,k),h("dd",null,v)])),
@@ -1814,3 +1814,33 @@ document.querySelectorAll('input[name="fvMode"]').forEach(r => r.addEventListene
 })();
 ["radSyn","radRank"].forEach(id => $(id).addEventListener("change",doSearch));
 ["nmSyn","nmRank"].forEach(id => $(id).addEventListener("change",refresh));
+
+/* 字卡：同一排的標題列一樣高（底線對齊） */
+function alignHeads(box){
+  const hs = [...box.querySelectorAll(".card > .cardhead")];
+  hs.forEach(e => e.style.minHeight = "");
+  const rows = new Map();
+  hs.forEach(e => { const t = Math.round(e.getBoundingClientRect().top); if (!rows.has(t)) rows.set(t, []); rows.get(t).push(e); });
+  rows.forEach(r => { if (r.length < 2) return; const mx = Math.max(...r.map(e => e.offsetHeight)); r.forEach(e => e.style.minHeight = mx + "px"); });
+}
+["charResults","favCharResults"].forEach(id => {
+  const box = $(id); let q = 0;
+  const run = () => { cancelAnimationFrame(q); q = requestAnimationFrame(() => alignHeads(box)); };
+  new MutationObserver(run).observe(box, {childList:true});
+  try { new ResizeObserver(run).observe(box); } catch {}
+});
+
+/* 說明（i）：一般是使用說明；作業本風格時是握筆和坐姿 */
+(() => {
+  const d = $("helpDlg");
+  $("helpBtn").addEventListener("click", () => {
+    const nb = root.dataset.style === "notebook";
+    $("helpTitle").textContent = nb ? "學寫字的正確姿勢" : "使用說明";
+    $("helpNormal").hidden = nb; $("helpNb").hidden = !nb;
+    d.classList.toggle("nb", nb);
+    if (d.showModal) d.showModal(); else d.setAttribute("open","");
+    d.querySelector(".helpBody:not([hidden])").scrollTop = 0;
+  });
+  $("helpClose").addEventListener("click", () => d.close ? d.close() : d.removeAttribute("open"));
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });   /* 點外面關閉 */
+})();

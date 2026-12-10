@@ -476,3 +476,9 @@ button:has(>svg.ico.solo){padding-left:.7em;padding-right:.7em}
 .chips.months{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .chips.months button{padding-left:0;padding-right:0;text-align:center}
 .chips.months button:first-child{grid-column:1/-1}
+
+/* 字卡標題列：字固定在左上，標題列固定高度，同一排的底線對齊 */
+.card .top.cardhead{align-items:flex-start;box-sizing:border-box}
+.cardhead .cmeta{gap:4px;padding-top:2px}
+.cardhead .cmeta .zy{font-size:1.05rem;letter-spacing:.06em;line-height:1.5}
+.cardhead .zyrow{gap:4px 10px}
