@@ -118,7 +118,12 @@
   const BACK = ["…謝、謝謝…","…還好有還我…","…下次…說一聲…"];
   const cv = document.getElementById("doodle"), bar = document.getElementById("doodleBar");
   let doodling = false, tool = "", mode = "draw", strokes = [], cur = null, erasing = false, ex = 0, ey = 0, drawSayT = 0, scareT = 0;
-  const STYLE = { pencil:{color:"#4b4b52", w:2.2, a:.85, name:"他的鉛筆", alt:"橡皮擦"}, pen:{color:"#2a3fd0", w:2.6, a:.95, name:"他的原子筆", alt:"立可帶"} };
+  const STYLE = { pencil:{color:"#4b4b52", w:2.2, a:.85, name:"他的鉛筆", alt:"橡皮擦"}, pen:{color:"#2a3fd0", w:2.6, a:.95, name:"他的原子筆", alt:"立可帶"}, red:{color:"#d0262b", w:2.6, a:.95, name:"紅筆", alt:"立可帶"} };
+  /* 拿著筆時，滑鼠變成那支筆（筆尖在左下角） */
+  const PEN_CUR = {pencil:["#f2c14e","#4b4b52"], pen:["#2a3fd0","#2a3fd0"], red:["#d0262b","#d0262b"]};
+  const penCursor = t => { const [body, tip] = PEN_CUR[t] || PEN_CUR.pen;
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><g transform='rotate(-45 16 16)'><rect x='9' y='12.5' width='20' height='7' rx='1.5' fill='" + (t === "pencil" ? body : "#fbfbf8") + "' stroke='#333' stroke-width='1.2'/>" + (t === "pencil" ? "" : "<rect x='22' y='12' width='8' height='8' rx='1.5' fill='" + body + "' stroke='#333' stroke-width='1.2'/>") + "<path d='M9 12.5 L1.5 16 L9 19.5 Z' fill='" + (t === "pencil" ? "#e9c99a" : "#ddd") + "' stroke='#333' stroke-width='1.2' stroke-linejoin='round'/><path d='M1.5 16 L4.5 14.6 L4.5 17.4 Z' fill='" + tip + "'/></g></svg>";
+    return "url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\") 5 27, crosshair"; };
   const TAPE = {color:"#fdfdfb", w:12, a:1};
   const SCARE = ["QAQ","…QAQ…我、我的臉…","(´；ω；`)","Σ(ﾟдﾟ)！","…(╥﹏╥)","…不、不要畫臉…QAQ","((((；ﾟДﾟ))))"];
   const NS = "http://www.w3.org/2000/svg";
@@ -204,7 +209,7 @@
     say(pick(SCARE), 2400); talk(1000);
   }
   function setMode(m){
-    mode = m; cv.style.cursor = m === "erase" ? "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='9' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3C/svg%3E\") 11 11, auto" : "crosshair";
+    mode = m; cv.style.cursor = m === "erase" ? "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='9' fill='none' stroke='%23333' stroke-width='1.5'/%3E%3C/svg%3E\") 11 11, auto" : m === "draw" ? penCursor(tool) : "crosshair";
     document.getElementById("dbDraw").setAttribute("aria-pressed", m === "draw"); document.getElementById("dbAlt").setAttribute("aria-pressed", m === "erase" || m === "tape");
   }
   function steal(z){
@@ -215,12 +220,25 @@
     if (pet.classList.contains("sleep")) { pet.classList.remove("sleep"); pet.classList.add("awake"); }
     pet.classList.add("stolen","gone-" + tool); say(pick(STEAL), 2600); talk(900);
     document.getElementById("dbLabel").textContent = tool === "pen" ? "原子筆" : "鉛筆";
-    const alt = document.getElementById("dbAlt"); alt.innerHTML = tool === "pen" ? ICON_T : ICON_E; alt.setAttribute("aria-label", STYLE[tool].alt); alt.title = STYLE[tool].alt; setMode("draw");
+    document.getElementById("dbBack").textContent = "還給他";
+    const alt = document.getElementById("dbAlt"); alt.innerHTML = tool !== "pencil" ? ICON_T : ICON_E; alt.setAttribute("aria-label", STYLE[tool].alt); alt.title = STYLE[tool].alt; setMode("draw");
     cv.hidden = false; bar.hidden = false; kick();
     document.getElementById("dbBack").focus();
   }
+  /* 作業本彩蛋：從「隨機生成」掉出來的紅筆，拿起來就能畫（跟原子筆一樣，可以用立可帶） */
+  window.petRedPen = () => {
+    if (doodling) return false;
+    tool = "red"; doodling = true;
+    document.getElementById("dbLabel").textContent = "紅筆";
+    document.getElementById("dbBack").textContent = "放下紅筆";
+    const alt = document.getElementById("dbAlt"); alt.innerHTML = ICON_T; alt.setAttribute("aria-label", STYLE.red.alt); alt.title = STYLE.red.alt; setMode("draw");
+    cv.hidden = false; bar.hidden = false; kick();
+    document.getElementById("dbBack").focus();
+    return true;
+  };
   function giveBack(){
     if (!doodling) return;
+    if (tool === "red") { doodling = false; cv.hidden = true; bar.hidden = true; cur = null; erasing = false; kick(); window.dispatchEvent(new Event("huazi-redpen-back")); return; }
     doodling = false; cv.hidden = true; bar.hidden = true; cur = null; erasing = false;
     pet.classList.remove("stolen","gone-pen","gone-pencil"); say(pick(BACK), 2600); talk(900); idle(); kick();
   }
@@ -229,7 +247,7 @@
     if (onFace(e.clientX, e.clientY)) scare();
     if (mode === "erase") { erasing = true; ex = e.clientX; ey = e.clientY; eraseAt(ex, ey); return; }
     const a = anchorAt(e.clientX, e.clientY), S = mode === "tape" ? TAPE : STYLE[tool];
-    cur = {mode: tool === "pen" ? (mode === "tape" ? "tape" : "pen") : "pencil", tape: mode === "tape", color: S.color, w: S.w, al: S.a, a, z: 3 + Math.min(seq++, 10), pts: [toLocal(a, e.clientX, e.clientY)], lx: e.clientX, ly: e.clientY};
+    cur = {mode: tool !== "pencil" ? (mode === "tape" ? "tape" : "pen") : "pencil", tape: mode === "tape", color: S.color, w: S.w, al: S.a, a, z: 3 + Math.min(seq++, 10), pts: [toLocal(a, e.clientX, e.clientY)], lx: e.clientX, ly: e.clientY};
     strokes.push(cur); renderStroke(cur);
   });
   cv.addEventListener("pointermove", e => {
@@ -242,7 +260,7 @@
     const t = performance.now(); if (strokes.length && strokes.length % 4 === 0 && t - drawSayT > 5000) { drawSayT = t; say(pick(DRAW), 2400); talk(900); } };
   cv.addEventListener("pointerup", lift); cv.addEventListener("pointercancel", lift);
   document.getElementById("dbDraw").addEventListener("click", () => setMode("draw"));
-  document.getElementById("dbAlt").addEventListener("click", () => setMode(tool === "pen" ? "tape" : "erase"));
+  document.getElementById("dbAlt").addEventListener("click", () => setMode(tool !== "pencil" ? "tape" : "erase"));
   document.getElementById("dbBack").addEventListener("click", giveBack);
   document.getElementById("dbClear").addEventListener("click", () => { strokes = []; kick(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && doodling) giveBack(); });

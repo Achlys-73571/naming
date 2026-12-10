@@ -501,3 +501,27 @@ button:has(>svg.ico.solo){padding-left:.7em;padding-right:.7em}
 #helpDlg.nb .helpHead button{color:#fff;background:transparent;border-color:rgba(255,255,255,.6)}
 #helpDlg.nb .helpFig{border:2px solid var(--line);border-radius:6px;padding:4px 14px 12px;margin-top:14px}
 #helpBtn{padding:7px 9px}
+
+/* 作業本彩蛋：紅筆（放在「清除」按鈕底下） */
+.redSpot{display:flex;justify-content:center;align-items:center;height:40px;margin-top:6px}
+.redSpot[hidden]{display:none}
+.redPen{border:none!important;background:none!important;padding:0!important;cursor:grab;line-height:0;box-shadow:none!important}
+.redPen img{width:17px;height:80px;transform:rotate(78deg);opacity:0;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.25))}
+.redSpot.landed .redPen img{opacity:1;animation:penBounce .35s ease-out}
+.redSpot.fall .redPen img{animation:penFall .9s cubic-bezier(.3,.9,.4,1) forwards}
+.redSpot.taken .redPen{visibility:hidden}
+.redPen:hover img,.redPen:focus-visible img{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent))}
+.redGhost{position:fixed;z-index:85;width:17px;height:80px;pointer-events:none;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.25))}
+@keyframes penFall{0%{transform:translateY(-46px) rotate(0deg);opacity:0}15%{opacity:1}55%{transform:translateY(0) rotate(64deg)}72%{transform:translateY(-8px) rotate(72deg)}100%{transform:translateY(0) rotate(78deg);opacity:1}}
+@keyframes penBounce{0%{transform:translateY(0) rotate(78deg)}45%{transform:translateY(-7px) rotate(74deg)}100%{transform:translateY(0) rotate(78deg)}}
+@media (prefers-reduced-motion:reduce){.redSpot .redPen img{animation:none!important;opacity:1}.redGhost{display:none}}
+/* 筆的工具列放在畫面下方中間，不擋住上面的分頁 */
+#doodleBar{top:auto;bottom:14px}
+@media (max-width:480px){#doodleBar{top:auto;bottom:10px}}
+
+/* 躺在畫面底邊的紅筆 */
+.redFloor{position:fixed;z-index:58;width:17px;height:80px;padding:0!important;border:none!important;background:none!important;box-shadow:none!important;cursor:grab;line-height:0}
+.redFloor[hidden]{display:none}
+.redFloor img{width:17px;height:80px;filter:drop-shadow(2px 3px 2px rgba(0,0,0,.25))}
+.redFloor.rest{bottom:-22px;transform:rotate(78deg)}
+.redFloor:hover img,.redFloor:focus-visible img{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent))}
