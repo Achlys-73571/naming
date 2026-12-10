@@ -482,3 +482,22 @@ button:has(>svg.ico.solo){padding-left:.7em;padding-right:.7em}
 .cardhead .cmeta{gap:4px;padding-top:2px}
 .cardhead .cmeta .zy{font-size:1.05rem;letter-spacing:.06em;line-height:1.5}
 .cardhead .zyrow{gap:4px 10px}
+
+/* 說明視窗 */
+#helpDlg{width:min(680px,calc(100vw - 24px));max-height:min(86vh,820px);padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
+#helpDlg[open]{display:flex;flex-direction:column}
+#helpDlg::backdrop{background:rgba(10,20,18,.45)}
+#helpDlg .helpHead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:var(--tint);border-bottom:1px solid var(--line)}
+#helpDlg .helpHead h2{margin:0;font-size:1.2rem}
+#helpDlg .helpHead button{padding:6px;border-radius:999px;display:grid;place-items:center}
+#helpDlg .helpHead svg{width:20px;height:20px}
+#helpDlg .helpBody{overflow:auto;padding:6px 20px 20px}
+#helpDlg h3{margin:16px 0 6px;font-size:1.02rem;color:var(--accent)}
+#helpDlg ul,#helpDlg ol{margin:0;padding-left:1.3em}
+#helpDlg li{margin:4px 0}
+#helpDlg .helpLead{margin:14px 0 0;font-weight:700}
+#helpDlg .helpFig svg{display:block;width:min(100%,300px);margin:6px auto 4px;color:var(--ink);font-family:var(--body)}
+#helpDlg.nb .helpHead{background:#2e9a58;color:#fff;border-bottom-color:#23804a}
+#helpDlg.nb .helpHead button{color:#fff;background:transparent;border-color:rgba(255,255,255,.6)}
+#helpDlg.nb .helpFig{border:2px solid var(--line);border-radius:6px;padding:4px 14px 12px;margin-top:14px}
+#helpBtn{padding:7px 9px}
